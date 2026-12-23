@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greece 2000–2026: the crisis on one timeline</title>
+<meta name="description" content="Interactive timeline of the Greek debt crisis 2000–2026: key events aligned with bond spreads, public debt, GDP, unemployment and bank deposits.">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #ffffff; --band: #eef3f9; --surface: #ffffff; --ink: #14181f; --muted: #566070; --line: #d5dce7; --grid: #e7ecf2;
+  --accent: #0d5eaf; --on-accent: #ffffff; --series: #1d2b40; --phase: #0d5eaf; --ctrl: #c99100;
+  --c-eu: #0d5eaf; --c-mkt: #1f9a8a; --c-pol: #cf4377; --c-bank: #b07f00; --c-stat: #7652c6;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: Inter, "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  color-scheme: dark;
+  --bg: #0e1622; --band: #142032; --surface: #111b2a; --ink: #e8edf4; --muted: #a0abbc; --line: #2a3a52; --grid: #1f2c3f;
+  --accent: #5ea6f0; --on-accent: #08111d; --series: #dbe4f0; --phase: #5ea6f0; --ctrl: #e0b030;
+  --c-eu: #5ea6f0; --c-mkt: #3dbba9; --c-pol: #ea6f9c; --c-bank: #e0b030; --c-stat: #a48ef0; } }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1622; --band: #142032; --surface: #111b2a; --ink: #e8edf4; --muted: #a0abbc; --line: #2a3a52; --grid: #1f2c3f;
+  --accent: #5ea6f0; --on-accent: #08111d; --series: #dbe4f0; --phase: #5ea6f0; --ctrl: #e0b030;
+  --c-eu: #5ea6f0; --c-mkt: #3dbba9; --c-pol: #ea6f9c; --c-bank: #e0b030; --c-stat: #a48ef0; }
+:root[data-theme="light"] { color-scheme: light; }
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--sans); overflow-x: clip; }
+.in { max-width: 1320px; margin: 0 auto; padding-left: max(16px, 4vw); padding-right: max(16px, 4vw); }
+h1, h2 { font-family: var(--serif); font-weight: 700; letter-spacing: -.015em; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(34px, 5vw, 58px); line-height: 1.04; max-width: 20ch; }
+h2 { font-size: clamp(24px, 2.6vw, 30px); line-height: 1.15; }
+h3 { font: 600 15px/1.3 var(--sans); margin: 0; }
+p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 2px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.muted { color: var(--muted); }
+.top { padding: clamp(28px, 4vw, 52px) 0 clamp(16px, 2vw, 24px); }
+.lede { font-size: clamp(17px, 1.6vw, 19px); line-height: 1.5; max-width: 66ch; margin-top: 16px; }
+.byline { font-size: 14px; color: var(--muted); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); max-width: 740px; }
+
+/* controls */
+.ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 12px 0; position: sticky; top: 0; z-index: 6; background: var(--bg); border-bottom: 1px solid var(--line); }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 8px; padding: 3px; gap: 2px; background: var(--surface); }
+.seg button { border: 0; background: none; border-radius: 6px; padding: 6px 11px; min-height: 36px; font-size: 14px; font-weight: 500; color: var(--muted); cursor: pointer; }
+.seg button:hover { color: var(--ink); background: var(--band); }
+.seg button.on { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.cats { display: flex; flex-wrap: wrap; gap: 6px; }
+.cat { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); padding: 5px 11px; min-height: 34px; font-size: 13.5px; cursor: pointer; }
+.cat i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.cat[aria-pressed="false"] { color: var(--muted); opacity: .55; }
+.cat[aria-pressed="false"] i { background: transparent !important; box-shadow: inset 0 0 0 1.5px var(--muted); }
+.fsb { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: none; border-radius: 8px; padding: 6px 10px; min-height: 36px; font-size: 14px; color: var(--muted); cursor: pointer; }
+.fsb:hover { color: var(--ink); border-color: var(--ink); }
+
+/* timeline grid */
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; padding-top: 14px; }
+.stack { position: relative; user-select: none; -webkit-user-select: none; }
+.stack svg { display: block; overflow: visible; touch-action: pan-y pinch-zoom; }
+.stack svg text { font: 12.5px var(--sans); fill: var(--muted); font-variant-numeric: tabular-nums; }
+.stack svg text.lab { font-weight: 600; fill: var(--ink); font-size: 12.5px; }
+.stack svg text.ph { fill: var(--ink); font-weight: 500; font-size: 12px; }
+.stack svg text.ann { fill: var(--ink); font-weight: 600; font-size: 12px; }
+.stack svg text.end { font-weight: 700; fill: var(--series); }
+.stack svg .halo { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+.panel { padding-top: 10px; border-top: 1px solid var(--line); margin-top: 6px; }
+.panel .ph3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.panel[hidden] { display: none; }
+.panel .ph3 { justify-content: space-between; }
+.panel .ph3, .panel .pd, .panel .look, .panel .rd { position: relative; z-index: 2; background: var(--bg); }
+.ctl.in { padding: 12px max(16px, 4vw); }
+.panel .look { font-size: 14px; line-height: 1.45; color: var(--ink); margin: 0; padding: 3px 0 1px; max-width: 90ch; }
+.panel .look[hidden] { display: none; }
+.cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; min-height: 44px; padding: 10px 18px; border-radius: 8px; background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; }
+.cta:hover { filter: brightness(1.08); }
+.mailrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 12px; }
+.mailrow b { font-size: 17px; overflow-wrap: anywhere; }
+.mailrow button, .mailrow a { min-height: 40px; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--accent); background: var(--surface); color: var(--accent); font-weight: 600; cursor: pointer; font-size: 15px; text-decoration: none; display: inline-flex; align-items: center; }
+.panel .pd { font-size: 13px; color: var(--muted); line-height: 1.4; max-width: 90ch; margin-top: 1px; }
+.panel h3 { display: flex; align-items: center; gap: 7px; }
+.ico { flex: none; color: var(--accent); }
+.pi .ico { color: var(--muted); }
+.rd { display: flex; flex-wrap: wrap; gap: 2px 16px; align-items: baseline; font-size: 13px; min-height: 22px; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.rd::-webkit-scrollbar { display: none; }
+.rd > span { display: inline-flex; align-items: center; gap: 6px; flex: none; white-space: nowrap; }
+.rd b { font-weight: 700; }
+.rd em { font-style: normal; color: var(--muted); font-size: 12px; }
+.rd .rh { color: var(--muted); font-size: 12px; font-weight: 600; }
+.tip .tdate { display: block; font-weight: 700; font-size: 14px; }
+.plg { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; margin-top: 4px; }
+.plg span { display: inline-flex; align-items: center; gap: 6px; }
+.tsw { flex: none; }
+.seg.mini { padding: 2px; }
+.seg.mini button { min-height: 28px; padding: 3px 9px; font-size: 12.5px; }
+/* migration breakdown: bars under the migration chart */
+.mb { position: relative; z-index: 2; background: var(--bg); margin-top: 10px; padding: 14px 0 8px; border-top: 1px dashed var(--line); user-select: text; -webkit-user-select: text; cursor: auto; }
+.mbh { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.mbh h4 { font: 600 15px/1.3 var(--sans); margin: 0; }
+.mbp { font-size: 13px; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+.mbx { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.mbc { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(6, auto); column-gap: 40px; margin-top: 14px; }
+.mbs { --c: var(--series); display: grid; grid-row: span 6; grid-template-rows: subgrid; align-content: start; }
+.mbs > * { align-self: start; }
+.mbs.inc { --c: var(--accent); }
+.mbs h5 { display: flex; align-items: center; gap: 7px; font: 600 14px/1.3 var(--sans); margin: 0; }
+.cbar { display: flex; gap: 2px; height: 10px; margin-top: 9px; border-radius: 3px; overflow: hidden; }
+.cbar i, .clg i { display: block; }
+.mbs .s0 { background: var(--c); } .mbs .s1 { background: color-mix(in srgb, var(--c) 50%, var(--bg)); } .mbs .s2 { background: color-mix(in srgb, var(--c) 24%, var(--bg)); }
+.clg { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 6px; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.clg span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.clg i { width: 9px; height: 9px; border-radius: 2px; }
+.clg em { font-style: normal; color: var(--muted); }
+.cov, .mbs .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.h5r { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 10px; margin-top: 16px; }
+.mbs > .h5r { align-self: end; min-height: 34px; }
+.h5r h6 { font: 600 13.5px/1.3 var(--sans); margin: 0; }
+.bars { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 5px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.bars li { display: grid; grid-template-columns: minmax(80px, 9em) 1fr 3.4em; align-items: center; gap: 10px; }
+.bars .bn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bars .bt { height: 12px; }
+.bars .bt i { display: block; height: 100%; min-width: 2px; background: var(--c); border-radius: 0 3px 3px 0; }
+.bars b { text-align: right; font-weight: 650; }
+.bars .oth { color: var(--muted); }
+.bars .oth .bt i { background: color-mix(in srgb, var(--muted) 40%, var(--bg)); }
+.mbn { font-size: 12px; line-height: 1.45; color: var(--muted); margin-top: 10px; }
+.nod { font-size: 13px; color: var(--muted); margin-top: 9px; }
+@media (max-width: 720px) { .mbc { display: block; } .mbs { display: block; } .mbs + .mbs { margin-top: 26px; } .bars li { grid-template-columns: minmax(80px, 8em) 1fr 3.4em; } }
+.zc[hidden] { display: none; }
+.zc { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--muted); }
+.zc span { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.zc i { font-style: normal; }
+.zc button { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 4px 11px; min-height: 32px; font-size: 13px; font-weight: 600; color: var(--accent); cursor: pointer; }
+.zc button:hover { border-color: var(--accent); }
+.pickw { position: relative; }
+.pickb { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 6px 11px; min-height: 36px; font-size: 14px; font-weight: 500; cursor: pointer; }
+.pickb b { color: var(--accent); font-weight: 600; }
+.pickb[aria-expanded="true"] { border-color: var(--accent); }
+.pick { position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; width: min(560px, calc(100vw - 32px)); background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.14); padding: 14px 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 22px; }
+.pick[hidden] { display: none; }
+.pg p { font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+.pi { display: flex; align-items: center; gap: 8px; padding: 4px 0; font-size: 14px; cursor: pointer; }
+.pi input { flex: none; width: 17px; height: 17px; accent-color: var(--accent); margin: 0; }
+.pi .ico { flex: none; }
+.pg.wide { grid-column: 1 / -1; }
+.pg.wide .pgi { display: grid; grid-template-columns: 1fr 1fr; column-gap: 22px; }
+.pf { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; border-top: 1px solid var(--line); padding-top: 10px; }
+.pf button { border: 1px solid var(--line); background: none; border-radius: 999px; padding: 5px 12px; min-height: 32px; font-size: 13px; cursor: pointer; }
+.pf button:hover { border-color: var(--ink); }
+.lanecap { font-size: 12.5px; color: var(--muted); margin-bottom: 2px; }
+.xline, .evline { position: absolute; top: 0; bottom: 0; width: 0; pointer-events: none; }
+.xline { border-left: 1px solid var(--muted); opacity: .7; }
+.evline { border-left: 2px solid var(--accent); }
+.evline.hov { border-left-style: dashed; opacity: .8; }
+.xsel { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--accent) 9%, transparent); border-left: 1.5px solid var(--ink); border-right: 1.5px solid var(--ink); pointer-events: none; }
+.tip { position: fixed; z-index: 30; pointer-events: none; width: max-content; max-width: min(340px, calc(100vw - 16px)); background: color-mix(in srgb, var(--bg) 80%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid var(--line); border-radius: 8px; padding: 8px 11px; box-shadow: 0 4px 16px rgba(0,0,0,.12); font-size: 13.5px; line-height: 1.45; }
+.tip .mh { display: block; font-weight: 600; font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+.tip .mr { display: flex; align-items: baseline; gap: 6px; }
+.tip .mr b { margin-left: auto; padding-left: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tip .mr em { font-style: normal; color: var(--muted); font-size: 12px; padding-left: 8px; white-space: nowrap; }
+.tip .ev { display: flex; gap: 7px; align-items: baseline; margin-top: 5px; padding-top: 5px; border-top: 1px solid var(--line); font-weight: 600; max-width: 300px; white-space: normal; }
+.tip .ev i, .tip .et i { width: 9px; height: 9px; border-radius: 50%; flex: none; display: inline-block; }
+.tip .et { display: flex; gap: 7px; align-items: baseline; font-weight: 600; }
+.tip .ex { display: block; max-width: 300px; white-space: normal; color: var(--ink); margin-top: 3px; }
+.tip .hint { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; }
+
+/* event list */
+.evl { position: sticky; top: 72px; align-self: start; max-height: calc(100vh - 88px); overflow-y: auto; overscroll-behavior: contain; border-left: 1px solid var(--line); padding-left: 18px; }
+.evl .cnt { font-size: 13px; color: var(--muted); padding: 4px 0 8px; }
+.evl .yr { font: 700 15px var(--serif); padding: 12px 0 4px; color: var(--ink); }
+.evb { display: grid; grid-template-columns: 12px 1fr; gap: 0 10px; width: 100%; text-align: left; background: none; border: 0; border-radius: 8px; padding: 7px 8px 7px 6px; cursor: pointer; }
+.evb:hover { background: var(--band); }
+.evb.on { background: var(--band); box-shadow: inset 3px 0 0 var(--ec); }
+.evb i { width: 10px; height: 10px; border-radius: 50%; margin-top: 6px; background: var(--ec); }
+.evb .dt { display: block; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.evb .tt { display: block; font-weight: 600; font-size: 14.5px; line-height: 1.3; }
+.evb .tx { display: none; font-size: 14px; line-height: 1.45; margin-top: 4px; color: var(--ink); }
+.evb.on .tx { display: block; }
+.evb .sr { display: none; font-size: 12.5px; margin-top: 5px; }
+.evb.on .sr { display: block; }
+.evb .sr a { margin-right: 10px; }
+.sr .tsl { display: inline-block; font-weight: 600; }
+
+.selcard[hidden] { display: none; }
+.selcard { position: relative; border-left: 3px solid var(--ec); background: var(--band); border-radius: 8px; padding: 10px 44px 10px 12px; margin-bottom: 12px; display: grid; gap: 2px; font-size: 14px; line-height: 1.45; }
+.selcard .dt { font-size: 12px; color: var(--muted); }
+.selcard b { font-size: 15px; }
+.selcard .sr a { margin-right: 10px; font-size: 12.5px; }
+.selcard .cx { position: absolute; top: 6px; right: 6px; width: 34px; height: 34px; border: 0; background: none; font-size: 22px; line-height: 1; cursor: pointer; color: var(--muted); border-radius: 6px; }
+.selcard .cx:hover { color: var(--ink); background: var(--surface); }
+/* below */
+.after { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px 48px; padding-top: clamp(32px, 4vw, 52px); padding-bottom: clamp(32px, 4vw, 52px); }
+.after p + p { margin-top: 10px; }
+.after .box { background: var(--band); border-radius: 12px; padding: 20px 22px; }
+.after ul { margin: 8px 0 0; padding-left: 18px; }
+.after li { margin: 4px 0; }
+footer { border-top: 1px solid var(--line); padding: 22px 0 40px; font-size: 13.5px; color: var(--muted); }
+footer p + p { margin-top: 6px; }
+
+/* full screen */
+.tlw.fs { position: fixed; inset: 0; z-index: 40; background: var(--bg); overflow: auto; }
+.tlw.fs .in { max-width: none; }
+.tlw.fs .evl { top: 64px; max-height: calc(100vh - 76px); }
+body.fs-open { overflow: hidden; }
+
+@media (max-width: 960px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .evl { position: static; max-height: none; overflow: visible; border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
+  .fsb span { display: none; }
+  .ctl { gap: 8px 10px; }
+}
+@media (max-width: 600px) {
+  .ctl { position: static; }
+  .seg button { padding: 6px 8px; font-size: 13px; }
+  .cat { font-size: 12.5px; padding: 4px 9px; min-height: 30px; }
+  .panel .pd { font-size: 12.5px; }
+  .rd { gap: 2px 12px; font-size: 12.5px; }
+  .rd em { display: none; }
+  .pg.wide .pgi { grid-template-columns: 1fr; }
+  .pick { grid-template-columns: 1fr; position: fixed; left: 12px; right: 12px; top: auto; bottom: 12px; width: auto; max-height: 72vh; overflow: auto; }
+}
+</style>
+<meta name="author" content="Jonas Dörnemann">
+<link rel="canonical" href="https://doernemannjonas-ops.github.io/greece-bailout/timeline.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://doernemannjonas-ops.github.io/greece-bailout/timeline.html">
+<meta property="og:title" content="Greece 2000–2026: the crisis on one timeline">
+<meta property="og:description" content="52 events lined up with up to 17 indicators, from bond spreads and debt to jobs, wages and migration.">
+<meta property="og:image" content="https://doernemannjonas-ops.github.io/greece-bailout/preview-timeline.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Timeline of the Greek debt crisis with events and charts">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header class="top"><div class="in">
+  <h1>Greece 2000–2026: from euro boom to investment grade</h1>
+  <p class="lede">Twenty-six years in one picture. Every event on the timeline lines up with what bond markets, public finances, the economy, wages, the banks and society did at that moment. Hover or tap an event to see it across the charts, choose from 17 indicators, and drag across the charts to zoom into any period.</p>
+  <p class="byline">By Jonas Dörnemann. A companion to <a id="modelLink1" href="./">Greece’s bailout, redesigned</a>. Data: Eurostat and ECB, as published by December 2026.</p>
+  <a class="cta" href="./">Could a different bailout have done less damage? Try the model →</a>
+</div></header>
+
+<section class="tlw" id="tl">
+  <div class="ctl in" id="ctl">
+    <div class="seg" id="zoom" role="group" aria-label="Period">
+      <button type="button" data-z="all" class="on">2000–2026</button>
+      <button type="button" data-z="roots">Roots</button>
+      <button type="button" data-z="crisis">2009–2012</button>
+      <button type="button" data-z="grexit">2015</button>
+      <button type="button" data-z="recovery">Recovery</button>
+    </div>
+    <span class="zc" id="zcustom" hidden>Zoomed into <span></span><i></i><button type="button" aria-label="Zoom out to 2000–2026">Zoom out</button></span>
+    <div class="pickw" id="pickw">
+      <button type="button" class="pickb" id="pickbtn" aria-expanded="false" aria-controls="pick"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 13h12M4 13V8M8 13V4M12 13V6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Indicators <b></b></button>
+      <div class="pick" id="pick" hidden role="group" aria-label="Choose indicators"></div>
+    </div>
+    <div class="cats" id="cats" role="group" aria-label="Show event types"></div>
+    <button type="button" class="fsb" id="fsbtn" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Full screen</span></button>
+  </div>
+  <div class="in grid">
+    <div class="stack" id="stack">
+      <p class="lanecap" id="lanecap">Events and programme periods</p>
+      <svg id="lane" aria-label="Timeline of events"></svg>
+      <div id="panels"></div>
+      <div class="xsel" id="xsel" hidden></div>
+      <div class="evline hov" id="evhov" hidden></div>
+      <div class="evline" id="evsel" hidden></div>
+      <div class="xline" id="xline" hidden></div>
+    </div>
+    <aside class="evl" id="evl" aria-label="Events in the selected period"></aside>
+  </div>
+</section>
+
+<section class="in after">
+  <div>
+    <h2>Why start in 2000</h2>
+    <p style="margin-top:12px">Joining the euro cut Greek borrowing costs almost to German levels. Credit-financed spending pushed growth to about 4% a year, while wages outran productivity and imports outran exports. Public debt stayed above 100% of GDP through the boom, and the 2004 audit showed the deficits had been larger than reported.</p>
+    <p>None of that showed up in the bond spread, which stayed below one percentage point from euro entry until 2008. Markets treated Greek and German debt almost alike, until the financial crisis and the October 2009 deficit revision showed how much they differed.</p>
+  </div>
+  <div class="box">
+    <h2>Connect it to the model</h2>
+    <p style="margin-top:12px">The <a id="modelLink2" href="./">interactive model</a> keeps Greece’s budget balance as it was and changes four things about how the programmes got there:</p>
+    <ul>
+      <li>More spending cuts instead of tax rises, which cost less output per euro.</li>
+      <li>Saving on public consumption instead of public investment.</li>
+      <li>Opening closed markets and professions together with the wage cuts of 2010–12.</li>
+      <li>The bond write-down in June 2011 instead of March 2012, before another €10bn of old bonds were repaid in full.</li>
+    </ul>
+    <p style="margin-top:10px">The 2015 relapse is not part of the redesign. It came from the political standoff.</p>
+  </div>
+  <div>
+    <h2>Questions or a different reading?</h2>
+    <p style="margin-top:12px">I would like to hear how you read these years, especially if you see an event differently or think one is missing. If you want to read the bachelor thesis behind this, write to me and I will gladly send you a copy.</p>
+    <div class="mailrow"><b>doernemannjonas@gmail.com</b><button type="button" id="copyMail">Copy address</button><a href="mailto:doernemannjonas@gmail.com?subject=Greece%20crisis%20timeline">Open email</a><a href="mailto:doernemannjonas@gmail.com?subject=Your%20bachelor%20thesis%20on%20Greece&amp;body=Hi%20Jonas%2C%0A%0Acould%20you%20send%20me%20your%20bachelor%20thesis%3F%0A%0A">Ask for the thesis</a><span id="copyMsg" role="status" style="font-size:13.5px;color:var(--muted)"></span></div>
+  </div>
+</section>
+
+<footer><div class="in">
+  <p>Data: 10-year government bond yields, Greece and Germany (Eurostat irt_lt_mcby_m, monthly). TARGET2 balance of the Bank of Greece (ECB TGB, monthly, from May 2008). Government debt (Eurostat gov_10q_ggdebt) and budget balance, interest and public investment (gov_10q_ggnfa), quarterly, the latter summed over four quarters. Real GDP and investment (Eurostat namq_10_gdp, seasonally adjusted; GDP 2008 average = 100). Unemployment (Eurostat une_rt_m, seasonally adjusted). Wages: average full-time adjusted salary (Eurostat nama_10_fte, yearly), median via the median-to-mean ratio of the Structure of Earnings Survey (earn_ses_monthly, interpolated between survey years), minimum wage (earn_mw_cur, January and July); real values in 2025 prices with the HICP (prc_hicp_minr). Nominal unit labour costs, Greece and euro area (Eurostat namq_10_lp_ulc, 2001 = 100). Deposits of households and non-financial companies at Greek banks (ECB BSI, monthly, from 2003). Current account (Eurostat bop_gdp6_q, summed over four quarters with nominal GDP). Youth unemployment (une_rt_m, under 25) and long-term unemployment (une_ltu_a). Society, yearly: at-risk-of-poverty rate anchored at 2008 (ilc_li22b), severe material deprivation (ilc_mddd11 to 2020, ilc_mdsd11 from 2015), Gini coefficient (ilc_di12), NEET rate 15–29 (edat_lfse_20), unmet medical needs because too expensive (hlth_silc_08), migration flows and their split by citizenship (migr_emi2, migr_emi1ctz, migr_imm1ctz), live births (demo_gind), deaths by suicide (hlth_cd_anr to 2010, hlth_cd_aro from 2011). EU-SILC indicators are shown by survey year; their income data refer to the previous year.</p>
+  <p>Migration breakdown: arrivals of Greek citizens by destination country (OECD International Migration Database, inflows of foreign population by nationality; Eurostat migr_imm1ctz for EU members outside the OECD), first residence permits by citizenship (Eurostat migr_resfirst), first asylum requests by citizenship (OECD International Migration Database), sea arrivals in 2015 (UNHCR Greece 2015 year-end report).</p>
+  <p>Charts use monthly and quarterly data where available, so their peaks are a little sharper than the yearly averages in the model (for example, unemployment peaks at 28.3% here and 27.5% as a yearly average). Feedback: <a href="mailto:doernemannjonas@gmail.com">doernemannjonas@gmail.com</a>.</p>
+  <p>The Tagesschau links open the full 8 pm news of German public television on tagesschau.de, for 39 of the 52 events. The date shown is that of the broadcast, which can differ from the event date.</p>
+  <p>Event dates were checked against ESM, ECB, IMF, Eurostat and European Commission releases and news reports; the sources are linked in each event. A personal research project, not the view of any institution. Page built with the help of Claude. <a href="legal.html">Legal notice and privacy</a>.</p>
+</div></footer>
+
+<script>
+// Events: d = date, c = category, k = key event (labelled on the timeline), s = short label, t = title, x = text, src = [label, url]
+const SRC = {
+  esm: ["ESM timeline", "https://www.esm.europa.eu/assistance/greece/timeline-greece-exit"],
+  esmGr: ["ESM: Greece", "https://www.esm.europa.eu/assistance/greece"],
+};
+const EVENTS = [
+  { d: "2001-01-01", c: "eu", k: 1, s: "Euro entry", t: "Greece joins the euro",
+    x: "Greece becomes the twelfth member of the euro area. Its borrowing costs fall almost to German levels, and cheap credit feeds a long boom in consumption, wages and imports." },
+  { d: "2004-11-22", c: "stat", k: 1, s: "Deficits misreported", t: "Eurostat: Greek deficits were under-reported",
+    x: "A Eurostat report on the revision of Greek figures shows the deficit was above 3% of GDP in the years used for euro entry. The 2003 deficit, first reported at 1.7% of GDP, is revised to 4.6%.",
+    src: [["Eurostat report, 22 Nov 2004", "https://edz.bib.uni-mannheim.de/www-edz/pdf/eurostat/07/GREECE-EN.pdf"]] },
+  { d: "2008-09-15", c: "mkt", k: 1, s: "Lehman", t: "Lehman Brothers collapses",
+    x: "The global financial crisis turns acute. Investors start to price euro-area governments differently again, and the gap between Greek and German yields begins to widen." },
+  { d: "2008-12-06", c: "pol", t: "Riots after a police shooting in Athens",
+    x: "The killing of a 15-year-old by a police officer sets off weeks of riots, an early sign of the social strain that would follow." },
+  { d: "2009-10-04", c: "pol", t: "PASOK wins; Papandreou becomes prime minister",
+    x: "George Papandreou's PASOK wins a snap election against Kostas Karamanlis's New Democracy." },
+  { d: "2009-10-20", c: "stat", k: 1, s: "Deficit 12.5%", t: "The 2009 deficit is put at 12.5% of GDP, not 3.7%",
+    x: "The new finance minister tells euro-area colleagues the deficit will be about 12.5% of GDP, more than three times the 3.7% forecast earlier in the year. The figure was later revised up further.",
+    src: [["EUobserver", "https://euobserver.com/green-economy/28853"], SRC.esm] },
+  { d: "2009-12-08", c: "mkt", t: "Fitch cuts Greece to BBB+",
+    x: "The first time in ten years that a major agency rates Greece below A. S&P and Moody's follow within weeks.",
+    src: [["RTÉ", "https://www.rte.ie/news/business/2009/1208/125161-greece-business"]] },
+  { d: "2010-01-08", c: "stat", t: "Commission report on Greek statistics",
+    x: "A report requested by EU finance ministers documents repeated revisions and weak governance of Greek deficit and debt figures.",
+    src: [["Eurostat", "https://ec.europa.eu/eurostat/web/products-eurostat-news/-/COM_2010_REPORT_GREEK"]] },
+  { d: "2010-04-23", c: "eu", t: "Papandreou asks the EU and IMF for help",
+    x: "With market rates out of reach, the prime minister formally requests financial support in a televised address from the island of Kastellorizo." },
+  { d: "2010-04-27", c: "mkt", t: "S&P cuts Greece to junk",
+    x: "Standard & Poor's downgrades Greek government bonds to BB+, below investment grade. Spreads jump past 10 percentage points the next day." },
+  { d: "2010-05-02", c: "eu", k: 1, s: "1st bailout", t: "First bailout: €110bn",
+    x: "Euro-area countries (bilateral loans) and the IMF agree a three-year programme of €110bn, tied to deep spending cuts and tax rises.",
+    src: [SRC.esm] },
+  { d: "2010-05-05", c: "pol", t: "Three die in a bank fire during a general strike",
+    x: "Protesters set fire to a Marfin bank branch in Athens during demonstrations against the first austerity package; three employees die." },
+  { d: "2010-05-10", c: "mkt", t: "ECB starts buying government bonds",
+    x: "The ECB launches its Securities Markets Programme and buys Greek, Irish and Portuguese bonds. Euro-area governments set up the temporary rescue fund EFSF the same weekend.",
+    src: [["ECB press release", "https://www.ecb.europa.eu/press/pr/date/2010/html/pr100510.en.html"]] },
+  { d: "2011-06-29", c: "pol", t: "New austerity law amid mass protests",
+    x: "Parliament passes the medium-term fiscal strategy while tens of thousands protest in Syntagma Square." },
+  { d: "2011-07-21", c: "eu", t: "Euro summit: second package and first plan for bondholder losses",
+    x: "Leaders agree a second programme in principle and, for the first time, ask private bondholders to contribute. The voluntary 21% loss soon proves too small." },
+  { d: "2011-10-27", c: "eu", t: "Euro summit: a 50% write-down on private bonds",
+    x: "After an all-night summit, leaders agree that private holders of Greek bonds should take a nominal loss of 50%." },
+  { d: "2011-10-31", c: "pol", t: "Papandreou calls a referendum on the bailout",
+    x: "The announcement shocks markets and partners; it is withdrawn within days and Papandreou steps down." },
+  { d: "2011-11-11", c: "pol", t: "Lucas Papademos leads a unity government",
+    x: "The former ECB vice-president heads a coalition to conclude the second programme and the bond write-down." },
+  { d: "2012-02-12", c: "pol", t: "Parliament passes the second programme",
+    x: "The package includes a 22% cut in the minimum wage and broad labour-market reforms. Central Athens sees some of the worst riots of the crisis." },
+  { d: "2012-03-09", c: "eu", k: 1, s: "PSI write-down", t: "PSI: the largest debt restructuring in history",
+    x: "Private bondholders swap their bonds and accept a loss of 53.5% of face value. The face value of the debt involved falls from €205.6bn to €98.5bn. Rating agencies classify it as a default.",
+    src: [["LSE Hellenic Observatory", "https://www.lse.ac.uk/asset-library/hellenic-observatory/greese-no180.pdf"]] },
+  { d: "2012-03-13", c: "eu", k: 1, s: "2nd bailout", t: "Second bailout from the EFSF and IMF",
+    x: "A second programme of about €130bn plus the undisbursed rest of the first is agreed, financed by the EFSF and the IMF.",
+    src: [SRC.esm] },
+  { d: "2012-05-15", c: "bank", t: "Deposit run before the repeat election",
+    x: "Between the inconclusive May vote and the June rerun, fears of a euro exit drive savers to withdraw billions. Private deposits fall to about €146bn in June, back to their 2005 level.", dl: "May–Jun 2012" },
+  { d: "2012-06-17", c: "pol", t: "Repeat election: Samaras forms a pro-bailout coalition",
+    x: "After the inconclusive vote of 6 May, a second election brings a coalition of New Democracy, PASOK and Democratic Left under Antonis Samaras." },
+  { d: "2012-07-26", c: "mkt", k: 1, s: "“Whatever it takes”", t: "Draghi: “whatever it takes”",
+    x: "ECB President Mario Draghi says the ECB will do whatever it takes to preserve the euro. Spreads across southern Europe start to fall.",
+    src: [["ECB speech", "https://www.ecb.europa.eu/press/key/date/2012/html/sp120726.en.html"]] },
+  { d: "2012-09-06", c: "mkt", t: "ECB announces OMT",
+    x: "The ECB announces Outright Monetary Transactions: unlimited bond purchases for countries in an EU programme. It has never been used, but it ends the acute phase of the euro crisis.",
+    src: [["ECB press release", "https://www.ecb.europa.eu/press/pr/date/2012/html/pr120906_1.en.html"]] },
+  { d: "2012-11-27", c: "eu", t: "Eurogroup debt relief and bond buyback",
+    x: "Lower interest rates and longer maturities on official loans, the return of ECB profits on Greek bonds, and a bond buyback in December.",
+    src: [SRC.esm] },
+  { d: "2013-06-15", c: "bank", t: "The big four banks are recapitalised",
+    x: "Alpha, Eurobank, NBG and Piraeus are recapitalised mainly with public money from the bailout; smaller banks are wound down or merged. The process ends in July with €38.9bn of public funds.", dl: "Spring 2013",
+    src: [["LSE Hellenic Observatory", "https://www.lse.ac.uk/asset-library/hellenic-observatory/greese-no180.pdf"]] },
+  { d: "2014-04-10", c: "mkt", k: 1, s: "Market return", t: "Back on the bond market",
+    x: "Greece raises €3bn with a five-year bond at 4.95%, its first market borrowing since 2010.",
+    src: [SRC.esm] },
+  { d: "2014-12-29", c: "pol", t: "No president elected; snap election called",
+    x: "Parliament fails to elect a president, which forces an early election. Deposits start to leave the banks again." },
+  { d: "2015-01-25", c: "pol", k: 1, s: "Syriza wins", t: "Syriza wins; Tsipras becomes prime minister",
+    x: "Alexis Tsipras's Syriza wins on a promise to end austerity and renegotiate the debt, and governs with the right-wing Independent Greeks.",
+    src: [SRC.esm] },
+  { d: "2015-02-04", c: "mkt", t: "ECB stops accepting Greek bonds as collateral",
+    x: "Greek banks lose their normal ECB funding and rely on emergency liquidity (ELA) from the Bank of Greece.",
+    src: [["ECB press release", "https://www.ecb.europa.eu/press/pr/date/2015/html/pr150204.en.html"]] },
+  { d: "2015-02-20", c: "eu", t: "Second programme extended by four months",
+    x: "The Eurogroup gives Greece until the end of June to agree on reforms; the talks drag on." },
+  { d: "2015-06-28", c: "bank", k: 1, s: "Capital controls", t: "Banks close; capital controls",
+    x: "After the ECB refuses to raise emergency funding, banks stay shut for three weeks and cash withdrawals are capped at €60 a day.",
+    src: [["Yale: Greek bank holiday", "https://newbagehot.yale.edu/node/441"]] },
+  { d: "2015-06-30", c: "eu", t: "Programme expires; IMF payment missed",
+    x: "The EFSF programme expires and Greece becomes the first developed country to fall into arrears with the IMF.",
+    src: [SRC.esm, ["Al Jazeera", "https://www.aljazeera.com/amp/economy/2015/7/1/greece-misses-imf-payment"]] },
+  { d: "2015-07-05", c: "pol", k: 1, s: "Referendum “No”", t: "Referendum: 61% vote “No”",
+    x: "Voters reject the creditors' last offer. Within a week the government accepts tougher terms to stay in the euro." },
+  { d: "2015-07-13", c: "eu", t: "Euro summit deal after an all-night session",
+    x: "Leaders agree to negotiate a third programme in return for immediate reforms; a temporary euro exit had been openly discussed." },
+  { d: "2015-07-20", c: "bank", t: "Banks reopen; controls stay",
+    x: "After three weeks banks reopen, but limits on withdrawals and transfers abroad remain for four more years." },
+  { d: "2015-08-19", c: "eu", k: 1, s: "3rd bailout", t: "Third bailout from the ESM",
+    x: "The ESM approves a programme of up to €86bn; €61.9bn is eventually paid out, part of it to recapitalise the banks again.",
+    src: [SRC.esm, SRC.esmGr] },
+  { d: "2015-09-20", c: "pol", t: "Tsipras wins a second election",
+    x: "Syriza is re-elected and implements the third programme." },
+  { d: "2015-12-01", c: "bank", t: "Third bank recapitalisation",
+    x: "After the 2015 deposit flight the four big banks are recapitalised again; the ESM lends €5.4bn for Piraeus and NBG.", dl: "Dec 2015",
+    src: [["ESM", "https://www.esm.europa.eu/content/why-was-bank-recapitalisation-part-greek-esm-programme"]] },
+  { d: "2017-01-23", c: "eu", t: "Short-term debt relief",
+    x: "The ESM and EFSF approve measures to cut interest-rate risk on Greece's official loans.",
+    src: [SRC.esm] },
+  { d: "2017-07-25", c: "mkt", t: "Back on the bond market after three years",
+    x: "Greece sells €3bn of five-year bonds at 4.625%, a step towards leaving the programme.",
+    src: [SRC.esm] },
+  { d: "2018-06-22", c: "eu", t: "Medium-term debt relief",
+    x: "The Eurogroup extends maturities of EFSF loans by ten years, defers interest and adds a final tranche to build a cash buffer.",
+    src: [SRC.esm] },
+  { d: "2018-08-20", c: "eu", k: 1, s: "Programmes end", t: "Third programme ends",
+    x: "Greece leaves eight years of bailout programmes and enters enhanced surveillance by the European institutions.",
+    src: [SRC.esm] },
+  { d: "2019-07-07", c: "pol", t: "New Democracy wins; Mitsotakis becomes prime minister",
+    x: "Kyriakos Mitsotakis wins an outright majority." },
+  { d: "2019-09-01", c: "bank", k: 1, s: "Controls lifted", t: "Capital controls fully lifted",
+    x: "The last limits on transfers abroad end after 50 months.",
+    src: [["VOA / AP", "https://www.voanews.com/europe/greece-ends-crisis-era-capital-controls"]] },
+  { d: "2020-03-18", c: "mkt", t: "Pandemic: the ECB buys Greek bonds too",
+    x: "The ECB's pandemic purchase programme (PEPP) includes Greek bonds despite their junk rating, keeping borrowing costs low while debt jumps.",
+    src: [["ECB press release", "https://www.ecb.europa.eu/press/pr/date/2020/html/ecb.pr200318_1~3949d6f266.en.html"]] },
+  { d: "2022-04-04", c: "eu", t: "IMF loans repaid early",
+    x: "Greece repays all remaining IMF loans two years ahead of schedule.",
+    src: [["IMF", "https://www.imf.org/en/News/Articles/2022/06/21/pr22218-greece-imf-executive-board-concludes-2022-article-iv-consultation"]] },
+  { d: "2022-08-20", c: "eu", t: "Enhanced surveillance ends",
+    x: "Greece leaves the enhanced surveillance framework; lighter post-programme monitoring continues until most loans are repaid.",
+    src: [["GTP", "https://news.gtp.gr/2022/08/22/greece-exits-enhanced-surveillance-enters-new-era/"]] },
+  { d: "2022-12-15", c: "eu", t: "Early repayment of first-bailout loans begins",
+    x: "Greece starts repaying the 2010 bilateral euro-area loans early each December: €2.6bn in 2022, €5.3bn in 2023, €7.9bn in 2024 and €5.3bn in 2025.", dl: "Dec 2022",
+    src: [["Proto Thema", "https://en.protothema.gr/2025/12/27/how-greece-is-closing-the-loans-of-the-first-memorandum-earlier/"]] },
+  { d: "2023-10-20", c: "mkt", k: 1, s: "Investment grade", t: "Investment grade again",
+    x: "S&P becomes the first of the three big agencies to lift Greece back to investment grade (BBB−), after 13 years.",
+    src: [["ESM blog", "https://www.esm.europa.eu/print/pdf/node/6351"]] },
+  { d: "2026-11-17", c: "eu", k: 1, s: "No longer #1", t: "No longer the EU's highest debt",
+    x: "The Commission's autumn forecast puts Greek debt at 135.7% of GDP at the end of 2026, below Italy's 137.9%, and at 126.6% in 2028.",
+    src: [["European Commission", "https://economy-finance.ec.europa.eu/economic-surveillance-eu-member-states/country-pages-including-country-reports/greece/economic-forecast-greece_en"]] },
+];
+const PHASES = [
+  { a: "2001-01-01", b: "2008-09-15", l: "Euro boom", s: "Boom", tone: "soft" },
+  { a: "2010-05-02", b: "2012-03-13", l: "1st programme", s: "1st" },
+  { a: "2012-03-13", b: "2015-06-30", l: "2nd programme", s: "2nd" },
+  { a: "2015-08-19", b: "2018-08-20", l: "3rd programme", s: "3rd" },
+  { a: "2018-08-20", b: "2022-08-20", l: "Enhanced surveillance", s: "Surv.", tone: "soft" },
+];
+const CONTROLS = { a: "2015-06-28", b: "2019-09-01", l: "Capital controls" };
+const CATS = [
+  { k: "eu", l: "Bailouts and debt", v: "--c-eu" },
+  { k: "mkt", l: "Markets and ECB", v: "--c-mkt" },
+  { k: "pol", l: "Politics", v: "--c-pol" },
+  { k: "bank", l: "Banks", v: "--c-bank" },
+  { k: "stat", l: "Budget figures", v: "--c-stat" },
+];
+
+const SER = {"spread":[["2000-01",6.6,5.54,1.06],["2000-02",6.48,5.51,0.97],["2000-03",6.24,5.33,0.91],["2000-04",6.09,5.22,0.87],["2000-05",6.18,5.38,0.8],["2000-06",6.06,5.19,0.87],["2000-07",6.08,5.27,0.81],["2000-08",6.04,5.21,0.83],["2000-09",6.05,5.26,0.79],["2000-10",5.97,5.21,0.76],["2000-11",5.87,5.15,0.72],["2000-12",5.54,4.89,0.65],["2001-01",5.35,4.8,0.55],["2001-02",5.35,4.78,0.57],["2001-03",5.28,4.67,0.61],["2001-04",5.39,4.83,0.56],["2001-05",5.54,5.05,0.49],["2001-06",5.48,5.0,0.48],["2001-07",5.51,5.02,0.49],["2001-08",5.33,4.82,0.51],["2001-09",5.31,4.81,0.5],["2001-10",5.07,4.6,0.47],["2001-11",4.9,4.45,0.45],["2001-12",5.13,4.74,0.39],["2002-01",5.24,4.86,0.38],["2002-02",5.31,4.92,0.39],["2002-03",5.5,5.16,0.34],["2002-04",5.51,5.15,0.36],["2002-05",5.52,5.17,0.35],["2002-06",5.37,5.02,0.35],["2002-07",5.21,4.87,0.34],["2002-08",4.95,4.59,0.36],["2002-09",4.73,4.38,0.35],["2002-10",4.79,4.46,0.33],["2002-11",4.76,4.48,0.28],["2002-12",4.58,4.33,0.25],["2003-01",4.43,4.18,0.25],["2003-02",4.24,3.95,0.29],["2003-03",4.26,4.0,0.26],["2003-04",4.38,4.15,0.23],["2003-05",4.02,3.82,0.2],["2003-06",3.81,3.62,0.19],["2003-07",4.12,3.97,0.15],["2003-08",4.29,4.13,0.16],["2003-09",4.32,4.17,0.15],["2003-10",4.38,4.22,0.16],["2003-11",4.51,4.35,0.16],["2003-12",4.45,4.29,0.16],["2004-01",4.37,4.17,0.2],["2004-02",4.35,4.11,0.24],["2004-03",4.17,3.91,0.26],["2004-04",4.35,4.1,0.25],["2004-05",4.49,4.25,0.24],["2004-06",4.55,4.31,0.24],["2004-07",4.44,4.24,0.2],["2004-08",4.28,4.08,0.2],["2004-09",4.22,4.02,0.2],["2004-10",4.11,3.89,0.22],["2004-11",3.97,3.78,0.19],["2004-12",3.77,3.58,0.19],["2005-01",3.69,3.56,0.13],["2005-02",3.69,3.54,0.15],["2005-03",3.92,3.7,0.22],["2005-04",3.76,3.48,0.28],["2005-05",3.6,3.3,0.3],["2005-06",3.44,3.13,0.31],["2005-07",3.46,3.2,0.26],["2005-08",3.47,3.23,0.24],["2005-09",3.3,3.07,0.23],["2005-10",3.45,3.24,0.21],["2005-11",3.67,3.45,0.22],["2005-12",3.57,3.34,0.23],["2006-01",3.6,3.32,0.28],["2006-02",3.77,3.47,0.3],["2006-03",3.95,3.64,0.31],["2006-04",4.23,3.89,0.34],["2006-05",4.3,3.96,0.34],["2006-06",4.31,3.96,0.35],["2006-07",4.33,4.01,0.32],["2006-08",4.19,3.88,0.31],["2006-09",4.06,3.75,0.31],["2006-10",4.08,3.79,0.29],["2006-11",3.98,3.71,0.27],["2006-12",4.04,3.77,0.27],["2007-01",4.28,4.02,0.26],["2007-02",4.3,4.05,0.25],["2007-03",4.2,3.94,0.26],["2007-04",4.4,4.15,0.25],["2007-05",4.51,4.28,0.23],["2007-06",4.8,4.56,0.24],["2007-07",4.79,4.5,0.29],["2007-08",4.62,4.3,0.32],["2007-09",4.56,4.22,0.34],["2007-10",4.58,4.28,0.3],["2007-11",4.43,4.09,0.34],["2007-12",4.53,4.21,0.32],["2008-01",4.4,4.03,0.37],["2008-02",4.36,3.95,0.41],["2008-03",4.42,3.8,0.62],["2008-04",4.54,4.04,0.5],["2008-05",4.74,4.2,0.54],["2008-06",5.17,4.52,0.65],["2008-07",5.15,4.49,0.66],["2008-08",4.87,4.2,0.67],["2008-09",4.88,4.09,0.79],["2008-10",4.93,3.88,1.05],["2008-11",5.09,3.56,1.53],["2008-12",5.08,3.05,2.03],["2009-01",5.6,3.07,2.53],["2009-02",5.7,3.13,2.57],["2009-03",5.87,3.02,2.85],["2009-04",5.5,3.13,2.37],["2009-05",5.22,3.37,1.85],["2009-06",5.33,3.47,1.86],["2009-07",4.89,3.34,1.55],["2009-08",4.52,3.31,1.21],["2009-09",4.56,3.26,1.3],["2009-10",4.57,3.21,1.36],["2009-11",4.84,3.22,1.62],["2009-12",5.49,3.14,2.35],["2010-01",6.02,3.26,2.76],["2010-02",6.46,3.17,3.29],["2010-03",6.24,3.1,3.14],["2010-04",7.83,3.06,4.77],["2010-05",7.97,2.73,5.24],["2010-06",9.1,2.54,6.56],["2010-07",10.34,2.62,7.72],["2010-08",10.7,2.35,8.35],["2010-09",11.34,2.3,9.04],["2010-10",9.57,2.35,7.22],["2010-11",11.52,2.53,8.99],["2010-12",12.01,2.91,9.1],["2011-01",11.73,3.02,8.71],["2011-02",11.4,3.2,8.2],["2011-03",12.44,3.21,9.23],["2011-04",13.86,3.34,10.52],["2011-05",15.94,3.06,12.88],["2011-06",16.69,2.89,13.8],["2011-07",16.15,2.74,13.41],["2011-08",15.9,2.21,13.69],["2011-09",17.78,1.83,15.95],["2011-10",18.04,2.0,16.04],["2011-11",17.92,1.87,16.05],["2011-12",21.14,1.93,19.21],["2012-01",25.91,1.82,24.09],["2012-02",29.24,1.85,27.39],["2012-03",19.07,1.83,17.24],["2012-04",21.48,1.62,19.86],["2012-05",26.9,1.34,25.56],["2012-06",27.82,1.3,26.52],["2012-07",25.82,1.24,24.58],["2012-08",24.34,1.34,23.0],["2012-09",20.91,1.49,19.42],["2012-10",17.96,1.47,16.49],["2012-11",17.2,1.34,15.86],["2012-12",13.33,1.3,12.03],["2013-01",11.1,1.51,9.59],["2013-02",10.95,1.54,9.41],["2013-03",11.38,1.35,10.03],["2013-04",11.58,1.2,10.38],["2013-05",9.07,1.29,7.78],["2013-06",10.07,1.53,8.54],["2013-07",10.53,1.56,8.97],["2013-08",10.01,1.73,8.28],["2013-09",10.15,1.89,8.26],["2013-10",8.74,1.76,6.98],["2013-11",8.41,1.68,6.73],["2013-12",8.66,1.8,6.86],["2014-01",8.18,1.76,6.42],["2014-02",7.7,1.56,6.14],["2014-03",6.9,1.51,5.39],["2014-04",6.2,1.46,4.74],["2014-05",6.38,1.33,5.05],["2014-06",5.93,1.26,4.67],["2014-07",6.1,1.11,4.99],["2014-08",6.09,0.95,5.14],["2014-09",5.89,0.92,4.97],["2014-10",7.26,0.79,6.47],["2014-11",8.1,0.72,7.38],["2014-12",8.42,0.59,7.83],["2015-01",9.48,0.39,9.09],["2015-02",9.72,0.3,9.42],["2015-03",10.52,0.23,10.29],["2015-04",12.0,0.12,11.88],["2015-05",10.95,0.56,10.39],["2015-06",11.43,0.79,10.64],["2015-08",10.26,0.61,9.65],["2015-09",8.54,0.65,7.89],["2015-10",7.81,0.52,7.29],["2015-11",7.41,0.52,6.89],["2015-12",8.21,0.55,7.66],["2016-01",9.08,0.43,8.65],["2016-02",10.41,0.17,10.24],["2016-03",9.12,0.17,8.95],["2016-04",9.03,0.13,8.9],["2016-05",7.64,0.13,7.51],["2016-06",7.92,-0.02,7.94],["2016-07",7.99,-0.15,8.14],["2016-08",8.19,-0.13,8.32],["2016-09",8.34,-0.09,8.43],["2016-10",8.33,0.0,8.33],["2016-11",7.33,0.19,7.14],["2016-12",6.94,0.25,6.69],["2017-01",7.04,0.25,6.79],["2017-02",7.52,0.26,7.26],["2017-03",7.17,0.35,6.82],["2017-04",6.7,0.22,6.48],["2017-05",5.86,0.34,5.52],["2017-06",5.76,0.25,5.51],["2017-07",5.33,0.46,4.87],["2017-08",5.55,0.35,5.2],["2017-09",5.56,0.35,5.21],["2017-10",5.59,0.37,5.22],["2017-11",5.22,0.31,4.91],["2017-12",4.44,0.3,4.14],["2018-01",3.79,0.47,3.32],["2018-02",4.14,0.66,3.48],["2018-03",4.27,0.53,3.74],["2018-04",4.04,0.48,3.56],["2018-05",4.29,0.45,3.84],["2018-06",4.39,0.33,4.06],["2018-07",3.88,0.28,3.6],["2018-08",4.18,0.29,3.89],["2018-09",4.17,0.37,3.8],["2018-10",4.37,0.4,3.97],["2018-11",4.42,0.31,4.11],["2018-12",4.28,0.19,4.09],["2019-01",4.21,0.13,4.08],["2019-02",3.84,0.06,3.78],["2019-03",3.76,0.01,3.75],["2019-04",3.42,-0.04,3.46],["2019-05",3.37,-0.13,3.5],["2019-06",2.67,-0.31,2.98],["2019-07",2.16,-0.39,2.55],["2019-08",1.98,-0.65,2.63],["2019-09",1.5,-0.59,2.09],["2019-10",1.34,-0.47,1.81],["2019-11",1.36,-0.35,1.71],["2019-12",1.42,-0.3,1.72],["2020-01",1.34,-0.31,1.65],["2020-02",1.07,-0.47,1.54],["2020-03",1.97,-0.54,2.51],["2020-04",2.05,-0.45,2.5],["2020-05",1.93,-0.52,2.45],["2020-06",1.32,-0.43,1.75],["2020-07",1.14,-0.52,1.66],["2020-08",1.08,-0.52,1.6],["2020-09",1.08,-0.52,1.6],["2020-10",0.9,-0.61,1.51],["2020-11",0.75,-0.61,1.36],["2020-12",0.63,-0.62,1.25],["2021-01",0.65,-0.58,1.23],["2021-02",0.81,-0.45,1.26],["2021-03",0.91,-0.36,1.27],["2021-04",0.88,-0.33,1.21],["2021-05",0.99,-0.22,1.21],["2021-06",0.81,-0.29,1.1],["2021-07",0.7,-0.45,1.15],["2021-08",0.59,-0.54,1.13],["2021-09",0.8,-0.36,1.16],["2021-10",0.96,-0.21,1.17],["2021-11",1.22,-0.31,1.53],["2021-12",1.29,-0.38,1.67],["2022-01",1.62,-0.12,1.74],["2022-02",2.46,0.15,2.31],["2022-03",2.61,0.28,2.33],["2022-04",2.89,0.75,2.14],["2022-05",3.54,0.95,2.59],["2022-06",3.93,1.45,2.48],["2022-07",3.38,1.08,2.3],["2022-08",3.46,1.03,2.43],["2022-09",4.44,1.8,2.64],["2022-10",4.87,2.19,2.68],["2022-11",4.42,2.07,2.35],["2022-12",4.22,2.09,2.13],["2023-01",4.29,2.19,2.1],["2023-02",4.26,2.37,1.89],["2023-03",4.29,2.38,1.91],["2023-04",4.22,2.36,1.86],["2023-05",3.98,2.34,1.64],["2023-06",3.71,2.38,1.33],["2023-07",3.85,2.46,1.39],["2023-08",3.88,2.55,1.33],["2023-09",4.08,2.66,1.42],["2023-10",4.3,2.82,1.48],["2023-11",3.88,2.6,1.28],["2023-12",3.28,2.1,1.18],["2024-01",3.29,2.18,1.11],["2024-02",3.45,2.33,1.12],["2024-03",3.37,2.35,1.02],["2024-04",3.49,2.45,1.04],["2024-05",3.55,2.52,1.03],["2024-06",3.65,2.48,1.17],["2024-07",3.5,2.46,1.04],["2024-08",3.31,2.21,1.1],["2024-09",3.19,2.17,1.02],["2024-10",3.16,2.23,0.93],["2024-11",3.19,2.31,0.88],["2024-12",3.05,2.18,0.87],["2025-01",3.35,2.48,0.87],["2025-02",3.29,2.4,0.89],["2025-03",3.6,2.74,0.86],["2025-04",3.44,2.51,0.93],["2025-05",3.37,2.56,0.81],["2025-06",3.29,2.52,0.77],["2025-07",3.36,2.63,0.73],["2025-08",3.37,2.67,0.7],["2025-09",3.39,2.69,0.7],["2025-10",3.3,2.62,0.68],["2025-11",3.3,2.66,0.64],["2025-12",3.44,2.81,0.63],["2026-01",3.43,2.81,0.62],["2026-02",3.39,2.74,0.65],["2026-03",3.71,2.91,0.8],["2026-04",3.78,3.0,0.78],["2026-05",3.75,3.04,0.71],["2026-06",3.64,2.96,0.68],["2026-07",3.79,3.07,0.72],["2026-08",3.87,3.19,0.69],["2026-09",4.22,3.47,0.75],["2026-10",4.41,3.42,0.99],["2026-11",4.19,3.29,0.9]],"debt":[["2000-Q1",106.8],["2000-Q2",109.7],["2000-Q3",109.9],["2000-Q4",108.9],["2001-Q1",111.1],["2001-Q2",109.9],["2001-Q3",107.5],["2001-Q4",110.5],["2002-Q1",107.7],["2002-Q2",106.2],["2002-Q3",105.6],["2002-Q4",107.9],["2003-Q1",105.0],["2003-Q2",105.1],["2003-Q3",102.8],["2003-Q4",104.3],["2004-Q1",105.5],["2004-Q2",109.0],["2004-Q3",107.4],["2004-Q4",105.5],["2005-Q1",105.8],["2005-Q2",109.2],["2005-Q3",110.3],["2005-Q4",109.9],["2006-Q1",107.7],["2006-Q2",107.5],["2006-Q3",106.2],["2006-Q4",105.3],["2007-Q1",106.5],["2007-Q2",105.1],["2007-Q3",103.6],["2007-Q4",104.6],["2008-Q1",105.4],["2008-Q2",106.6],["2008-Q3",108.0],["2008-Q4",110.9],["2009-Q1",119.2],["2009-Q2",123.7],["2009-Q3",126.6],["2009-Q4",128.5],["2010-Q1",132.1],["2010-Q2",135.6],["2010-Q3",143.3],["2010-Q4",147.8],["2011-Q1",157.1],["2011-Q2",160.1],["2011-Q3",166.1],["2011-Q4",175.1],["2012-Q1",141.4],["2012-Q2",155.6],["2012-Q3",159.0],["2012-Q4",164.1],["2013-Q1",167.4],["2013-Q2",175.5],["2013-Q3",177.2],["2013-Q4",180.4],["2014-Q1",181.3],["2014-Q2",184.1],["2014-Q3",182.3],["2014-Q4",182.7],["2015-Q1",173.5],["2015-Q2",173.0],["2015-Q3",175.4],["2015-Q4",179.6],["2016-Q1",178.9],["2016-Q2",182.7],["2016-Q3",179.8],["2016-Q4",183.1],["2017-Q1",180.0],["2017-Q2",178.9],["2017-Q3",179.7],["2017-Q4",182.1],["2018-Q1",184.4],["2018-Q2",184.6],["2018-Q3",190.0],["2018-Q4",189.0],["2019-Q1",189.8],["2019-Q2",187.6],["2019-Q3",185.3],["2019-Q4",183.2],["2020-Q1",183.5],["2020-Q2",194.6],["2020-Q3",202.7],["2020-Q4",209.4],["2021-Q1",212.9],["2021-Q2",211.5],["2021-Q3",206.3],["2021-Q4",197.3],["2022-Q1",193.5],["2022-Q2",188.5],["2022-Q3",182.3],["2022-Q4",177.8],["2023-Q1",174.0],["2023-Q2",171.5],["2023-Q3",168.9],["2023-Q4",164.3],["2024-Q1",162.1],["2024-Q2",160.3],["2024-Q3",158.6],["2024-Q4",154.2],["2025-Q1",152.9],["2025-Q2",152.0],["2025-Q3",149.8],["2025-Q4",146.2],["2026-Q1",143.5],["2026-Q2",140.8]],"gdp":[["2000-Q1",71.84],["2000-Q2",72.85],["2000-Q3",74.04],["2000-Q4",75.02],["2001-Q1",76.22],["2001-Q2",76.03],["2001-Q3",77.4],["2001-Q4",77.93],["2002-Q1",78.64],["2002-Q2",80.52],["2002-Q3",81.1],["2002-Q4",81.8],["2003-Q1",83.35],["2003-Q2",84.86],["2003-Q3",85.46],["2003-Q4",87.07],["2004-Q1",88.85],["2004-Q2",88.98],["2004-Q3",90.23],["2004-Q4",90.35],["2005-Q1",89.59],["2005-Q2",90.12],["2005-Q3",91.5],["2005-Q4",92.05],["2006-Q1",95.15],["2006-Q2",95.79],["2006-Q3",96.42],["2006-Q4",99.05],["2007-Q1",98.52],["2007-Q2",101.08],["2007-Q3",100.59],["2007-Q4",99.45],["2008-Q1",100.84],["2008-Q2",99.93],["2008-Q3",99.96],["2008-Q4",99.27],["2009-Q1",94.27],["2009-Q2",96.69],["2009-Q3",96.36],["2009-Q4",96.21],["2010-Q1",95.11],["2010-Q2",91.03],["2010-Q3",88.08],["2010-Q4",87.7],["2011-Q1",84.55],["2011-Q2",82.99],["2011-Q3",81.17],["2011-Q4",77.52],["2012-Q1",76.82],["2012-Q2",74.99],["2012-Q3",73.9],["2012-Q4",73.13],["2013-Q1",72.61],["2013-Q2",72.69],["2013-Q3",73.14],["2013-Q4",73.5],["2014-Q1",73.35],["2014-Q2",73.42],["2014-Q3",74.15],["2014-Q4",73.59],["2015-Q1",73.89],["2015-Q2",73.73],["2015-Q3",72.21],["2015-Q4",73.96],["2016-Q1",73.23],["2016-Q2",73.2],["2016-Q3",73.39],["2016-Q4",73.83],["2017-Q1",73.97],["2017-Q2",74.36],["2017-Q3",75.03],["2017-Q4",74.46],["2018-Q1",75.6],["2018-Q2",75.73],["2018-Q3",75.94],["2018-Q4",76.41],["2019-Q1",77.28],["2019-Q2",78.0],["2019-Q3",77.61],["2019-Q4",77.52],["2020-Q1",76.0],["2020-Q2",65.54],["2020-Q3",69.58],["2020-Q4",71.35],["2021-Q1",74.37],["2021-Q2",75.39],["2021-Q3",77.61],["2021-Q4",78.58],["2022-Q1",80.07],["2022-Q2",80.24],["2022-Q3",81.1],["2022-Q4",81.92],["2023-Q1",81.73],["2023-Q2",82.71],["2023-Q3",82.47],["2023-Q4",83.13],["2024-Q1",83.44],["2024-Q2",84.3],["2024-Q3",84.43],["2024-Q4",84.89],["2025-Q1",85.37],["2025-Q2",85.83],["2025-Q3",86.25],["2025-Q4",86.7],["2026-Q1",86.99],["2026-Q2",87.37],["2026-Q3",88.0]],"une":[["2000-01",11.5],["2000-02",11.6],["2000-03",11.6],["2000-04",11.5],["2000-05",11.5],["2000-06",11.4],["2000-07",11.3],["2000-08",11.2],["2000-09",11.2],["2000-10",10.6],["2000-11",10.7],["2000-12",10.6],["2001-01",10.5],["2001-02",10.5],["2001-03",10.5],["2001-04",10.7],["2001-05",10.7],["2001-06",10.7],["2001-07",10.7],["2001-08",10.6],["2001-09",10.6],["2001-10",10.9],["2001-11",10.9],["2001-12",10.8],["2002-01",10.7],["2002-02",10.7],["2002-03",10.7],["2002-04",10.3],["2002-05",10.3],["2002-06",10.3],["2002-07",10.3],["2002-08",10.2],["2002-09",10.2],["2002-10",10.0],["2002-11",10.0],["2002-12",10.0],["2003-01",9.8],["2003-02",9.7],["2003-03",9.7],["2003-04",9.7],["2003-05",9.7],["2003-06",9.7],["2003-07",9.7],["2003-08",9.7],["2003-09",9.7],["2003-10",9.9],["2003-11",9.9],["2003-12",9.9],["2004-01",11.1],["2004-02",10.5],["2004-03",10.7],["2004-04",10.7],["2004-05",10.6],["2004-06",10.6],["2004-07",10.7],["2004-08",10.7],["2004-09",10.5],["2004-10",10.5],["2004-11",10.4],["2004-12",10.2],["2005-01",10.0],["2005-02",9.8],["2005-03",10.0],["2005-04",10.0],["2005-05",10.0],["2005-06",10.2],["2005-07",10.3],["2005-08",10.2],["2005-09",10.5],["2005-10",10.1],["2005-11",9.6],["2005-12",9.6],["2006-01",9.2],["2006-02",9.5],["2006-03",9.0],["2006-04",9.0],["2006-05",9.3],["2006-06",9.2],["2006-07",8.8],["2006-08",8.9],["2006-09",9.0],["2006-10",8.4],["2006-11",8.9],["2006-12",9.0],["2007-01",8.4],["2007-02",8.6],["2007-03",8.9],["2007-04",8.5],["2007-05",8.4],["2007-06",8.6],["2007-07",8.4],["2007-08",8.3],["2007-09",8.7],["2007-10",8.3],["2007-11",7.7],["2007-12",8.3],["2008-01",7.5],["2008-02",7.5],["2008-03",8.2],["2008-04",7.7],["2008-05",7.3],["2008-06",7.9],["2008-07",7.6],["2008-08",7.7],["2008-09",8.1],["2008-10",7.7],["2008-11",7.7],["2008-12",8.6],["2009-01",9.0],["2009-02",9.1],["2009-03",9.1],["2009-04",9.5],["2009-05",9.4],["2009-06",9.4],["2009-07",10.0],["2009-08",10.1],["2009-09",9.9],["2009-10",10.3],["2009-11",11.0],["2009-12",10.2],["2010-01",11.2],["2010-02",11.8],["2010-03",11.4],["2010-04",12.3],["2010-05",12.6],["2010-06",12.6],["2010-07",13.2],["2010-08",13.3],["2010-09",13.5],["2010-10",14.3],["2010-11",14.3],["2010-12",14.9],["2011-01",15.1],["2011-02",15.7],["2011-03",16.3],["2011-04",16.3],["2011-05",17.4],["2011-06",17.2],["2011-07",18.0],["2011-08",19.3],["2011-09",18.9],["2011-10",20.6],["2011-11",20.8],["2011-12",21.3],["2012-01",21.6],["2012-02",22.3],["2012-03",22.9],["2012-04",23.7],["2012-05",24.0],["2012-06",25.3],["2012-07",25.5],["2012-08",25.9],["2012-09",26.5],["2012-10",26.3],["2012-11",27.1],["2012-12",26.8],["2013-01",27.3],["2013-02",27.3],["2013-03",27.6],["2013-04",28.0],["2013-05",27.9],["2013-06",28.0],["2013-07",28.3],["2013-08",27.7],["2013-09",28.2],["2013-10",27.8],["2013-11",27.8],["2013-12",27.7],["2014-01",27.3],["2014-02",27.5],["2014-03",27.0],["2014-04",27.3],["2014-05",27.2],["2014-06",26.5],["2014-07",26.5],["2014-08",26.4],["2014-09",26.1],["2014-10",26.1],["2014-11",25.7],["2014-12",25.9],["2015-01",25.6],["2015-02",25.7],["2015-03",26.2],["2015-04",25.1],["2015-05",25.0],["2015-06",24.9],["2015-07",24.9],["2015-08",24.6],["2015-09",24.7],["2015-10",24.7],["2015-11",24.4],["2015-12",24.1],["2016-01",24.6],["2016-02",24.1],["2016-03",24.3],["2016-04",23.6],["2016-05",23.9],["2016-06",23.9],["2016-07",23.6],["2016-08",23.9],["2016-09",23.7],["2016-10",23.3],["2016-11",23.8],["2016-12",24.0],["2017-01",23.2],["2017-02",23.1],["2017-03",22.6],["2017-04",21.8],["2017-05",22.2],["2017-06",21.7],["2017-07",21.1],["2017-08",21.1],["2017-09",21.2],["2017-10",21.2],["2017-11",21.4],["2017-12",21.3],["2018-01",20.8],["2018-02",21.0],["2018-03",20.6],["2018-04",20.2],["2018-05",19.6],["2018-06",19.5],["2018-07",19.4],["2018-08",19.4],["2018-09",19.3],["2018-10",19.2],["2018-11",19.1],["2018-12",19.0],["2019-01",19.5],["2019-02",19.1],["2019-03",18.4],["2019-04",18.5],["2019-05",17.5],["2019-06",17.4],["2019-07",17.9],["2019-08",17.4],["2019-09",17.4],["2019-10",17.4],["2019-11",17.0],["2019-12",16.9],["2020-01",16.6],["2020-02",15.8],["2020-03",16.7],["2020-04",18.5],["2020-05",19.7],["2020-06",20.3],["2020-07",17.7],["2020-08",17.0],["2020-09",17.0],["2020-10",17.8],["2020-11",17.5],["2020-12",16.7],["2021-01",16.0],["2021-02",15.9],["2021-03",16.5],["2021-04",17.1],["2021-05",16.0],["2021-06",15.1],["2021-07",14.1],["2021-08",14.1],["2021-09",13.3],["2021-10",13.2],["2021-11",13.2],["2021-12",13.0],["2022-01",13.1],["2022-02",12.9],["2022-03",12.5],["2022-04",12.5],["2022-05",12.9],["2022-06",12.5],["2022-07",12.8],["2022-08",12.4],["2022-09",12.1],["2022-10",11.8],["2022-11",11.6],["2022-12",12.1],["2023-01",10.5],["2023-02",11.1],["2023-03",11.4],["2023-04",11.4],["2023-05",11.3],["2023-06",11.7],["2023-07",11.6],["2023-08",11.4],["2023-09",10.9],["2023-10",10.8],["2023-11",10.1],["2023-12",10.4],["2024-01",11.7],["2024-02",11.5],["2024-03",10.6],["2024-04",10.8],["2024-05",10.6],["2024-06",9.0],["2024-07",9.7],["2024-08",9.5],["2024-09",9.6],["2024-10",9.7],["2024-11",9.7],["2024-12",9.4],["2025-01",9.7],["2025-02",9.1],["2025-03",9.2],["2025-04",8.9],["2025-05",8.7],["2025-06",9.2],["2025-07",8.8],["2025-08",8.8],["2025-09",8.7],["2025-10",8.9],["2025-11",8.6],["2025-12",8.1],["2026-01",8.9],["2026-02",10.0],["2026-03",10.3],["2026-04",9.0],["2026-05",7.9],["2026-06",8.1],["2026-07",8.4],["2026-08",7.9],["2026-09",8.0],["2026-10",7.7]],"dep":[["2003-01",122.2],["2003-02",121.2],["2003-03",120.0],["2003-04",121.2],["2003-05",119.6],["2003-06",121.5],["2003-07",121.0],["2003-08",122.0],["2003-09",120.8],["2003-10",120.4],["2003-11",119.5],["2003-12",123.9],["2004-01",122.8],["2004-02",123.1],["2004-03",124.3],["2004-04",125.1],["2004-05",124.9],["2004-06",127.6],["2004-07",129.2],["2004-08",129.3],["2004-09",131.7],["2004-10",131.9],["2004-11",132.6],["2004-12",135.8],["2005-01",135.2],["2005-02",136.6],["2005-03",137.2],["2005-04",138.7],["2005-05",139.7],["2005-06",144.6],["2005-07",144.0],["2005-08",145.1],["2005-09",146.9],["2005-10",150.0],["2005-11",151.2],["2005-12",157.1],["2006-01",155.1],["2006-02",155.8],["2006-03",157.3],["2006-04",158.3],["2006-05",159.4],["2006-06",163.8],["2006-07",163.9],["2006-08",164.2],["2006-09",164.5],["2006-10",164.2],["2006-11",165.2],["2006-12",172.2],["2007-01",170.4],["2007-02",170.2],["2007-03",174.2],["2007-04",175.1],["2007-05",175.4],["2007-06",182.2],["2007-07",185.9],["2007-08",185.5],["2007-09",186.1],["2007-10",184.9],["2007-11",187.4],["2007-12",193.9],["2008-01",193.6],["2008-02",194.9],["2008-03",198.0],["2008-04",200.3],["2008-05",202.9],["2008-06",207.3],["2008-07",207.5],["2008-08",211.2],["2008-09",215.7],["2008-10",219.9],["2008-11",221.5],["2008-12",225.2],["2009-01",226.7],["2009-02",227.3],["2009-03",227.9],["2009-04",231.3],["2009-05",229.9],["2009-06",234.8],["2009-07",232.0],["2009-08",233.6],["2009-09",234.0],["2009-10",231.6],["2009-11",230.6],["2009-12",234.5],["2010-01",229.6],["2010-02",226.0],["2010-03",224.7],["2010-04",218.6],["2010-05",216.3],["2010-06",214.1],["2010-07",208.7],["2010-08",209.4],["2010-09",208.3],["2010-10",207.0],["2010-11",204.5],["2010-12",204.5],["2011-01",200.4],["2011-02",197.6],["2011-03",193.7],["2011-04",191.1],["2011-05",186.2],["2011-06",183.0],["2011-07",181.8],["2011-08",182.9],["2011-09",177.7],["2011-10",170.5],["2011-11",166.6],["2011-12",168.9],["2012-01",163.2],["2012-02",158.6],["2012-03",160.0],["2012-04",161.1],["2012-05",152.5],["2012-06",146.0],["2012-07",149.0],["2012-08",148.5],["2012-09",149.4],["2012-10",149.9],["2012-11",150.2],["2012-12",156.2],["2013-01",155.2],["2013-02",158.0],["2013-03",158.1],["2013-04",156.2],["2013-05",156.9],["2013-06",156.4],["2013-07",155.8],["2013-08",155.8],["2013-09",154.5],["2013-10",153.7],["2013-11",153.5],["2013-12",156.5],["2014-01",153.9],["2014-02",153.3],["2014-03",154.2],["2014-04",154.6],["2014-05",155.8],["2014-06",156.5],["2014-07",156.8],["2014-08",157.5],["2014-09",157.9],["2014-10",157.5],["2014-11",157.6],["2014-12",154.5],["2015-01",142.4],["2015-02",135.1],["2015-03",133.2],["2015-04",128.6],["2015-05",125.2],["2015-06",117.4],["2015-07",116.0],["2015-08",116.1],["2015-09",116.7],["2015-10",116.2],["2015-11",116.1],["2015-12",119.0],["2016-01",117.9],["2016-02",117.0],["2016-03",117.1],["2016-04",117.2],["2016-05",117.4],["2016-06",118.5],["2016-07",118.2],["2016-08",119.4],["2016-09",119.4],["2016-10",120.1],["2016-11",120.4],["2016-12",119.4],["2017-01",117.6],["2017-02",116.5],["2017-03",117.5],["2017-04",116.8],["2017-05",117.1],["2017-06",118.7],["2017-07",119.0],["2017-08",120.2],["2017-09",120.8],["2017-10",121.4],["2017-11",121.5],["2017-12",124.6],["2018-01",122.5],["2018-02",122.6],["2018-03",124.2],["2018-04",124.5],["2018-05",125.7],["2018-06",127.8],["2018-07",128.2],["2018-08",129.4],["2018-09",130.1],["2018-10",129.5],["2018-11",129.3],["2018-12",132.8],["2019-01",130.9],["2019-02",130.1],["2019-03",131.5],["2019-04",132.8],["2019-05",133.3],["2019-06",135.2],["2019-07",136.3],["2019-08",137.7],["2019-09",136.9],["2019-10",137.0],["2019-11",137.0],["2019-12",141.2],["2020-01",138.8],["2020-02",139.9],["2020-03",142.9],["2020-04",144.4],["2020-05",145.9],["2020-06",146.4],["2020-07",149.2],["2020-08",149.6],["2020-09",151.1],["2020-10",152.9],["2020-11",154.9],["2020-12",160.2],["2021-01",159.2],["2021-02",159.7],["2021-03",162.9],["2021-04",163.8],["2021-05",165.4],["2021-06",166.9],["2021-07",168.5],["2021-08",169.6],["2021-09",170.5],["2021-10",170.5],["2021-11",172.6],["2021-12",177.4],["2022-01",174.7],["2022-02",174.4],["2022-03",174.0],["2022-04",175.2],["2022-05",176.3],["2022-06",179.6],["2022-07",180.2],["2022-08",180.3],["2022-09",182.9],["2022-10",182.4],["2022-11",181.7],["2022-12",187.3],["2023-01",182.2],["2023-02",180.7],["2023-03",184.0],["2023-04",184.1],["2023-05",184.6],["2023-06",187.8],["2023-07",187.5],["2023-08",187.8],["2023-09",190.6],["2023-10",188.3],["2023-11",187.3],["2023-12",192.9],["2024-01",187.5],["2024-02",186.8],["2024-03",188.6],["2024-04",188.9],["2024-05",189.1],["2024-06",193.2],["2024-07",192.9],["2024-08",194.0],["2024-09",196.5],["2024-10",194.4],["2024-11",196.5],["2024-12",202.0],["2025-01",197.0],["2025-02",195.6],["2025-03",197.6],["2025-04",196.4],["2025-05",197.5],["2025-06",202.4],["2025-07",201.6],["2025-08",203.5],["2025-09",206.4],["2025-10",204.5],["2025-11",205.6],["2025-12",212.1],["2026-01",206.7],["2026-02",206.1],["2026-03",208.4],["2026-04",208.7],["2026-05",213.2],["2026-06",222.2],["2026-07",220.0],["2026-08",223.1],["2026-09",226.2],["2026-10",223.3]],"ca":[["2002-Q4",-7.0],["2003-Q1",-7.6],["2003-Q2",-7.9],["2003-Q3",-8.4],["2003-Q4",-8.7],["2004-Q1",-8.6],["2004-Q2",-8.9],["2004-Q3",-8.2],["2004-Q4",-7.9],["2005-Q1",-8.5],["2005-Q2",-8.1],["2005-Q3",-8.6],["2005-Q4",-9.1],["2006-Q1",-9.9],["2006-Q2",-11.2],["2006-Q3",-11.4],["2006-Q4",-11.6],["2007-Q1",-13.0],["2007-Q2",-13.3],["2007-Q3",-13.8],["2007-Q4",-15.4],["2008-Q1",-14.8],["2008-Q2",-15.3],["2008-Q3",-15.9],["2008-Q4",-15.3],["2009-Q1",-14.5],["2009-Q2",-13.5],["2009-Q3",-13.0],["2009-Q4",-12.5],["2010-Q1",-13.2],["2010-Q2",-11.8],["2010-Q3",-11.1],["2010-Q4",-10.1],["2011-Q1",-8.8],["2011-Q2",-9.6],["2011-Q3",-9.4],["2011-Q4",-8.8],["2012-Q1",-8.4],["2012-Q2",-6.8],["2012-Q3",-4.6],["2012-Q4",-3.6],["2013-Q1",-2.9],["2013-Q2",-2.7],["2013-Q3",-1.9],["2013-Q4",-1.4],["2014-Q1",-0.3],["2014-Q2",0.0],["2014-Q3",-0.2],["2014-Q4",-0.8],["2015-Q1",-2.0],["2015-Q2",-2.3],["2015-Q3",-1.6],["2015-Q4",-0.8],["2016-Q1",-0.3],["2016-Q2",-0.0],["2016-Q3",-1.2],["2016-Q4",-1.8],["2017-Q1",-2.0],["2017-Q2",-2.0],["2017-Q3",-1.7],["2017-Q4",-1.9],["2018-Q1",-1.9],["2018-Q2",-2.3],["2018-Q3",-2.7],["2018-Q4",-2.9],["2019-Q1",-3.2],["2019-Q2",-2.6],["2019-Q3",-2.1],["2019-Q4",-1.5],["2020-Q1",-1.5],["2020-Q2",-3.5],["2020-Q3",-6.9],["2020-Q4",-7.2],["2021-Q1",-6.8],["2021-Q2",-7.3],["2021-Q3",-5.5],["2021-Q4",-7.2],["2022-Q1",-9.3],["2022-Q2",-9.2],["2022-Q3",-9.4],["2022-Q4",-10.8],["2023-Q1",-8.9],["2023-Q2",-8.2],["2023-Q3",-7.7],["2023-Q4",-6.8],["2024-Q1",-6.7],["2024-Q2",-6.9],["2024-Q3",-7.4],["2024-Q4",-7.5],["2025-Q1",-7.7],["2025-Q2",-7.0],["2025-Q3",-6.2],["2025-Q4",-5.6],["2026-Q1",-6.4],["2026-Q2",-6.4]],"bal":[["2000-Q4",-4.2],["2001-Q1",-4.2],["2001-Q2",-4.8],["2001-Q3",-5.4],["2001-Q4",-5.6],["2002-Q1",-5.5],["2002-Q2",-5.9],["2002-Q3",-6.1],["2002-Q4",-6.2],["2003-Q1",-6.6],["2003-Q2",-6.7],["2003-Q3",-7.6],["2003-Q4",-8.0],["2004-Q1",-8.8],["2004-Q2",-10.6],["2004-Q3",-9.9],["2004-Q4",-9.1],["2005-Q1",-8.4],["2005-Q2",-8.0],["2005-Q3",-7.1],["2005-Q4",-6.3],["2006-Q1",-5.7],["2006-Q2",-5.3],["2006-Q3",-5.5],["2006-Q4",-6.0],["2007-Q1",-6.6],["2007-Q2",-7.1],["2007-Q3",-7.3],["2007-Q4",-6.8],["2008-Q1",-7.4],["2008-Q2",-8.3],["2008-Q3",-9.0],["2008-Q4",-10.3],["2009-Q1",-11.9],["2009-Q2",-11.8],["2009-Q3",-13.7],["2009-Q4",-15.4],["2010-Q1",-15.5],["2010-Q2",-14.3],["2010-Q3",-13.3],["2010-Q4",-11.4],["2011-Q1",-9.7],["2011-Q2",-10.6],["2011-Q3",-10.8],["2011-Q4",-10.5],["2012-Q1",-10.6],["2012-Q2",-9.1],["2012-Q3",-9.8],["2012-Q4",-9.3],["2013-Q1",-10.7],["2013-Q2",-16.4],["2013-Q3",-14.0],["2013-Q4",-13.6],["2014-Q1",-11.8],["2014-Q2",-4.8],["2014-Q3",-4.3],["2014-Q4",-3.8],["2015-Q1",-4.3],["2015-Q2",-4.4],["2015-Q3",-4.6],["2015-Q4",-5.9],["2016-Q1",-4.8],["2016-Q2",-3.8],["2016-Q3",-1.8],["2016-Q4",0.2],["2017-Q1",0.5],["2017-Q2",0.4],["2017-Q3",0.6],["2017-Q4",0.7],["2018-Q1",1.1],["2018-Q2",1.1],["2018-Q3",0.9],["2018-Q4",0.9],["2019-Q1",0.3],["2019-Q2",0.3],["2019-Q3",0.1],["2019-Q4",0.8],["2020-Q1",-0.0],["2020-Q2",-2.9],["2020-Q3",-5.5],["2020-Q4",-9.9],["2021-Q1",-12.2],["2021-Q2",-10.9],["2021-Q3",-9.6],["2021-Q4",-7.3],["2022-Q1",-5.6],["2022-Q2",-3.2],["2022-Q3",-3.5],["2022-Q4",-2.7],["2023-Q1",-2.9],["2023-Q2",-2.9],["2023-Q3",-1.5],["2023-Q4",-1.5],["2024-Q1",-0.7],["2024-Q2",0.1],["2024-Q3",0.7],["2024-Q4",1.4],["2025-Q1",2.5],["2025-Q2",2.2],["2025-Q3",2.6],["2025-Q4",2.0],["2026-Q1",1.7],["2026-Q2",2.1]],"pri":[["2000-Q4",2.9],["2001-Q1",2.7],["2001-Q2",2.1],["2001-Q3",1.3],["2001-Q4",0.8],["2002-Q1",0.8],["2002-Q2",0.1],["2002-Q3",-0.2],["2002-Q4",-0.5],["2003-Q1",-1.1],["2003-Q2",-1.3],["2003-Q3",-2.4],["2003-Q4",-3.0],["2004-Q1",-4.2],["2004-Q2",-4.3],["2004-Q3",-4.2],["2004-Q4",-4.1],["2005-Q1",-3.5],["2005-Q2",-3.1],["2005-Q3",-2.3],["2005-Q4",-1.5],["2006-Q1",-1.0],["2006-Q2",-0.7],["2006-Q3",-0.9],["2006-Q4",-1.6],["2007-Q1",-2.1],["2007-Q2",-2.5],["2007-Q3",-2.8],["2007-Q4",-2.2],["2008-Q1",-2.7],["2008-Q2",-3.4],["2008-Q3",-4.1],["2008-Q4",-5.4],["2009-Q1",-7.0],["2009-Q2",-8.4],["2009-Q3",-9.5],["2009-Q4",-10.3],["2010-Q1",-10.1],["2010-Q2",-8.8],["2010-Q3",-7.5],["2010-Q4",-5.3],["2011-Q1",-3.2],["2011-Q2",-3.7],["2011-Q3",-3.6],["2011-Q4",-2.8],["2012-Q1",-2.9],["2012-Q2",-2.1],["2012-Q3",-3.5],["2012-Q4",-3.9],["2013-Q1",-6.1],["2013-Q2",-12.0],["2013-Q3",-9.7],["2013-Q4",-9.4],["2014-Q1",-7.6],["2014-Q2",-0.6],["2014-Q3",-0.1],["2014-Q4",0.2],["2015-Q1",-0.4],["2015-Q2",-0.7],["2015-Q3",-0.9],["2015-Q4",-2.3],["2016-Q1",-1.4],["2016-Q2",-0.4],["2016-Q3",1.5],["2016-Q4",3.4],["2017-Q1",3.7],["2017-Q2",3.5],["2017-Q3",3.7],["2017-Q4",3.9],["2018-Q1",4.3],["2018-Q2",4.3],["2018-Q3",4.3],["2018-Q4",4.3],["2019-Q1",3.6],["2019-Q2",3.5],["2019-Q3",3.2],["2019-Q4",3.8],["2020-Q1",2.9],["2020-Q2",0.1],["2020-Q3",-2.6],["2020-Q4",-7.0],["2021-Q1",-9.3],["2021-Q2",-8.1],["2021-Q3",-7.0],["2021-Q4",-4.8],["2022-Q1",-3.2],["2022-Q2",-0.9],["2022-Q3",-1.2],["2022-Q4",-0.2],["2023-Q1",-0.2],["2023-Q2",0.1],["2023-Q3",1.7],["2023-Q4",1.9],["2024-Q1",2.8],["2024-Q2",3.7],["2024-Q3",4.3],["2024-Q4",4.9],["2025-Q1",5.8],["2025-Q2",5.5],["2025-Q3",5.8],["2025-Q4",5.1],["2026-Q1",4.8],["2026-Q2",5.2]],"pinv":[["2000-Q4",5.24],["2001-Q1",5.41],["2001-Q2",5.62],["2001-Q3",5.88],["2001-Q4",6.13],["2002-Q1",5.93],["2002-Q2",5.66],["2002-Q3",5.43],["2002-Q4",5.04],["2003-Q1",5.36],["2003-Q2",5.62],["2003-Q3",5.91],["2003-Q4",6.11],["2004-Q1",6.05],["2004-Q2",5.97],["2004-Q3",5.79],["2004-Q4",5.84],["2005-Q1",5.48],["2005-Q2",5.11],["2005-Q3",4.73],["2005-Q4",4.52],["2006-Q1",4.88],["2006-Q2",5.27],["2006-Q3",5.69],["2006-Q4",5.82],["2007-Q1",5.6],["2007-Q2",5.34],["2007-Q3",5.11],["2007-Q4",4.92],["2008-Q1",5.05],["2008-Q2",5.2],["2008-Q3",5.33],["2008-Q4",5.66],["2009-Q1",5.63],["2009-Q2",5.75],["2009-Q3",5.63],["2009-Q4",5.79],["2010-Q1",5.38],["2010-Q2",4.77],["2010-Q3",4.34],["2010-Q4",3.73],["2011-Q1",3.21],["2011-Q2",2.92],["2011-Q3",2.68],["2011-Q4",2.5],["2012-Q1",2.49],["2012-Q2",2.59],["2012-Q3",2.5],["2012-Q4",2.6],["2013-Q1",2.69],["2013-Q2",2.75],["2013-Q3",2.98],["2013-Q4",3.49],["2014-Q1",3.68],["2014-Q2",3.55],["2014-Q3",3.61],["2014-Q4",3.73],["2015-Q1",4.01],["2015-Q2",4.0],["2015-Q3",3.89],["2015-Q4",3.88],["2016-Q1",3.46],["2016-Q2",3.38],["2016-Q3",3.5],["2016-Q4",3.58],["2017-Q1",3.55],["2017-Q2",3.46],["2017-Q3",4.5],["2017-Q4",4.53],["2018-Q1",4.54],["2018-Q2",5.25],["2018-Q3",3.91],["2018-Q4",3.22],["2019-Q1",3.2],["2019-Q2",2.59],["2019-Q3",2.6],["2019-Q4",2.47],["2020-Q1",2.58],["2020-Q2",2.8],["2020-Q3",2.99],["2020-Q4",3.07],["2021-Q1",3.14],["2021-Q2",3.11],["2021-Q3",3.2],["2021-Q4",3.66],["2022-Q1",3.78],["2022-Q2",3.91],["2022-Q3",3.88],["2022-Q4",3.98],["2023-Q1",3.89],["2023-Q2",3.79],["2023-Q3",3.88],["2023-Q4",4.02],["2024-Q1",4.02],["2024-Q2",4.17],["2024-Q3",4.1],["2024-Q4",4.24],["2025-Q1",4.18],["2025-Q2",4.17],["2025-Q3",4.27],["2025-Q4",4.76],["2026-Q1",4.82],["2026-Q2",4.75]],"inv":[["2000-Q1",25.4],["2000-Q2",26.5],["2000-Q3",25.5],["2000-Q4",26.1],["2001-Q1",25.8],["2001-Q2",26.2],["2001-Q3",25.1],["2001-Q4",25.0],["2002-Q1",24.3],["2002-Q2",24.1],["2002-Q3",23.4],["2002-Q4",23.8],["2003-Q1",25.2],["2003-Q2",24.3],["2003-Q3",25.1],["2003-Q4",24.9],["2004-Q1",25.1],["2004-Q2",25.7],["2004-Q3",25.6],["2004-Q4",23.6],["2005-Q1",22.2],["2005-Q2",21.7],["2005-Q3",20.5],["2005-Q4",21.0],["2006-Q1",23.7],["2006-Q2",23.9],["2006-Q3",24.3],["2006-Q4",24.2],["2007-Q1",21.6],["2007-Q2",25.9],["2007-Q3",29.0],["2007-Q4",25.9],["2008-Q1",23.3],["2008-Q2",23.4],["2008-Q3",22.7],["2008-Q4",23.9],["2009-Q1",21.6],["2009-Q2",20.9],["2009-Q3",19.8],["2009-Q4",19.6],["2010-Q1",19.0],["2010-Q2",17.1],["2010-Q3",15.7],["2010-Q4",15.4],["2011-Q1",14.2],["2011-Q2",14.0],["2011-Q3",14.5],["2011-Q4",12.6],["2012-Q1",12.4],["2012-Q2",12.8],["2012-Q3",11.7],["2012-Q4",12.1],["2013-Q1",11.7],["2013-Q2",11.8],["2013-Q3",11.3],["2013-Q4",11.4],["2014-Q1",11.2],["2014-Q2",10.5],["2014-Q3",11.0],["2014-Q4",12.0],["2015-Q1",12.5],["2015-Q2",11.2],["2015-Q3",9.8],["2015-Q4",11.2],["2016-Q1",11.4],["2016-Q2",11.3],["2016-Q3",11.3],["2016-Q4",11.4],["2017-Q1",10.7],["2017-Q2",10.7],["2017-Q3",14.4],["2017-Q4",12.2],["2018-Q1",11.0],["2018-Q2",13.2],["2018-Q3",10.5],["2018-Q4",10.6],["2019-Q1",10.8],["2019-Q2",10.9],["2019-Q3",11.3],["2019-Q4",11.1],["2020-Q1",11.3],["2020-Q2",12.7],["2020-Q3",13.0],["2020-Q4",12.4],["2021-Q1",13.0],["2021-Q2",13.4],["2021-Q3",14.3],["2021-Q4",14.5],["2022-Q1",14.9],["2022-Q2",15.2],["2022-Q3",16.3],["2022-Q4",17.6],["2023-Q1",16.6],["2023-Q2",15.9],["2023-Q3",17.3],["2023-Q4",16.7],["2024-Q1",17.0],["2024-Q2",17.2],["2024-Q3",17.3],["2024-Q4",17.3],["2025-Q1",16.9],["2025-Q2",17.7],["2025-Q3",18.1],["2025-Q4",19.1],["2026-Q1",18.4],["2026-Q2",18.3],["2026-Q3",17.9]],"t2":[["2008-05",-19.3],["2008-06",-21.8],["2008-07",-17.5],["2008-08",-15.6],["2008-09",-14.5],["2008-10",-21.3],["2008-11",-26.0],["2008-12",-35.3],["2009-01",-35.3],["2009-02",-32.0],["2009-03",-36.9],["2009-04",-46.8],["2009-05",-38.5],["2009-06",-44.7],["2009-07",-38.1],["2009-08",-36.1],["2009-09",-38.7],["2009-10",-40.8],["2009-11",-37.9],["2009-12",-49.0],["2010-01",-48.2],["2010-02",-53.5],["2010-03",-60.9],["2010-04",-82.6],["2010-05",-79.5],["2010-06",-84.7],["2010-07",-90.8],["2010-08",-94.0],["2010-09",-87.9],["2010-10",-91.6],["2010-11",-93.5],["2010-12",-87.1],["2011-01",-87.3],["2011-02",-85.9],["2011-03",-76.5],["2011-04",-83.0],["2011-05",-91.3],["2011-06",-96.8],["2011-07",-91.2],["2011-08",-97.5],["2011-09",-100.8],["2011-10",-105.7],["2011-11",-109.3],["2011-12",-104.8],["2012-01",-107.4],["2012-02",-107.3],["2012-03",-103.7],["2012-04",-98.0],["2012-05",-101.6],["2012-06",-106.0],["2012-07",-105.0],["2012-08",-107.9],["2012-09",-107.8],["2012-10",-108.4],["2012-11",-108.5],["2012-12",-98.4],["2013-01",-87.0],["2013-02",-78.1],["2013-03",-71.4],["2013-04",-73.5],["2013-05",-65.5],["2013-06",-59.3],["2013-07",-53.3],["2013-08",-53.8],["2013-09",-52.4],["2013-10",-49.7],["2013-11",-48.4],["2013-12",-51.1],["2014-01",-51.5],["2014-02",-51.9],["2014-03",-46.1],["2014-04",-39.2],["2014-05",-36.0],["2014-06",-30.5],["2014-07",-31.6],["2014-08",-36.4],["2014-09",-34.6],["2014-10",-38.5],["2014-11",-41.7],["2014-12",-49.3],["2015-01",-76.0],["2015-02",-91.2],["2015-03",-96.4],["2015-04",-98.8],["2015-05",-100.3],["2015-06",-107.7],["2015-07",-106.1],["2015-08",-101.6],["2015-09",-104.9],["2015-10",-103.0],["2015-11",-97.3],["2015-12",-94.4],["2016-01",-94.6],["2016-02",-95.2],["2016-03",-95.4],["2016-04",-95.8],["2016-05",-93.7],["2016-06",-79.8],["2016-07",-81.3],["2016-08",-78.3],["2016-09",-77.3],["2016-10",-72.7],["2016-11",-71.8],["2016-12",-72.3],["2017-01",-70.3],["2017-02",-71.0],["2017-03",-75.4],["2017-04",-76.9],["2017-05",-75.9],["2017-06",-76.0],["2017-07",-71.2],["2017-08",-67.0],["2017-09",-64.2],["2017-10",-61.5],["2017-11",-60.6],["2017-12",-59.4],["2018-01",-57.6],["2018-02",-53.8],["2018-03",-47.9],["2018-04",-45.9],["2018-05",-44.4],["2018-06",-40.0],["2018-07",-40.2],["2018-08",-26.5],["2018-09",-27.6],["2018-10",-29.3],["2018-11",-28.9],["2018-12",-28.6],["2019-01",-29.0],["2019-02",-26.1],["2019-03",-23.7],["2019-04",-24.0],["2019-05",-23.4],["2019-06",-24.2],["2019-07",-23.7],["2019-08",-24.0],["2019-09",-23.2],["2019-10",-22.2],["2019-11",-25.8],["2019-12",-25.7],["2020-01",-26.2],["2020-02",-25.4],["2020-03",-37.0],["2020-04",-46.7],["2020-05",-55.9],["2020-06",-66.3],["2020-07",-70.0],["2020-08",-71.7],["2020-09",-73.3],["2020-10",-73.6],["2020-11",-75.2],["2020-12",-80.3],["2021-01",-84.3],["2021-02",-84.4],["2021-03",-88.7],["2021-04",-92.4],["2021-05",-91.4],["2021-06",-92.2],["2021-07",-95.1],["2021-08",-93.0],["2021-09",-92.2],["2021-10",-96.8],["2021-11",-99.7],["2021-12",-104.2],["2022-01",-104.8],["2022-02",-105.3],["2022-03",-110.8],["2022-04",-106.1],["2022-05",-106.9],["2022-06",-108.0],["2022-07",-108.9],["2022-08",-106.3],["2022-09",-105.5],["2022-10",-105.9],["2022-11",-108.1],["2022-12",-112.4],["2023-01",-108.8],["2023-02",-112.8],["2023-03",-115.4],["2023-04",-113.4],["2023-05",-114.9],["2023-06",-117.0],["2023-07",-110.8],["2023-08",-109.0],["2023-09",-109.7],["2023-10",-109.1],["2023-11",-109.6],["2023-12",-115.0],["2024-01",-109.1],["2024-02",-109.9],["2024-03",-110.3],["2024-04",-111.7],["2024-05",-113.0],["2024-06",-114.3],["2024-07",-109.9],["2024-08",-109.2],["2024-09",-107.5],["2024-10",-104.3],["2024-11",-106.1],["2024-12",-115.0],["2025-01",-109.8],["2025-02",-112.3],["2025-03",-108.9],["2025-04",-109.3],["2025-05",-105.7],["2025-06",-105.6],["2025-07",-101.9],["2025-08",-103.0],["2025-09",-102.7],["2025-10",-101.6],["2025-11",-100.3],["2025-12",-107.1],["2026-01",-103.2],["2026-02",-105.6],["2026-03",-107.8],["2026-04",-108.6],["2026-05",-108.6],["2026-06",-111.1],["2026-07",-106.8],["2026-08",-105.4],["2026-09",-102.9],["2026-10",-106.1]],"ulc_el":[["2000-Q1",96.8],["2000-Q2",98.5],["2000-Q3",99.2],["2000-Q4",100.0],["2001-Q1",100.4],["2001-Q2",102.7],["2001-Q3",98.2],["2001-Q4",98.7],["2002-Q1",106.5],["2002-Q2",107.5],["2002-Q3",106.4],["2002-Q4",109.4],["2003-Q1",110.3],["2003-Q2",105.3],["2003-Q3",113.8],["2003-Q4",114.3],["2004-Q1",109.6],["2004-Q2",113.0],["2004-Q3",114.5],["2004-Q4",114.0],["2005-Q1",118.0],["2005-Q2",121.3],["2005-Q3",121.1],["2005-Q4",122.6],["2006-Q1",118.8],["2006-Q2",119.9],["2006-Q3",119.6],["2006-Q4",124.9],["2007-Q1",125.6],["2007-Q2",122.1],["2007-Q3",125.4],["2007-Q4",124.2],["2008-Q1",126.5],["2008-Q2",128.3],["2008-Q3",135.0],["2008-Q4",129.8],["2009-Q1",132.0],["2009-Q2",137.3],["2009-Q3",139.2],["2009-Q4",145.5],["2010-Q1",143.8],["2010-Q2",139.4],["2010-Q3",140.5],["2010-Q4",140.6],["2011-Q1",144.2],["2011-Q2",143.7],["2011-Q3",143.6],["2011-Q4",147.5],["2012-Q1",145.9],["2012-Q2",146.3],["2012-Q3",142.2],["2012-Q4",148.8],["2013-Q1",138.0],["2013-Q2",138.7],["2013-Q3",135.4],["2013-Q4",132.8],["2014-Q1",134.7],["2014-Q2",134.2],["2014-Q3",132.6],["2014-Q4",133.0],["2015-Q1",129.0],["2015-Q2",126.9],["2015-Q3",132.1],["2015-Q4",129.2],["2016-Q1",129.3],["2016-Q2",130.0],["2016-Q3",129.5],["2016-Q4",127.0],["2017-Q1",129.1],["2017-Q2",128.1],["2017-Q3",125.9],["2017-Q4",127.6],["2018-Q1",126.6],["2018-Q2",126.6],["2018-Q3",125.9],["2018-Q4",126.2],["2019-Q1",125.7],["2019-Q2",126.5],["2019-Q3",126.2],["2019-Q4",125.7],["2020-Q1",128.2],["2020-Q2",140.3],["2020-Q3",134.7],["2020-Q4",134.1],["2021-Q1",131.2],["2021-Q2",133.0],["2021-Q3",131.6],["2021-Q4",133.3],["2022-Q1",130.6],["2022-Q2",131.6],["2022-Q3",133.1],["2022-Q4",133.7],["2023-Q1",134.4],["2023-Q2",134.9],["2023-Q3",138.8],["2023-Q4",139.5],["2024-Q1",142.1],["2024-Q2",142.7],["2024-Q3",143.9],["2024-Q4",146.5],["2025-Q1",147.5],["2025-Q2",148.4],["2025-Q3",149.6],["2025-Q4",149.3],["2026-Q1",151.4],["2026-Q2",152.6],["2026-Q3",152.9]],"ulc_ea":[["2000-Q1",97.8],["2000-Q2",97.9],["2000-Q3",98.6],["2000-Q4",99.2],["2001-Q1",98.9],["2001-Q2",99.6],["2001-Q3",100.3],["2001-Q4",101.3],["2002-Q1",102.0],["2002-Q2",102.2],["2002-Q3",102.7],["2002-Q4",103.1],["2003-Q1",103.9],["2003-Q2",104.6],["2003-Q3",105.4],["2003-Q4",105.0],["2004-Q1",105.3],["2004-Q2",105.5],["2004-Q3",105.9],["2004-Q4",106.3],["2005-Q1",106.5],["2005-Q2",106.8],["2005-Q3",106.9],["2005-Q4",107.7],["2006-Q1",107.4],["2006-Q2",107.6],["2006-Q3",108.1],["2006-Q4",108.1],["2007-Q1",108.4],["2007-Q2",108.8],["2007-Q3",109.7],["2007-Q4",110.6],["2008-Q1",111.6],["2008-Q2",112.7],["2008-Q3",114.4],["2008-Q4",116.2],["2009-Q1",118.9],["2009-Q2",118.6],["2009-Q3",118.6],["2009-Q4",118.6],["2010-Q1",118.5],["2010-Q2",118.1],["2010-Q3",118.1],["2010-Q4",118.1],["2011-Q1",118.0],["2011-Q2",118.7],["2011-Q3",118.8],["2011-Q4",119.6],["2012-Q1",120.3],["2012-Q2",121.1],["2012-Q3",121.4],["2012-Q4",121.9],["2013-Q1",122.6],["2013-Q2",122.3],["2013-Q3",122.6],["2013-Q4",122.8],["2014-Q1",123.0],["2014-Q2",123.3],["2014-Q3",123.4],["2014-Q4",123.7],["2015-Q1",123.3],["2015-Q2",123.8],["2015-Q3",123.9],["2015-Q4",124.2],["2016-Q1",124.4],["2016-Q2",124.8],["2016-Q3",125.2],["2016-Q4",125.3],["2017-Q1",125.4],["2017-Q2",125.6],["2017-Q3",125.6],["2017-Q4",125.9],["2018-Q1",126.9],["2018-Q2",127.7],["2018-Q3",128.8],["2018-Q4",129.2],["2019-Q1",129.4],["2019-Q2",130.3],["2019-Q3",131.0],["2019-Q4",131.7],["2020-Q1",134.5],["2020-Q2",140.9],["2020-Q3",135.0],["2020-Q4",136.2],["2021-Q1",135.2],["2021-Q2",134.8],["2021-Q3",136.4],["2021-Q4",137.5],["2022-Q1",138.4],["2022-Q2",138.9],["2022-Q3",140.7],["2022-Q4",143.4],["2023-Q1",146.6],["2023-Q2",148.1],["2023-Q3",149.9],["2023-Q4",152.4],["2024-Q1",153.7],["2024-Q2",155.0],["2024-Q3",155.9],["2024-Q4",157.4],["2025-Q1",158.3],["2025-Q2",160.1],["2025-Q3",161.2],["2025-Q4",162.5],["2026-Q1",163.8],["2026-Q2",164.2],["2026-Q3",165.0]],"wavg":[["2000",1076],["2001",1120],["2002",1232],["2003",1334],["2004",1403],["2005",1506],["2006",1590],["2007",1644],["2008",1685],["2009",1766],["2010",1727],["2011",1668],["2012",1588],["2013",1460],["2014",1421],["2015",1417],["2016",1378],["2017",1381],["2018",1327],["2019",1331],["2020",1322],["2021",1335],["2022",1376],["2023",1426],["2024",1500],["2025",1564]],"wmed":[["2000",903],["2001",940],["2002",1034],["2003",1119],["2004",1177],["2005",1265],["2006",1335],["2007",1392],["2008",1440],["2009",1522],["2010",1501],["2011",1457],["2012",1392],["2013",1286],["2014",1256],["2015",1236],["2016",1186],["2017",1172],["2018",1110],["2019",1106],["2020",1091],["2021",1094],["2022",1120],["2023",1161],["2024",1221],["2025",1273]],"wavgr":[["2000",1861],["2001",1868],["2002",1977],["2003",2069],["2004",2112],["2005",2192],["2006",2239],["2007",2248],["2008",2212],["2009",2286],["2010",2135],["2011",2001],["2012",1885],["2013",1748],["2014",1725],["2015",1739],["2016",1692],["2017",1676],["2018",1598],["2019",1594],["2020",1604],["2021",1610],["2022",1519],["2023",1511],["2024",1544],["2025",1564]],"wmedr":[["2000",1562],["2001",1568],["2002",1659],["2003",1737],["2004",1773],["2005",1840],["2006",1880],["2007",1904],["2008",1889],["2009",1970],["2010",1856],["2011",1747],["2012",1652],["2013",1539],["2014",1525],["2015",1517],["2016",1456],["2017",1423],["2018",1337],["2019",1325],["2020",1324],["2021",1320],["2022",1236],["2023",1230],["2024",1257],["2025",1273]],"mw":[["2000-01",526],["2000-07",534],["2001-01",544],["2001-07",552],["2002-01",572],["2002-07",582],["2003-01",607],["2003-07",607],["2004-01",631],["2004-07",631],["2005-01",668],["2005-07",668],["2006-01",710],["2006-07",710],["2007-01",730],["2007-07",768],["2008-01",794],["2008-07",794],["2009-01",818],["2009-07",863],["2010-01",863],["2010-07",863],["2011-01",863],["2011-07",877],["2012-01",877],["2012-07",684],["2013-01",684],["2013-07",684],["2014-01",684],["2014-07",684],["2015-01",684],["2015-07",684],["2016-01",684],["2016-07",684],["2017-01",684],["2017-07",684],["2018-01",684],["2018-07",684],["2019-01",684],["2019-07",758],["2020-01",758],["2020-07",758],["2021-01",758],["2021-07",758],["2022-01",774],["2022-07",832],["2023-01",832],["2023-07",910],["2024-01",910],["2024-07",968],["2025-01",968],["2025-07",1027],["2026-01",1027],["2026-07",1073]],"mwr":[["2000-01",930],["2000-07",939],["2001-01",933],["2001-07",931],["2002-01",936],["2002-07",948],["2003-01",961],["2003-07",955],["2004-01",970],["2004-07",962],["2005-01",985],["2005-07",981],["2006-01",1016],["2006-07",1003],["2007-01",1014],["2007-07",1056],["2008-01",1061],["2008-07",1040],["2009-01",1072],["2009-07",1123],["2010-01",1106],["2010-07",1064],["2011-01",1054],["2011-07",1059],["2012-01",1049],["2012-07",819],["2013-01",818],["2013-07",822],["2014-01",830],["2014-07",829],["2015-01",853],["2015-07",840],["2016-01",854],["2016-07",838],["2017-01",841],["2017-07",831],["2018-01",840],["2018-07",824],["2019-01",835],["2019-07",909],["2020-01",916],["2020-07",929],["2021-01",938],["2021-07",923],["2022-01",908],["2022-07",910],["2023-01",910],["2023-07",962],["2024-01",964],["2024-07",994],["2025-01",994],["2025-07",1017],["2026-01",1025],["2026-07",1035]],"pov":[["2008",20.1],["2009",18.9],["2010",18.0],["2011",24.9],["2012",35.8],["2013",44.3],["2014",48.0],["2015",48.0],["2016",47.8],["2017",46.3],["2018",44.9],["2019",42.0],["2020",37.9],["2021",37.3],["2022",32.0],["2023",33.3],["2024",31.2],["2025",28.1]],"smd":[["2003",16.9],["2004",14.1],["2005",12.8],["2006",11.5],["2007",11.5],["2008",11.2],["2009",11.0],["2010",11.6],["2011",15.2],["2012",19.5],["2013",20.3],["2014",21.5],["2015",22.2],["2016",22.4],["2017",21.1],["2018",16.7],["2019",16.2],["2020",16.6]],"smsd":[["2015",17.6],["2016",18.4],["2017",18.3],["2018",16.1],["2019",15.8],["2020",14.9],["2021",13.9],["2022",13.9],["2023",13.5],["2024",14.0],["2025",14.9]],"unmet":[["2008",4.2],["2009",4.0],["2010",4.2],["2011",6.2],["2012",6.5],["2013",7.8],["2014",9.7],["2015",10.9],["2016",12.0],["2017",8.2],["2018",8.3],["2019",7.5],["2020",5.9],["2021",5.7],["2022",8.8],["2023",9.4],["2024",9.1],["2025",8.8]],"emig":[["2000",47.0],["2001",45.9],["2002",39.4],["2003",37.4],["2004",38.0],["2005",38.6],["2006",38.4],["2007",40.4],["2008",43.0],["2009",43.7],["2010",62.0],["2011",106.4],["2012",135.1],["2013",126.5],["2014",114.3],["2015",118.2],["2016",119.4],["2017",117.1],["2018",118.5],["2019",111.6],["2020",95.4],["2021",92.8],["2022",91.1],["2023",86.8],["2024",78.0]],"births":[["2000",103.3],["2001",102.3],["2002",103.6],["2003",104.4],["2004",105.7],["2005",107.5],["2006",112.0],["2007",111.9],["2008",118.3],["2009",117.9],["2010",114.8],["2011",106.4],["2012",100.4],["2013",94.1],["2014",92.1],["2015",91.8],["2016",92.9],["2017",88.6],["2018",86.4],["2019",83.8],["2020",84.8],["2021",85.3],["2022",75.9],["2023",71.2],["2024",68.3],["2025",65.4]],"une_y":[["2000-01",29.9],["2000-02",29.8],["2000-03",29.8],["2000-04",29.7],["2000-05",29.5],["2000-06",29.4],["2000-07",29.3],["2000-08",29.2],["2000-09",29.1],["2000-10",27.9],["2000-11",27.9],["2000-12",27.8],["2001-01",28.2],["2001-02",28.0],["2001-03",27.8],["2001-04",28.4],["2001-05",28.2],["2001-06",28.1],["2001-07",27.8],["2001-08",27.7],["2001-09",27.6],["2001-10",28.3],["2001-11",28.1],["2001-12",28.0],["2002-01",27.9],["2002-02",27.8],["2002-03",27.7],["2002-04",26.9],["2002-05",26.8],["2002-06",26.7],["2002-07",26.6],["2002-08",26.6],["2002-09",26.5],["2002-10",26.1],["2002-11",26.1],["2002-12",26.1],["2003-01",26.1],["2003-02",26.0],["2003-03",25.9],["2003-04",26.6],["2003-05",26.5],["2003-06",26.5],["2003-07",27.7],["2003-08",27.5],["2003-09",27.4],["2003-10",27.5],["2003-11",27.4],["2003-12",27.3],["2004-01",27.9],["2004-02",26.9],["2004-03",27.8],["2004-04",26.8],["2004-05",26.5],["2004-06",26.5],["2004-07",26.1],["2004-08",26.0],["2004-09",25.6],["2004-10",26.6],["2004-11",25.3],["2004-12",25.2],["2005-01",26.0],["2005-02",23.9],["2005-03",24.4],["2005-04",24.6],["2005-05",25.0],["2005-06",26.9],["2005-07",26.4],["2005-08",26.6],["2005-09",27.8],["2005-10",26.4],["2005-11",26.3],["2005-12",25.6],["2006-01",24.0],["2006-02",24.9],["2006-03",24.3],["2006-04",24.5],["2006-05",24.8],["2006-06",25.4],["2006-07",24.0],["2006-08",25.6],["2006-09",25.2],["2006-10",23.9],["2006-11",26.6],["2006-12",26.3],["2007-01",23.5],["2007-02",24.8],["2007-03",23.9],["2007-04",21.2],["2007-05",23.8],["2007-06",22.0],["2007-07",21.9],["2007-08",23.5],["2007-09",23.0],["2007-10",21.6],["2007-11",21.0],["2007-12",22.5],["2008-01",20.2],["2008-02",21.3],["2008-03",24.3],["2008-04",21.4],["2008-05",20.4],["2008-06",21.7],["2008-07",21.9],["2008-08",21.6],["2008-09",22.6],["2008-10",20.7],["2008-11",22.8],["2008-12",23.8],["2009-01",24.3],["2009-02",26.5],["2009-03",24.6],["2009-04",25.5],["2009-05",26.5],["2009-06",25.1],["2009-07",25.0],["2009-08",26.6],["2009-09",26.6],["2009-10",26.4],["2009-11",28.5],["2009-12",28.7],["2010-01",28.4],["2010-02",31.5],["2010-03",30.2],["2010-04",32.0],["2010-05",33.2],["2010-06",32.1],["2010-07",35.1],["2010-08",33.0],["2010-09",34.8],["2010-10",37.3],["2010-11",36.1],["2010-12",38.6],["2011-01",39.0],["2011-02",39.2],["2011-03",42.3],["2011-04",44.7],["2011-05",41.9],["2011-06",44.7],["2011-07",47.3],["2011-08",46.2],["2011-09",48.1],["2011-10",50.7],["2011-11",48.2],["2011-12",50.5],["2012-01",51.5],["2012-02",51.0],["2012-03",52.4],["2012-04",52.9],["2012-05",53.8],["2012-06",57.8],["2012-07",57.9],["2012-08",58.8],["2012-09",59.0],["2012-10",57.9],["2012-11",59.9],["2012-12",59.3],["2013-01",59.8],["2013-02",59.2],["2013-03",59.8],["2013-04",59.8],["2013-05",60.5],["2013-06",61.4],["2013-07",61.4],["2013-08",59.5],["2013-09",58.5],["2013-10",56.7],["2013-11",57.0],["2013-12",57.2],["2014-01",56.2],["2014-02",55.6],["2014-03",55.6],["2014-04",54.3],["2014-05",54.3],["2014-06",51.1],["2014-07",51.9],["2014-08",51.5],["2014-09",51.6],["2014-10",53.0],["2014-11",50.9],["2014-12",50.7],["2015-01",49.8],["2015-02",51.6],["2015-03",50.3],["2015-04",51.2],["2015-05",49.9],["2015-06",49.0],["2015-07",51.8],["2015-08",49.9],["2015-09",51.4],["2015-10",51.5],["2015-11",47.3],["2015-12",50.6],["2016-01",50.3],["2016-02",50.8],["2016-03",49.6],["2016-04",50.1],["2016-05",50.8],["2016-06",48.1],["2016-07",46.2],["2016-08",48.7],["2016-09",46.5],["2016-10",44.4],["2016-11",47.1],["2016-12",45.6],["2017-01",46.2],["2017-02",47.1],["2017-03",44.2],["2017-04",44.5],["2017-05",46.2],["2017-06",44.7],["2017-07",43.7],["2017-08",43.4],["2017-09",42.3],["2017-10",42.0],["2017-11",44.9],["2017-12",43.4],["2018-01",43.5],["2018-02",45.4],["2018-03",43.2],["2018-04",40.0],["2018-05",40.2],["2018-06",40.6],["2018-07",39.4],["2018-08",40.0],["2018-09",39.7],["2018-10",41.4],["2018-11",40.5],["2018-12",40.3],["2019-01",40.7],["2019-02",37.8],["2019-03",39.2],["2019-04",35.2],["2019-05",36.3],["2019-06",38.2],["2019-07",37.5],["2019-08",38.2],["2019-09",39.0],["2019-10",38.0],["2019-11",35.2],["2019-12",33.9],["2020-01",32.3],["2020-02",34.4],["2020-03",35.0],["2020-04",36.6],["2020-05",44.7],["2020-06",44.4],["2020-07",41.4],["2020-08",40.6],["2020-09",36.5],["2020-10",38.5],["2020-11",38.0],["2020-12",37.1],["2021-01",43.0],["2021-02",37.6],["2021-03",41.6],["2021-04",44.6],["2021-05",36.3],["2021-06",34.2],["2021-07",34.2],["2021-08",32.8],["2021-09",29.1],["2021-10",33.0],["2021-11",31.2],["2021-12",30.3],["2022-01",34.7],["2022-02",33.0],["2022-03",28.6],["2022-04",31.5],["2022-05",32.8],["2022-06",31.7],["2022-07",29.5],["2022-08",32.7],["2022-09",32.7],["2022-10",27.4],["2022-11",31.4],["2022-12",28.9],["2023-01",26.5],["2023-02",27.2],["2023-03",23.2],["2023-04",29.7],["2023-05",25.0],["2023-06",25.1],["2023-07",27.6],["2023-08",26.9],["2023-09",26.0],["2023-10",28.6],["2023-11",28.3],["2023-12",26.4],["2024-01",23.7],["2024-02",27.8],["2024-03",21.7],["2024-04",25.3],["2024-05",25.3],["2024-06",23.2],["2024-07",19.0],["2024-08",17.2],["2024-09",18.3],["2024-10",22.4],["2024-11",21.4],["2024-12",21.3],["2025-01",21.2],["2025-02",17.6],["2025-03",20.7],["2025-04",19.0],["2025-05",20.6],["2025-06",18.5],["2025-07",20.1],["2025-08",21.6],["2025-09",19.9],["2025-10",19.5],["2025-11",18.3],["2025-12",15.1],["2026-01",21.2],["2026-02",22.3],["2026-03",25.4],["2026-04",18.0],["2026-05",17.1],["2026-06",21.2],["2026-07",18.4],["2026-08",17.2],["2026-09",18.0],["2026-10",14.7]],"ltu":[["2009",3.6],["2010",5.2],["2011",8.0],["2012",13.1],["2013",16.7],["2014",17.5],["2015",16.4],["2016",15.4],["2017",14.3],["2018",12.5],["2019",11.3],["2020",10.5],["2021",9.2],["2022",7.7],["2023",6.2],["2024",5.4],["2025",5.0]],"neet":[["2000",20.8],["2001",20.0],["2002",19.1],["2003",20.4],["2004",19.7],["2005",18.5],["2006",15.5],["2007",15.2],["2008",14.8],["2009",15.9],["2010",18.6],["2011",23.0],["2012",26.8],["2013",28.5],["2014",26.7],["2015",24.1],["2016",22.2],["2017",21.3],["2018",19.5],["2019",17.7],["2020",18.7],["2021",17.3],["2022",15.4],["2023",16.0],["2024",14.2],["2025",13.6]],"gini":[["2003",34.7],["2004",33.0],["2005",33.2],["2006",34.3],["2007",34.3],["2008",33.4],["2009",33.1],["2010",32.9],["2011",33.5],["2012",34.3],["2013",34.4],["2014",34.5],["2015",34.2],["2016",34.3],["2017",33.4],["2018",32.3],["2019",31.0],["2020",31.4],["2021",32.4],["2022",31.4],["2023",31.8],["2024",31.8],["2025",31.6]],"sui":[["2000",382],["2001",334],["2002",323],["2003",375],["2004",353],["2005",397],["2006",394],["2007",325],["2008",373],["2009",391],["2010",377],["2011",476],["2012",501],["2013",532],["2014",559],["2015",524],["2016",481],["2017",511],["2018",551],["2019",516],["2020",456],["2021",465],["2022",510],["2023",479]],"immig":[["2000",109.3],["2001",98.5],["2002",67.2],["2003",63.1],["2004",66.9],["2005",70.9],["2006",63.1],["2007",63.3],["2008",66.5],["2009",58.6],["2010",60.5],["2011",60.1],["2012",58.2],["2013",57.9],["2014",59.0],["2015",64.4],["2016",116.9],["2017",112.2],["2018",119.5],["2019",129.5],["2020",84.2],["2021",57.1],["2022",95.4],["2023",116.6],["2024",132.1]],"mig":{"outGrp":{"2008":[19088,23956],"2009":[19799,23887],"2010":[28301,33740],"2011":[61268,45130],"2012":[70696,64377],"2013":[67057,59407],"2014":[59525,54751],"2015":[60516,57702],"2016":[61368,58041],"2017":[60816,56307],"2018":[57495,61050],"2019":[53415,58188],"2020":[41111,54328],"2021":[41505,51270],"2022":[40151,50986],"2023":[36931,49844],"2024":[32141,45873]},"inGrp":{"2008":[25070,11589,29870],"2009":[22790,12125,23698],"2010":[25078,12627,22757],"2011":[27043,12849,20197],"2012":[26194,14371,17635],"2013":[26644,14986,16316],"2014":[29503,15971,13539],"2015":[30460,16494,17492],"2016":[30747,16623,69497],"2017":[31743,17180,63324],"2018":[32199,16726,70564],"2019":[34074,13783,81602],"2020":[20864,7505,55852],"2021":[28392,3330,25398],"2022":[32017,4872,58485],"2023":[46091,7246,63254],"2024":[51993,8215,71941]},"dest":{"Australia":[[2000,125],[2001,170],[2002,178],[2003,137],[2004,146],[2005,123],[2006,138],[2007,124],[2008,123],[2009,148],[2010,123],[2011,124],[2012,296],[2013,531],[2014,604],[2015,490],[2016,399],[2017,410],[2018,320],[2019,332],[2020,311],[2021,191],[2022,185],[2023,173],[2024,124]],"Estonia":[[2006,4],[2008,1],[2009,6],[2010,7],[2012,1],[2013,2],[2014,1],[2015,20],[2016,32],[2017,52],[2018,54],[2019,42],[2020,35],[2021,44],[2022,41],[2023,36],[2024,28]],"Iceland":[[2000,3],[2001,5],[2003,2],[2004,2],[2005,1],[2006,3],[2007,5],[2008,4],[2009,8],[2010,5],[2011,8],[2012,5],[2013,12],[2014,11],[2015,18],[2016,33],[2017,78],[2018,96],[2019,103],[2020,76],[2021,131],[2022,232],[2023,278],[2024,344]],"Slovenia":[[2007,5],[2008,2],[2009,10],[2010,9],[2011,5],[2012,10],[2013,7],[2014,5],[2015,10],[2016,17],[2017,14],[2018,17],[2019,21],[2020,16],[2021,40],[2022,19],[2023,15],[2024,18]],"New Zealand":[[2000,2],[2001,30],[2002,21],[2003,27],[2004,29],[2005,17],[2006,17],[2007,23],[2008,11],[2009,31],[2010,20],[2011,35],[2012,75],[2013,69],[2014,33],[2015,30],[2016,36],[2017,30],[2018,24],[2019,30],[2020,27],[2021,12],[2022,15],[2023,24],[2024,18]],"Chile":[[2000,4],[2001,1],[2002,4],[2003,3],[2004,6],[2005,4],[2006,5],[2007,5],[2008,3],[2009,4],[2010,8],[2011,9],[2012,20],[2013,20],[2014,24],[2015,42],[2016,39],[2017,26],[2018,20],[2019,18],[2020,18],[2021,5],[2022,10],[2023,5],[2024,1]],"Austria":[[2000,516],[2001,407],[2002,393],[2003,455],[2004,406],[2005,359],[2006,334],[2007,347],[2008,364],[2009,430],[2010,519],[2011,813],[2012,1201],[2013,1362],[2014,1109],[2015,1161],[2016,1088],[2017,1172],[2018,1172],[2019,1278],[2020,1083],[2021,1053],[2022,1444],[2023,1161],[2024,1187]],"Belgium":[[2000,533],[2001,554],[2002,593],[2003,641],[2004,601],[2005,716],[2006,558],[2007,495],[2008,755],[2009,725],[2010,715],[2011,1001],[2012,1431],[2013,1250],[2014,1203],[2015,1250],[2016,1157],[2017,1351],[2018,1392],[2019,1383],[2020,1150],[2021,1292],[2022,1550],[2023,1528],[2024,1371]],"Czechia":[[2003,43],[2004,56],[2005,24],[2006,24],[2007,67],[2008,63],[2009,42],[2010,41],[2011,49],[2012,81],[2013,119],[2014,111],[2015,96],[2016,150],[2017,179],[2018,206],[2019,150],[2020,152],[2021,146],[2022,103],[2023,118],[2024,125]],"Denmark":[[2000,53],[2001,65],[2002,48],[2003,56],[2004,59],[2005,71],[2006,94],[2007,84],[2008,113],[2009,135],[2010,144],[2011,258],[2012,452],[2013,528],[2014,494],[2015,515],[2016,567],[2017,567],[2018,604],[2019,615],[2020,489],[2021,633],[2022,774],[2023,804],[2024,822]],"Finland":[[2000,31],[2001,42],[2002,19],[2003,37],[2004,38],[2005,31],[2006,37],[2007,36],[2008,51],[2009,35],[2010,51],[2011,85],[2012,117],[2013,125],[2014,145],[2015,119],[2016,262],[2017,231],[2018,178],[2019,150],[2020,139],[2021,164],[2022,175],[2023,140],[2024,150]],"Hungary":[[2000,66],[2001,43],[2002,31],[2003,36],[2004,7],[2005,88],[2006,19],[2007,27],[2008,50],[2009,44],[2010,39],[2011,63],[2012,64],[2013,71],[2014,62],[2015,92],[2016,97],[2017,96],[2018,114],[2019,109],[2020,109],[2021,104],[2022,86],[2023,60],[2024,65]],"South Korea":[[2000,219],[2001,226],[2002,192],[2003,168],[2004,161],[2005,180],[2006,132],[2007,64],[2008,139],[2009,128],[2010,126],[2011,155],[2012,137],[2013,116],[2014,114],[2015,90],[2016,135],[2017,144],[2018,87],[2019,87],[2020,130],[2021,110],[2022,94],[2023,83],[2024,77]],"Luxembourg":[[2000,93],[2001,69],[2002,48],[2003,72],[2004,52],[2005,119],[2006,125],[2007,95],[2008,94],[2009,99],[2010,122],[2011,185],[2012,276],[2013,264],[2014,289],[2015,356],[2016,436],[2017,512],[2018,416],[2019,451],[2020,330],[2021,415],[2022,459],[2023,419],[2024,357]],"Netherlands":[[2000,724],[2001,857],[2002,865],[2003,746],[2004,734],[2005,846],[2006,977],[2007,1003],[2008,1394],[2009,1373],[2010,1831],[2011,2651],[2012,3319],[2013,2947],[2014,2558],[2015,2806],[2016,3061],[2017,3628],[2018,3984],[2019,4736],[2020,3995],[2021,5198],[2022,6292],[2023,5873],[2024,5731]],"Norway":[[2000,53],[2001,39],[2002,47],[2003,43],[2004,35],[2005,50],[2006,58],[2007,62],[2008,118],[2009,55],[2010,110],[2011,258],[2012,396],[2013,562],[2014,519],[2015,509],[2016,506],[2017,511],[2018,590],[2019,641],[2020,398],[2021,531],[2022,729],[2023,684],[2024,606]],"Poland":[[2000,30],[2001,33],[2002,46],[2003,50],[2004,66],[2005,80],[2006,52],[2007,65],[2008,63],[2009,66],[2010,68],[2011,69],[2012,106],[2013,138],[2014,138],[2015,131],[2016,141],[2017,155],[2018,129],[2019,141],[2020,87],[2021,137]],"Slovakia":[[2003,43],[2004,42],[2005,15],[2006,16],[2007,29],[2008,33],[2009,50],[2010,42],[2011,26],[2012,15],[2013,16],[2014,19],[2015,57],[2016,48],[2017,40],[2018,20],[2019,32],[2020,19],[2021,11],[2022,14],[2023,7],[2024,3]],"Sweden":[[2000,283],[2001,349],[2002,341],[2003,309],[2004,251],[2005,302],[2006,442],[2007,533],[2008,640],[2009,483],[2010,520],[2011,929],[2012,1348],[2013,1378],[2014,1088],[2015,1117],[2016,1285],[2017,1381],[2018,1184],[2019,1075],[2020,742],[2021,743],[2022,1232],[2023,1175],[2024,1101]],"Switzerland":[[2000,296],[2001,289],[2002,291],[2003,326],[2004,321],[2005,331],[2006,413],[2007,590],[2008,637],[2009,672],[2010,741],[2011,1084],[2012,1613],[2013,1675],[2014,1362],[2015,1530],[2016,1580],[2017,1670],[2018,1731],[2019,1798],[2020,1726],[2021,1752],[2022,2126],[2023,2452],[2024,2299]],"Spain":[[2000,91],[2001,133],[2002,198],[2003,277],[2004,524],[2005,687],[2006,633],[2007,639],[2008,508],[2009,376],[2010,372],[2011,526],[2012,513],[2013,486],[2014,455],[2015,476],[2016,550],[2017,644],[2018,681],[2019,800]],"Italy":[[2000,535],[2002,462],[2003,436],[2004,394],[2005,354],[2006,361],[2007,450],[2008,413],[2009,400],[2010,362],[2011,440],[2012,561],[2013,582],[2014,458],[2015,457],[2016,454],[2017,535],[2018,567],[2019,611],[2020,440],[2021,489],[2022,628],[2023,702],[2024,635]],"Germany":[[2000,17403],[2001,16153],[2002,14957],[2003,12146],[2004,10205],[2005,8975],[2006,8189],[2007,8032],[2008,8266],[2009,8574],[2010,12256],[2011,23043],[2012,32660],[2013,32088],[2014,28752],[2015,28256],[2016,27120],[2017,26128],[2018,25631],[2019,23530],[2020,18330],[2021,17914],[2022,19534],[2023,18618],[2024,16638]],"Canada":[[2000,362],[2001,346],[2002,211],[2003,117],[2004,120],[2005,100],[2006,74],[2007,110],[2008,106],[2009,118],[2010,101],[2011,102],[2012,146],[2013,299],[2014,373],[2015,477],[2016,435],[2017,405],[2018,415],[2019,410],[2020,245],[2021,415],[2022,260],[2023,310],[2024,245]],"Japan":[[2006,130],[2007,82],[2008,86],[2009,106],[2010,125],[2011,83],[2012,73],[2013,83],[2014,93],[2015,96],[2016,96],[2017,105],[2018,123],[2019,262],[2020,47],[2021,95],[2022,126],[2023,108],[2024,141]],"United States":[[2000,950],[2001,1155],[2002,1009],[2003,651],[2004,769],[2005,1070],[2006,1124],[2007,882],[2008,673],[2009,730],[2010,652],[2011,875],[2012,1018],[2013,1302],[2014,1172],[2015,1111],[2016,1422],[2017,1258],[2018,1175],[2019,1298],[2020,913],[2021,882],[2022,911],[2023,1040],[2024,1090]],"Mexico":[[2007,10],[2008,8],[2009,8],[2010,15],[2011,9],[2012,19],[2013,34],[2014,16],[2015,11],[2016,17],[2017,14],[2018,14],[2019,13],[2020,8],[2021,8],[2022,10],[2023,10],[2024,3]],"T\u00fcrkiye":[[2010,522],[2016,845],[2017,641],[2018,1074],[2019,5848],[2020,784],[2021,748],[2022,1326],[2023,1024],[2024,692]],"United Kingdom":[[2012,6000],[2013,4000],[2014,4000],[2015,11000],[2016,5000],[2017,11000],[2018,8858],[2019,8858]],"France":[[2013,1035],[2014,846],[2015,908],[2016,951],[2017,1169],[2018,1012],[2019,915],[2020,723],[2021,616],[2022,907],[2023,980],[2024,1059]],"Portugal":[[2021,203],[2022,321],[2023,316]],"Bulgaria":[[2007,1],[2012,1440],[2013,331],[2014,233],[2015,329],[2016,401],[2017,140],[2018,194],[2019,236],[2020,178],[2021,795],[2022,911],[2023,922],[2024,726]],"Georgia":[[2022,594],[2023,805]],"Croatia":[[2002,1],[2003,1],[2004,1],[2008,2],[2009,5],[2010,2],[2011,4],[2012,10],[2013,8],[2014,14],[2015,18],[2016,17],[2017,9],[2018,14],[2019,26],[2020,69],[2021,68],[2022,34],[2023,25],[2024,22]],"Moldova":[[2014,191],[2015,137],[2016,166],[2017,80],[2018,80],[2019,109],[2020,30],[2021,56],[2022,54],[2023,48],[2024,74]],"North Macedonia":[[2008,34],[2009,14],[2010,25],[2011,28],[2012,18],[2013,54],[2014,105],[2015,78],[2016,50],[2017,26],[2018,37],[2019,29],[2020,26],[2021,18]],"Romania":[[2008,320],[2009,283],[2010,250],[2011,202],[2012,230],[2013,7],[2014,2],[2015,409],[2016,496],[2017,655],[2018,687],[2021,602],[2022,451],[2023,717],[2024,435]]},"perm":{"Iran":[[2008,46],[2009,56],[2010,57],[2011,36],[2012,40],[2013,30],[2014,143],[2015,453],[2016,233],[2017,113],[2018,541],[2019,686],[2020,440],[2021,1203],[2022,1584],[2023,1176],[2024,1116],[2025,1303]],"Tunisia":[[2008,28],[2009,43],[2010,40],[2011,29],[2012,31],[2013,38],[2014,43],[2015,47],[2016,53],[2017,80],[2018,174],[2019,282],[2020,277],[2021,401],[2022,517],[2023,202],[2024,198],[2025,123]],"Ukraine":[[2008,587],[2009,798],[2010,964],[2011,821],[2012,742],[2013,885],[2014,836],[2015,850],[2016,893],[2017,564],[2018,573],[2019,573],[2020,354],[2021,513],[2022,598],[2023,584],[2024,571],[2025,673]],"Serbia":[[2008,58],[2009,237],[2010,251],[2011,268],[2012,196],[2013,322],[2014,319],[2015,289],[2016,326],[2017,280],[2018,268],[2019,254],[2020,188],[2021,253],[2022,343],[2023,346],[2024,334],[2025,346]],"Bangladesh":[[2008,131],[2009,217],[2010,319],[2011,173],[2012,98],[2013,171],[2014,215],[2015,285],[2016,553],[2017,780],[2018,758],[2019,1072],[2020,726],[2021,664],[2022,1072],[2023,6163],[2024,1157],[2025,425]],"Lebanon":[[2008,80],[2009,64],[2010,62],[2011,63],[2012,50],[2013,103],[2014,107],[2015,160],[2016,199],[2017,184],[2018,220],[2019,304],[2020,239],[2021,639],[2022,1139],[2023,848],[2024,663],[2025,661]],"India":[[2008,621],[2009,724],[2010,591],[2011,767],[2012,587],[2013,380],[2014,425],[2015,513],[2016,638],[2017,702],[2018,798],[2019,958],[2020,527],[2021,402],[2022,545],[2023,847],[2024,1959],[2025,2362]],"Georgia":[[2008,630],[2009,697],[2010,757],[2011,569],[2012,676],[2013,809],[2014,1096],[2015,1147],[2016,1408],[2017,1707],[2018,2460],[2019,3052],[2020,1694],[2021,1319],[2022,1518],[2023,956],[2024,1934],[2025,1049]],"Moldova":[[2008,428],[2009,543],[2010,392],[2011,262],[2012,220],[2013,240],[2014,243],[2015,236],[2016,272],[2017,176],[2018,160],[2019,167],[2020,93],[2021,80],[2022,96],[2023,74],[2024,119],[2025,77]],"Philippines":[[2008,689],[2009,927],[2010,491],[2011,335],[2012,249],[2013,413],[2014,420],[2015,712],[2016,816],[2017,418],[2018,459],[2019,471],[2020,243],[2021,320],[2022,361],[2023,395],[2024,1727],[2025,3340]],"Yemen":[[2008,1],[2011,1],[2012,4],[2013,5],[2015,2],[2016,8],[2017,2],[2018,3],[2019,13],[2020,1],[2021,103],[2022,410],[2023,964],[2024,1439],[2025,644]],"Egypt":[[2008,1528],[2009,1515],[2010,1274],[2011,929],[2012,274],[2013,292],[2014,289],[2015,534],[2016,801],[2017,660],[2018,641],[2019,637],[2020,417],[2021,621],[2022,1243],[2023,1022],[2024,2126],[2025,1871]],"Albania":[[2008,30248],[2009,33925],[2010,23546],[2011,12812],[2012,9544],[2013,10250],[2014,13100],[2015,26342],[2016,30958],[2017,16468],[2018,16936],[2019,15733],[2020,7768],[2021,10231],[2022,14356],[2023,12628],[2024,16525],[2025,10177]],"Somalia":[[2010,1],[2018,1],[2021,1220],[2022,1168],[2023,884],[2024,791],[2025,636]],"DR Congo":[[2008,9],[2009,8],[2010,2],[2011,3],[2012,2],[2013,5],[2014,1],[2015,9],[2016,18],[2017,13],[2018,22],[2019,13],[2020,14],[2021,797],[2022,877],[2023,424],[2024,352],[2025,229]],"Sudan":[[2008,12],[2009,21],[2010,12],[2011,9],[2012,14],[2013,13],[2014,11],[2015,15],[2016,20],[2017,13],[2018,8],[2019,6],[2020,7],[2021,73],[2022,249],[2023,882],[2024,722],[2025,1630]],"Palestine":[[2008,36],[2009,48],[2010,4],[2011,1],[2012,5],[2013,17],[2014,28],[2015,46],[2016,47],[2017,38],[2018,40],[2019,64],[2020,26],[2021,996],[2022,2390],[2023,6725],[2024,2966],[2025,1204]],"Russia":[[2008,970],[2009,1078],[2010,1181],[2011,1348],[2012,1095],[2013,1311],[2014,1378],[2015,1175],[2016,1009],[2017,878],[2018,995],[2019,942],[2020,578],[2021,1099],[2022,1826],[2023,769],[2024,817],[2025,666]],"Syria":[[2008,513],[2009,510],[2010,454],[2011,292],[2012,272],[2013,261],[2014,214],[2015,364],[2016,534],[2017,319],[2018,273],[2019,161],[2020,90],[2021,4738],[2022,4354],[2023,3245],[2024,11630],[2025,3671]],"Afghanistan":[[2008,6],[2009,5],[2010,17],[2011,7],[2012,3],[2013,10],[2014,14],[2015,32],[2016,16],[2017,8],[2018,15],[2019,36],[2020,21],[2021,10865],[2022,7803],[2023,6434],[2024,12407],[2025,14571]],"Pakistan":[[2008,370],[2009,567],[2010,478],[2011,398],[2012,220],[2013,268],[2014,387],[2015,530],[2016,592],[2017,1187],[2018,1736],[2019,1889],[2020,1314],[2021,1369],[2022,1854],[2023,3117],[2024,8006],[2025,2205]],"Iraq":[[2008,47],[2009,54],[2010,61],[2011,22],[2012,23],[2013,29],[2014,53],[2015,107],[2016,220],[2017,151],[2018,160],[2019,148],[2020,114],[2021,2463],[2022,2722],[2023,5628],[2024,1635],[2025,938]],"Eritrea":[[2008,1],[2009,7],[2011,1],[2014,1],[2016,2],[2018,1],[2019,2],[2021,186],[2022,510],[2023,884],[2024,1588],[2025,847]],"Armenia":[[2008,282],[2009,270],[2010,209],[2011,251],[2012,239],[2013,329],[2014,337],[2015,345],[2016,425],[2017,303],[2018,338],[2019,325],[2020,122],[2021,209],[2022,284],[2023,318],[2024,434],[2025,264]],"China":[[2008,185],[2009,267],[2010,234],[2011,155],[2012,177],[2013,218],[2014,649],[2015,925],[2016,1248],[2017,1851],[2018,4506],[2019,10958],[2020,2497],[2021,857],[2022,2592],[2023,7740],[2024,4737],[2025,6081]],"United States":[[2008,554],[2009,416],[2010,366],[2011,335],[2012,300],[2013,305],[2014,355],[2015,443],[2016,514],[2017,454],[2018,542],[2019,585],[2020,418],[2021,694],[2022,821],[2023,722],[2024,895],[2025,1045]],"T\u00fcrkiye":[[2008,256],[2009,275],[2010,234],[2011,151],[2012,123],[2013,159],[2014,167],[2015,213],[2016,333],[2017,837],[2018,841],[2019,671],[2020,210],[2021,955],[2022,1878],[2023,1643],[2024,3400],[2025,5225]]},"permT":{"2008":40411,"2009":45148,"2010":33623,"2011":21269,"2012":16252,"2013":18299,"2014":22451,"2015":37464,"2016":44072,"2017":29995,"2018":35571,"2019":42348,"2020":19821,"2021":47589,"2022":58889,"2023":70921,"2024":87932,"2025":69786},"asy":{"Sudan":[[2000,41],[2001,45],[2002,58],[2003,222],[2004,90],[2005,121],[2006,183],[2007,105],[2008,126],[2009,115],[2010,38],[2011,55],[2012,71],[2013,121],[2014,315],[2015,115],[2016,45],[2017,85],[2018,80],[2019,90],[2020,50],[2021,55],[2022,455],[2023,970],[2024,1490],[2025,8170]],"Sri Lanka":[[2000,19],[2001,28],[2002,8],[2003,57],[2004,35],[2005,87],[2006,118],[2007,134],[2008,123],[2009,122],[2010,36],[2011,45],[2012,29],[2013,46],[2014,15],[2015,10],[2016,15],[2017,55],[2018,55],[2019,90],[2020,70],[2021,5],[2022,5],[2023,15],[2024,80],[2025,110]],"Pakistan":[[2000,141],[2001,252],[2002,250],[2003,681],[2004,247],[2005,1154],[2006,2378],[2007,9144],[2008,6914],[2009,3716],[2010,2748],[2011,2309],[2012,2339],[2013,1358],[2014,1125],[2015,1505],[2016,4420],[2017,8345],[2018,7185],[2019,6420],[2020,3515],[2021,3415],[2022,2555],[2023,1965],[2024,1075],[2025,1295]],"China":[[2000,4],[2001,2],[2002,70],[2003,140],[2004,52],[2005,251],[2006,97],[2007,36],[2008,55],[2009,391],[2010,549],[2011,406],[2012,195],[2013,174],[2014,60],[2015,90],[2016,130],[2017,280],[2018,390],[2019,380],[2020,65],[2021,25],[2022,15],[2023,85],[2024,150],[2025,325]],"Algeria":[[2000,24],[2001,17],[2002,13],[2003,5],[2004,27],[2005,48],[2006,17],[2007,19],[2008,18],[2009,44],[2010,79],[2011,79],[2012,105],[2013,144],[2014,120],[2015,100],[2016,870],[2017,755],[2018,835],[2019,470],[2020,200],[2021,65],[2022,35],[2023,50],[2024,60],[2025,65]],"India":[[2000,27],[2001,41],[2002,84],[2003,105],[2004,42],[2005,166],[2006,162],[2007,261],[2008,227],[2009,156],[2010,381],[2011,179],[2012,165],[2013,81],[2014,35],[2015,45],[2016,65],[2017,170],[2018,210],[2019,370],[2020,255],[2021,220],[2022,490],[2023,690],[2024,105],[2025,115]],"Afghanistan":[[2000,446],[2001,1459],[2002,1238],[2003,561],[2004,382],[2005,458],[2006,1087],[2007,1556],[2008,2287],[2009,1510],[2010,524],[2011,637],[2012,584],[2013,1223],[2014,1550],[2015,1545],[2016,4295],[2017,7480],[2018,11820],[2019,23665],[2020,11100],[2021,3195],[2022,4085],[2023,8770],[2024,15155],[2025,15100]],"Romania":[[2000,1],[2001,4],[2002,4],[2003,3],[2004,66],[2005,316],[2006,43],[2019,5]],"Senegal":[[2002,5],[2003,3],[2004,1],[2005,7],[2006,66],[2007,219],[2008,386],[2009,336],[2010,381],[2011,375],[2012,373],[2013,100],[2014,40],[2015,15],[2016,35],[2017,25],[2018,25],[2019,60],[2020,45],[2021,10],[2022,35],[2023,35],[2024,25],[2025,195]],"Georgia":[[2000,1],[2002,8],[2003,48],[2004,323],[2005,1897],[2006,428],[2007,1559],[2008,2241],[2009,2170],[2010,1162],[2011,1121],[2012,893],[2013,532],[2014,300],[2015,295],[2016,585],[2017,985],[2018,1340],[2019,1460],[2020,750],[2021,545],[2022,365],[2023,905],[2024,440],[2025,565]],"Ethiopia":[[2000,17],[2001,34],[2002,35],[2003,114],[2004,24],[2005,100],[2006,170],[2007,102],[2008,118],[2009,171],[2010,50],[2011,65],[2012,181],[2013,105],[2014,50],[2015,45],[2016,105],[2017,250],[2018,135],[2019,50],[2020,40],[2021,30],[2022,210],[2023,155],[2024,120],[2025,235]],"Sierra Leone":[[2000,52],[2001,163],[2002,70],[2003,89],[2004,23],[2005,30],[2006,25],[2007,16],[2008,16],[2009,34],[2010,43],[2011,48],[2012,84],[2013,35],[2014,20],[2015,25],[2016,40],[2017,45],[2018,85],[2019,120],[2020,75],[2021,90],[2022,880],[2023,1190],[2024,675],[2025,445]],"Iraq":[[2000,1334],[2001,1972],[2002,2567],[2003,2831],[2004,936],[2005,971],[2006,1415],[2007,5474],[2008,1760],[2009,886],[2010,342],[2011,257],[2012,315],[2013,145],[2014,130],[2015,575],[2016,4770],[2017,7870],[2018,9640],[2019,5590],[2020,1465],[2021,990],[2022,2030],[2023,6080],[2024,2235],[2025,2250]],"Ghana":[[2000,4],[2001,17],[2002,3],[2003,19],[2004,16],[2005,41],[2006,85],[2007,71],[2008,104],[2009,154],[2010,291],[2011,271],[2012,104],[2013,54],[2014,25],[2015,35],[2016,70],[2017,75],[2018,180],[2019,335],[2020,110],[2021,45],[2022,25],[2023,70],[2024,60],[2025,20]],"Yemen":[[2012,1],[2013,1],[2014,10],[2015,35],[2016,95],[2017,195],[2018,310],[2019,275],[2020,130],[2021,60],[2022,560],[2023,935],[2024,1580],[2025,1340]],"Nepal":[[2006,5],[2007,4],[2008,4],[2009,7],[2010,1],[2011,3],[2012,6],[2013,8],[2014,5],[2016,45],[2017,90],[2018,115],[2019,135],[2020,100],[2021,50],[2022,55],[2023,530],[2024,1185],[2025,1490]],"Bangladesh":[[2000,49],[2001,33],[2002,34],[2003,233],[2004,208],[2005,550],[2006,3750],[2007,2965],[2008,1778],[2009,1809],[2010,987],[2011,615],[2012,1007],[2013,727],[2014,370],[2015,535],[2016,1055],[2017,1255],[2018,1435],[2019,2375],[2020,1625],[2021,2480],[2022,1280],[2023,340],[2024,770],[2025,2840]],"Cameroon":[[2002,4],[2003,12],[2004,3],[2005,3],[2006,5],[2007,4],[2008,29],[2009,44],[2010,20],[2011,39],[2012,24],[2013,84],[2014,275],[2015,165],[2016,210],[2017,455],[2018,1035],[2019,855],[2020,395],[2021,190],[2022,250],[2023,615],[2024,250],[2025,195]],"Dominican Republic":[[2004,1],[2007,1],[2008,11],[2009,39],[2010,7],[2011,68],[2012,257],[2013,12],[2014,15],[2015,40],[2016,65],[2017,70],[2018,25],[2019,20],[2020,10],[2021,5],[2023,5],[2024,5]],"Guinea-Bissau":[[2000,16],[2006,1],[2007,2],[2009,1],[2012,4],[2013,1]],"Somalia":[[2000,5],[2001,14],[2002,69],[2003,389],[2004,119],[2005,110],[2006,150],[2007,174],[2008,149],[2009,140],[2010,141],[2011,68],[2012,60],[2013,122],[2014,105],[2015,95],[2016,125],[2017,230],[2018,715],[2019,2270],[2020,1530],[2021,1485],[2022,1985],[2023,2840],[2024,1390],[2025,1485]],"Iran":[[2000,135],[2001,212],[2002,411],[2003,608],[2004,228],[2005,203],[2006,528],[2007,354],[2008,312],[2009,303],[2010,125],[2011,247],[2012,211],[2013,188],[2014,295],[2015,190],[2016,1085],[2017,1295],[2018,1730],[2019,2325],[2020,835],[2021,575],[2022,415],[2023,620],[2024,755],[2025,860]],"Palestine":[[2000,36],[2001,38],[2002,60],[2003,173],[2004,75],[2010,150],[2011,27],[2012,28],[2013,41],[2014,65],[2015,55],[2016,850],[2017,1305],[2018,1515],[2019,2140],[2020,1260],[2021,760],[2022,2895],[2023,6720],[2024,2570],[2025,1275]],"Eritrea":[[2000,6],[2001,26],[2002,14],[2003,27],[2004,10],[2005,17],[2006,28],[2007,26],[2008,47],[2009,47],[2010,59],[2011,37],[2012,138],[2013,157],[2014,245],[2015,135],[2016,415],[2017,320],[2018,330],[2019,305],[2020,200],[2021,140],[2022,630],[2023,1810],[2024,2255],[2025,1285]],"T\u00fcrkiye":[[2000,591],[2001,800],[2002,211],[2003,196],[2004,120],[2005,126],[2006,90],[2007,133],[2008,53],[2009,71],[2010,71],[2011,34],[2012,32],[2013,30],[2014,30],[2015,40],[2016,180],[2017,1820],[2018,4820],[2019,3795],[2020,1590],[2021,1910],[2022,1395],[2023,2650],[2024,4230],[2025,1475]],"Morocco":[[2000,7],[2001,148],[2002,10],[2003,4],[2004,8],[2005,11],[2006,7],[2007,9],[2008,18],[2009,156],[2010,57],[2011,161],[2012,91],[2013,114],[2014,70],[2015,65],[2016,460],[2017,425],[2018,355],[2019,260],[2020,175],[2021,115],[2022,200],[2023,195],[2024,150],[2025,130]],"Bulgaria":[[2002,3],[2004,43],[2005,151],[2006,24],[2007,1],[2009,2],[2017,5],[2022,5]],"Ukraine":[[2001,6],[2002,5],[2003,6],[2004,90],[2005,268],[2006,35],[2007,31],[2008,53],[2009,51],[2010,48],[2011,31],[2012,43],[2013,22],[2014,105],[2015,220],[2016,115],[2017,80],[2018,85],[2019,110],[2020,35],[2021,90],[2022,125],[2023,125],[2024,75],[2025,75]],"Ivory Coast":[[2000,1],[2002,1],[2003,13],[2004,85],[2005,22],[2006,61],[2007,45],[2008,26],[2009,23],[2010,14],[2011,63],[2012,247],[2013,94],[2014,80],[2015,50],[2016,45],[2017,55],[2018,30],[2019,35],[2020,30],[2021,35],[2022,20],[2023,50],[2024,10],[2025,20]],"Syria":[[2000,7],[2001,15],[2002,13],[2003,19],[2004,44],[2005,57],[2006,143],[2007,1311],[2008,808],[2009,965],[2010,167],[2011,352],[2012,275],[2013,485],[2014,730],[2015,3325],[2016,26630],[2017,16305],[2018,13145],[2019,10750],[2020,7415],[2021,2945],[2022,4280],[2023,13865],[2024,21875],[2025,3235]],"Russia":[[2000,12],[2001,21],[2002,36],[2003,47],[2004,138],[2005,353],[2006,68],[2007,50],[2008,125],[2009,97],[2010,100],[2011,69],[2012,34],[2013,13],[2014,25],[2015,35],[2016,15],[2017,30],[2018,55],[2019,60],[2020,10],[2021,30],[2022,60],[2023,100],[2024,35],[2025,40]],"Nigeria":[[2000,14],[2001,33],[2002,184],[2003,444],[2004,325],[2005,406],[2006,391],[2007,390],[2008,746],[2009,780],[2010,393],[2011,362],[2012,267],[2013,256],[2014,175],[2015,190],[2016,190],[2017,130],[2018,130],[2019,170],[2020,100],[2021,55],[2022,40],[2023,80],[2024,50],[2025,45]],"Myanmar":[[2000,9],[2001,6],[2002,8],[2003,406],[2004,141],[2005,68],[2006,23],[2007,5],[2008,6],[2009,18],[2010,11],[2011,1],[2012,2],[2013,6],[2014,5],[2015,20],[2016,15],[2017,65],[2018,35],[2019,15],[2020,20],[2021,5],[2022,5],[2023,10],[2025,5]],"DR Congo":[[2000,13],[2001,32],[2002,65],[2003,40],[2004,27],[2005,13],[2006,15],[2007,1],[2008,12],[2009,11],[2010,16],[2011,12],[2012,20],[2013,153],[2014,80],[2015,110],[2016,225],[2017,1085],[2018,1450],[2019,3570],[2020,1850],[2021,565],[2022,465],[2023,1255],[2024,185],[2025,85]],"Albania":[[2000,1],[2001,10],[2002,9],[2003,12],[2004,23],[2005,21],[2006,20],[2007,51],[2008,202],[2009,517],[2010,693],[2011,276],[2012,384],[2013,579],[2014,555],[2015,915],[2016,1300],[2017,2345],[2018,3125],[2019,2795],[2020,1025],[2021,1125],[2022,885],[2023,535],[2024,590],[2025,600]],"Egypt":[[2000,1],[2001,2],[2002,3],[2003,22],[2004,83],[2005,104],[2006,27],[2007,75],[2008,95],[2009,145],[2010,104],[2011,306],[2012,249],[2013,308],[2014,230],[2015,230],[2016,260],[2017,810],[2018,915],[2019,1695],[2020,710],[2021,775],[2022,1335],[2023,2160],[2024,7085],[2025,8180]],"Guinea":[[2004,1],[2005,8],[2006,29],[2007,48],[2008,136],[2009,117],[2010,33],[2011,110],[2012,158],[2013,48],[2014,15],[2015,5],[2016,35],[2017,130],[2018,165],[2019,120],[2020,80],[2021,35],[2022,140],[2023,300],[2024,170],[2025,150]],"Moldova":[[2002,2],[2003,6],[2004,67],[2005,178],[2006,62],[2007,79],[2008,113],[2009,59],[2010,40],[2011,43],[2012,21],[2013,22],[2014,10],[2015,30],[2016,40],[2017,40],[2018,40],[2019,40],[2020,30],[2021,50],[2022,15],[2023,30],[2024,15],[2025,25]]},"asyT":{"2000":3083,"2001":5499,"2002":5664,"2003":8178,"2004":4469,"2005":9050,"2006":12267,"2007":25113,"2008":19884,"2009":15928,"2010":10273,"2011":9311,"2012":9577,"2013":8224,"2014":9432,"2021":22660,"2020":37860,"2015":11370,"2017":56950,"2018":64985,"2019":74915,"2016":49847,"2025":55380,"2024":68995,"2022":29135,"2023":57900}}};
+{
+  const $ = (id) => document.getElementById(id);
+  const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  // time as decimal years: "2009" (mid-year), "2009-Q2", "2009-05", "2009-05-02"
+  const tOf = (s) => {
+    if (s.includes("Q")) { const [y, q] = s.split("-Q"); return +y + (3 * q - 1.5) / 12; }
+    const p = s.split("-").map(Number);
+    if (p.length === 1) return p[0] + 0.5;
+    if (p.length === 2) return p[0] + (p[1] - 0.5) / 12;
+    const a = Date.UTC(p[0], 0, 1), b = Date.UTC(p[0] + 1, 0, 1);
+    return p[0] + (Date.UTC(p[0], p[1] - 1, p[2]) + 43200000 - a) / (b - a);
+  };
+  const lab = (s) => {
+    if (s.includes("Q")) { const [y, q] = s.split("-Q"); return `Q${q} ${y}`; }
+    const p = s.split("-").map(Number);
+    return p.length === 1 ? String(p[0]) : p.length === 2 ? `${MON[p[1] - 1]} ${p[0]}` : `${p[2]} ${MON[p[1] - 1]} ${p[0]}`;
+  };
+  const tLab = (t) => { const y = Math.floor(t), m = Math.min(11, Math.floor((t - y) * 12)); return `${MON[m]} ${y}`; };
+  const evDate = (e) => e.dl || lab(e.d);
+  // full 8 pm Tagesschau of that day (or the closest day that reported it), in German
+  const TS = {"2008-09-15":["2008-09-15","ts-ts-830.html"],"2008-12-06":["2008-12-07","ts-ts-998.html"],"2009-10-04":["2009-10-04","ts-ts-1542.html"],"2009-12-08":["2009-12-09","ts-ts-1672.html"],"2010-04-23":["2010-04-23","ts-ts-2148.html"],"2010-04-27":["2010-04-27","ts-ts-2156.html"],"2010-05-02":["2010-05-03","ts-ts-2168.html"],"2010-05-05":["2010-05-05","ts-ts-2172.html"],"2010-05-10":["2010-05-10","ts-ts-2182.html"],"2011-06-29":["2011-06-29","ts-ts-3012.html"],"2011-07-21":["2011-07-21","ts-ts-3056.html"],"2011-10-27":["2011-10-27","ts-ts-3236.html"],"2011-10-31":["2011-11-01","ts-ts-3246.html"],"2011-11-11":["2011-11-10","ts-ts-3264.html"],"2012-02-12":["2012-02-13","ts-ts-3470.html"],"2012-03-09":["2012-03-08","ts-ts-3516.html"],"2012-03-13":["2012-02-21","ts-ts-3486.html"],"2012-05-15":["2012-05-15","ts-ts-3652.html"],"2012-06-17":["2012-06-17","ts-ts-3716.html"],"2012-07-26":["2012-07-26","ts-ts-3792.html"],"2012-09-06":["2012-09-06","ts-ts-3876.html"],"2012-11-27":["2012-11-27","ts-ts-4040.html"],"2014-04-10":["2014-04-10","ts-ts-5224.html"],"2014-12-29":["2014-12-29","ts-6099.html"],"2015-01-25":["2015-01-25","ts-6509.html"],"2015-02-04":["2015-02-05","ts-6697.html"],"2015-02-20":["2015-02-21","ts-6931.html"],"2015-06-28":["2015-06-28","ts-8905.html"],"2015-06-30":["2015-06-30","ts-8947.html"],"2015-07-05":["2015-07-05","ts-9025.html"],"2015-07-13":["2015-07-13","ts-9151.html"],"2015-07-20":["2015-07-20","ts-9267.html"],"2015-08-19":["2015-08-19","ts-9739.html"],"2015-09-20":["2015-09-20","ts-10235.html"],"2018-06-22":["2018-06-22","ts-26189.html"],"2018-08-20":["2018-08-20","ts-27149.html"],"2019-07-07":["2019-07-07","ts-32147.html"],"2020-03-18":["2020-03-19","ts-36219.html"],"2022-04-04":["2022-04-05","ts-50625.html"]};
+  const tsDay = (d) => { const [y, m, n] = d.split("-"); return `${+n} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m - 1]} ${y}`; };
+  const evSrc = (e) => { const a = (e.src || []).map(([l, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(l)}</a>`), q = TS[e.d]; if (q) a.push(`<a class="tsl" href="https://www.tagesschau.de/tagesschau_20_uhr/${q[1]}" target="_blank" rel="noopener" hreflang="de"><span aria-hidden="true">▶</span> Tagesschau, ${tsDay(q[0])} (German TV news)</a>`); return a.length ? `<span class="sr">${a.join("")}</span>` : ""; };
+  const sgn = (v, d) => (v > 0 ? "+" : v < 0 ? "−" : "±") + Math.abs(v).toFixed(d);
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const num = (v, d) => { const a = Math.abs(v); const s = a >= 1000 && d === 0 ? Math.round(a).toLocaleString("en") : a.toFixed(d); return (v < 0 ? "−" : "") + s; };
+
+  // ---- indicators: one panel each, one or more lines
+  const P = (raw, gap) => ({ pts: raw.map(([s, v]) => ({ t: tOf(s), v, s })), gap });
+  const STY = { a: { c: "var(--series)", w: 2 }, b: { c: "var(--accent)", w: 1.8 }, c: { c: "var(--muted)", w: 1.6, d: "5 4" } };
+  const I = (d, extra = "") => `<svg class="ico" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>${extra}</svg>`;
+  const ICON = {
+    spread: I("M4 12L12 4", '<circle cx="4.8" cy="4.8" r="1.7" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="11.2" cy="11.2" r="1.7" fill="none" stroke="currentColor" stroke-width="1.5"/>'),
+    t2: I("M2.5 5.5h10l-2.5-2.5M13.5 10.5h-10l2.5 2.5"),
+    debt: I("M3 4.5c0-1 2.2-1.8 5-1.8s5 .8 5 1.8-2.2 1.8-5 1.8-5-.8-5-1.8zM3 4.5v3.2c0 1 2.2 1.8 5 1.8s5-.8 5-1.8V4.5M3 7.7v3.4c0 1 2.2 1.8 5 1.8s5-.8 5-1.8V7.7"),
+    bal: I("M8 2.5v11M5 13.5h6M3 4.5h10M3 4.5L1.5 8.5h3zM13 4.5l-1.5 4h3z"),
+    gdp: I("M2 13.5h12M3 10.5l3-3.2 2.8 2 4.2-5.3M10.5 4h2.5v2.5"),
+    inv: I("M2.5 13.5h11M4 13.5V6.5l4-3 4 3v7M6.5 13.5v-3.5h3v3.5"),
+    une: I("M2.5 6h11v7h-11zM6 6V4.2h4V6M2.5 9h11"),
+    wage: I("M2 4.5h12v7H2zM4.5 4.5v7M11.5 4.5v7", '<circle cx="8" cy="8" r="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/>'),
+    ulc: I("M2 13.5V7.5l3.5 2v-2l3.5 2v-2l3.5 2V3.5h1.5v10z"),
+    dep: I("M2 6l6-3.2L14 6M3.5 6.5v5M6.5 6.5v5M9.5 6.5v5M12.5 6.5v5M2 13.5h12"),
+    ca: I("M1.5 9.5h13l-2.2 3.5H3.7zM4.5 9.5V6h7v3.5M8 6V2.5"),
+    pov: I("M2 7.5h12c0 3.2-2.7 5.5-6 5.5s-6-2.3-6-5.5zM6 2.5c0 1.3 1 1.3 1 2.6M9.5 2.5c0 1.3 1 1.3 1 2.6"),
+    ineq: I("M3 13.5v-2.5M6.3 13.5V8M9.7 13.5V5.5M13 13.5V2.5"),
+    neet: I("M1 6l7-3 7 3-7 3zM4 7.4v3.6c0 1 1.8 2 4 2s4-1 4-2V7.4M15 6v3.5"),
+    health: I("M8 4.5v7M4.5 8h7", '<circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/>'),
+    pop: I("M2 14c0-2.4 1.4-4 3.5-4S9 11.6 9 14M10.5 6.5h4M13 4.5l1.5 2-1.5 2", '<circle cx="5.5" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/>'),
+    sui: I("M8 13.5S2 10 2 6.2A3 3 0 0 1 8 4.8a3 3 0 0 1 6 1.4C14 10 8 13.5 8 13.5z"),
+  };
+  const PANELS = [
+    { k: "spread", look: "Under one point from euro entry until 2008, then 27 points by early 2012. For years markets priced Greek debt almost like German debt.", g: "Markets", title: "Bond spread vs. Germany", desc: "10-year government bond yield, Greece minus Germany, percentage points", dec: 1, suf: " pts", diff: "pts", zero: true, on: true,
+      lines: [{ n: "Spread", ...P(SER.spread.map((r) => [r[0], r[3]]), 0.06) }] },
+    { k: "t2", look: "Money leaving Greek banks pushed the balance to about −€108bn in 2011–12, and again in the 2015 standoff.", g: "Markets", title: "TARGET2 balance of the Bank of Greece", desc: "€ billion, monthly, from May 2008. Below zero: money that left Greek banks for the rest of the euro area, financed by the central bank. From 2015 the ECB's bond purchases also push it down, so later values no longer show capital flight", dec: 0, pre: "€", suf: "bn", diff: "bn", zero: true, zline: true,
+      lines: [{ n: "TARGET2", ...P(SER.t2, 0.06) }] },
+    { k: "debt", look: "The ratio kept rising while Greece cut its deficit, because the economy shrank faster than the debt. The 2012 write-down lowered it only briefly.", g: "Public finances", title: "Public debt", desc: "% of GDP, quarterly", dec: 0, suf: "%", diff: "pp", on: true,
+      lines: [{ n: "Public debt", ...P(SER.debt, 0.2) }] },
+    { k: "bal", look: "A primary deficit of about 10% of GDP in 2009 turned into a surplus of about 4% by 2017–18. The 2013 dip reflects the cost of rescuing the banks.", g: "Public finances", title: "Budget balance", desc: "% of GDP, sum of the last four quarters; primary balance = before interest payments", dec: 1, suf: "%", diff: "pp", zline: true,
+      lines: [{ n: "Primary balance", ...P(SER.pri, 0.2) }, { n: "Overall balance", st: "b", ...P(SER.bal, 0.2) }] },
+    { k: "gdp", look: "Output fell by more than a quarter. A short recovery in 2014 ended with the 2015 standoff. In 2026 it is still about 12% below 2008.", g: "Economy", title: "Real GDP", desc: "index, 2008 = 100, quarterly", dec: 1, suf: "", diff: "%", on: true,
+      lines: [{ n: "Real GDP", ...P(SER.gdp, 0.2) }] },
+    { k: "inv", look: "Investment fell from about a quarter of GDP before 2008 to around 11% in 2013–16. Public investment more than halved after 2009.", g: "Economy", title: "Investment", desc: "gross fixed capital formation, % of GDP; public investment summed over the last four quarters", dec: 1, suf: "%", diff: "pp", zero: true,
+      lines: [{ n: "Total investment", ...P(SER.inv, 0.2) }, { n: "Public investment", st: "b", ...P(SER.pinv, 0.2) }] },
+    { k: "une", look: "From under 8% in 2008 to 28% in 2013. Among under-25s it passed 60%. In monthly data it fell back below 10% only in 2024.", g: "Economy", title: "Unemployment", desc: "% of the labour force. Total and under 25: monthly; long-term (a year or more without work): yearly, from 2009", dec: 1, suf: "%", diff: "pp", zero: true, on: true,
+      lines: [{ n: "Total", ...P(SER.une, 0.06) }, { n: "Under 25", st: "b", ...P(SER.une_y, 0.06) }, { n: "Long-term", st: "c", ...P(SER.ltu, 0.55) }] },
+    { k: "wage", look: "Real average wages fell by about 30% between 2009 and 2019 and are still below their pre-crisis level. The minimum wage was cut by 22% in 2012.", g: "Wages and competitiveness", title: "Wages", desc: "gross, € per month. Average: full-time adjusted salary (yearly); median: average × the median-to-mean ratio of the Structure of Earnings Survey; minimum wage: 14 payments spread over 12 months", dec: 0, pre: "€", suf: "", diff: "%", zero: true, real: true,
+      lines: [{ n: "Average wage", ...P(SER.wavgr, 0.55), nom: P(SER.wavg, 0.55), rl: P(SER.wavgr, 0.55) }, { n: "Median wage", st: "b", ...P(SER.wmedr, 0.55), nom: P(SER.wmed, 0.55), rl: P(SER.wmedr, 0.55) }, { n: "Minimum wage", st: "c", ...P(SER.mwr, 0.3), nom: P(SER.mw, 0.3), rl: P(SER.mwr, 0.3) }] },
+    { k: "ulc", look: "Greek labour costs rose far faster than the euro area's until 2009. The wage cuts closed the gap by 2017.", g: "Wages and competitiveness", title: "Unit labour costs", desc: "nominal unit labour costs, 2001 = 100, quarterly", dec: 1, suf: "", diff: "%",
+      lines: [{ n: "Greece", ...P(SER.ulc_el, 0.2) }, { n: "Euro area", st: "c", ...P(SER.ulc_ea, 0.2) }] },
+    { k: "dep", look: "Savers withdrew half of all deposits between 2009 and 2015, in waves around elections and the referendum.", g: "Banks", title: "Bank deposits", desc: "households and companies at Greek banks, € billion, monthly, from 2003", dec: 0, pre: "€", suf: "bn", diff: "%", zero: true, on: true,
+      lines: [{ n: "Deposits", ...P(SER.dep, 0.06) }] },
+    { k: "ca", look: "A deficit of about 15% of GDP in 2008 closed by 2014, mostly because imports fell. It has widened again since 2021.", g: "External", title: "Current account", desc: "% of GDP, sum of the last four quarters; below zero = Greece spends more abroad than it earns", dec: 1, suf: "%", diff: "pp", zline: true,
+      lines: [{ n: "Current account", ...P(SER.ca, 0.2) }] },
+    { k: "pov", look: "Measured against the 2008 poverty line, almost half of the population was poor in 2014–15.", g: "Society", title: "Poverty and deprivation", desc: "% of the population, yearly survey. Poor by 2008 standards: income below the 2008 poverty line, adjusted only for inflation (incomes refer to the year before the survey). Severe deprivation: cannot afford several basic items; the definition changed in 2015", dec: 1, suf: "%", diff: "pp", zero: true,
+      lines: [{ n: "Poor by 2008 standards", ...P(SER.pov, 0.55) }, { n: "Deprivation, old definition", st: "b", ...P(SER.smd, 0.55) }, { n: "Deprivation, new definition", st: "c", ...P(SER.smsd, 0.55) }] },
+    { k: "ineq", look: "Measured inequality rose only slightly, from 33.4 in 2008 to 34.5 in 2014, and is now below its pre-crisis level.", g: "Society", title: "Income inequality", desc: "Gini coefficient of disposable income: 0 = everyone has the same, 100 = one person has everything. Yearly survey; incomes refer to the year before", dec: 1, suf: "", diff: "pts",
+      lines: [{ n: "Gini coefficient", ...P(SER.gini, 0.55) }] },
+    { k: "neet", look: "Almost three in ten young adults were neither working nor studying in 2013. By 2025 it was fewer than one in seven.", g: "Society", title: "Young people neither working nor studying", desc: "% of 15–29-year-olds not in employment, education or training (NEET), yearly", dec: 1, suf: "%", diff: "pp", zero: true,
+      lines: [{ n: "NEET rate, 15–29", ...P(SER.neet, 0.55) }] },
+    { k: "health", look: "The share of people who went without care they could not afford tripled, from 4% in 2008 to 12% in 2016.", g: "Society", title: "Medical care people could not afford", desc: "% of people aged 16 and over who needed medical care but did not get it because it was too expensive, yearly survey", dec: 1, suf: "%", diff: "pp", zero: true,
+      lines: [{ n: "Unmet needs, too expensive", ...P(SER.unmet, 0.55) }] },
+    { k: "pop", look: "Emigration tripled from 2008 to 2012. Births fell by almost half between 2008 and 2025.", g: "Society", title: "Migration and births", desc: "thousands per year, Greece's own count: everyone who moves for at least a year, whatever their citizenship. Below the chart: who they were, and where they went or came from", dec: 0, suf: "k", diff: "%", zero: true,
+      lines: [{ n: "Left Greece", ...P(SER.emig, 0.55) }, { n: "Moved to Greece", st: "b", ...P(SER.immig, 0.55) }, { n: "Births", st: "c", ...P(SER.births, 0.55) }] },
+    { k: "sui", look: "In 2011–19 there were about 40% more suicides a year than in 2000–10. The rate per inhabitant stayed among the lowest in the EU.", g: "Society", title: "Suicides", desc: "deaths per year (ICD-10 X60–X84, Y87.0). Eurostat changed dataset in 2011 with the same definition. In Greece, the suicide prevention line 1018 is open around the clock", dec: 0, suf: "", diff: "%", zero: true,
+      lines: [{ n: "Suicides", ...P(SER.sui, 0.55) }] },
+  ];
+  const PK = Object.fromEntries(PANELS.map((p) => [p.k, p]));
+  const fmt = (pn, v) => (pn.pre && v < 0 ? "−" + pn.pre : pn.pre || "") + (pn.pre && v < 0 ? num(-v, pn.dec) : num(v, pn.dec)) + pn.suf;
+  const at = (ln, t) => { let best = null, bd = 1e9; for (const p of ln.pts) { const d = Math.abs(p.t - t); if (d < bd) { bd = d; best = p; } } return bd <= Math.max(ln.gap, 0.05) + 0.03 ? best : null; };
+  const maxIn = (ln, a, b) => ln.pts.filter((p) => p.t >= a && p.t <= b).reduce((m, p) => (!m || p.v > m.v ? p : m), null);
+  const minIn = (ln, a, b) => ln.pts.filter((p) => p.t >= a && p.t <= b).reduce((m, p) => (!m || p.v < m.v ? p : m), null);
+  // annotations, recomputed when the wage view changes
+  function annotate() {
+    const L = (k, i = 0) => PK[k].lines[i];
+    const sp = maxIn(L("spread"), 2000, 2030); PK.spread.ann = [{ p: sp, t: `Peak ${fmt(PK.spread, sp.v)}, ${lab(sp.s)}` }];
+    const t1 = minIn(L("t2"), 2011, 2014), t2 = minIn(L("t2"), 2014.5, 2016);
+    PK.t2.ann = [{ p: t1, t: `${fmt(PK.t2, t1.v)}, ${lab(t1.s)}`, below: true, al: "end" }, { p: t2, t: `${fmt(PK.t2, t2.v)}, ${lab(t2.s)}`, below: true, al: "start" }];
+    const d1 = maxIn(L("debt"), 2010, 2012.2), d2 = maxIn(L("debt"), 2015, 2030);
+    PK.debt.ann = [{ p: d1, t: `${fmt(PK.debt, d1.v)} before the PSI` }, { p: d2, t: `Peak ${fmt(PK.debt, d2.v)}, ${lab(d2.s)}` }];
+    const b1 = minIn(L("bal", 1), 2008, 2011), b2 = maxIn(L("bal"), 2014, 2020);
+    PK.bal.ann = [{ p: b1, t: `${fmt(PK.bal, b1.v)} overall, ${lab(b1.s)}`, below: true }, { p: b2, t: `Primary surplus ${fmt(PK.bal, b2.v)}, ${lab(b2.s)}` }];
+    const gp = maxIn(L("gdp"), 2006, 2009), gt = minIn(L("gdp"), 2009, 2019);
+    PK.gdp.ann = [{ p: gt, t: `Crisis low ${lab(gt.s)}: ${sgn(gt.v - 100, 0)}% vs. 2008 (quarterly)`, ts: `${sgn(gt.v - 100, 0)}% vs. 2008`, below: true }];
+    const i1 = maxIn(L("inv"), 2005, 2009), i2 = minIn(L("inv"), 2010, 2019);
+    PK.inv.ann = [{ p: i1, t: `${fmt(PK.inv, i1.v)}, ${lab(i1.s)}` }, { p: i2, t: `${fmt(PK.inv, i2.v)}, ${lab(i2.s)}`, below: true }];
+    const um = maxIn(L("une"), 2000, 2030), uy = maxIn(L("une", 1), 2000, 2030);
+    PK.une.ann = [{ p: um, t: `Total peak ${fmt(PK.une, um.v)}, ${lab(um.s)}`, ts: `Total ${fmt(PK.une, um.v)}`, below: true, al: "start" }, { p: uy, t: `Under 25: ${fmt(PK.une, uy.v)}, ${lab(uy.s)}`, ts: `Under 25: ${fmt(PK.une, uy.v)}` }];
+    const pa = maxIn(L("pov"), 2008, 2030); PK.pov.ann = [{ p: pa, t: `${fmt(PK.pov, pa.v)} poor by 2008 standards, ${lab(pa.s)}`, ts: `${fmt(PK.pov, pa.v)}, ${lab(pa.s)}` }];
+    const gi = maxIn(L("ineq"), 2008, 2030); PK.ineq.ann = [{ p: gi, t: `Peak ${fmt(PK.ineq, gi.v)}, ${lab(gi.s)}` }];
+    const ne = maxIn(L("neet"), 2000, 2030); PK.neet.ann = [{ p: ne, t: `Peak ${fmt(PK.neet, ne.v)}, ${lab(ne.s)}` }];
+    const he = maxIn(L("health"), 2000, 2030); PK.health.ann = [{ p: he, t: `Peak ${fmt(PK.health, he.v)}, ${lab(he.s)}` }];
+    const em = maxIn(L("pop"), 2000, 2030); PK.pop.ann = [{ p: em, t: `${fmt(PK.pop, em.v)} left in ${lab(em.s)}` }];
+    const s0 = PK.sui.lines[0].pts.filter((p) => p.t >= 2000 && p.t < 2011), sm = maxIn(L("sui"), 2011, 2030), avg = s0.reduce((a, p) => a + p.v, 0) / s0.length;
+    PK.sui.ann = [{ p: sm, t: `${fmt(PK.sui, sm.v)} in ${lab(sm.s)} (2000–10 average: ${Math.round(avg)})`, ts: `${fmt(PK.sui, sm.v)} in ${lab(sm.s)}` }];
+    if (PK.wage.real) {
+      const w0 = maxIn(L("wage"), 2008, 2010), w1 = minIn(L("wage"), 2010, 2026);
+      PK.wage.ann = [{ p: w1, t: `Average wage ${sgn((w1.v / w0.v - 1) * 100, 0)}% in real terms vs. ${lab(w0.s)}`, ts: `${sgn((w1.v / w0.v - 1) * 100, 0)}% real vs. ${lab(w0.s)}`, al: "end" }];
+    } else {
+      const m0 = L("wage", 2).pts.find((p) => p.s === "2012-01"), m1 = L("wage", 2).pts.find((p) => p.s === "2012-07");
+      PK.wage.ann = m0 && m1 ? [{ p: m1, t: `Minimum wage ${sgn((m1.v / m0.v - 1) * 100, 0)}% in 2012`, below: true }] : [];
+    }
+    const u1 = maxIn(L("ulc"), 2008, 2011); PK.ulc.ann = [{ p: u1, t: `Greece ${num(u1.v, 0)} vs. euro area ${num(at(L("ulc", 1), u1.t).v, 0)}, ${lab(u1.s)}`, ts: `${num(u1.v, 0)} vs. ${num(at(L("ulc", 1), u1.t).v, 0)}, ${u1.s.slice(0, 4)}` }];
+    const dp = maxIn(L("dep"), 2008, 2011), dl = minIn(L("dep"), 2014, 2017);
+    PK.dep.ann = [{ p: dp, t: `${fmt(PK.dep, dp.v)}, ${lab(dp.s)}` }, { p: dl, t: `${fmt(PK.dep, dl.v)} (${sgn((dl.v / dp.v - 1) * 100, 0)}%), ${lab(dl.s)}`, below: true }];
+    const c1 = minIn(L("ca"), 2000, 2030); PK.ca.ann = [{ p: c1, t: `${fmt(PK.ca, c1.v)}, ${lab(c1.s)}`, below: true }];
+  }
+  annotate();
+
+  const EV = EVENTS.map((e, i) => ({ ...e, ti: e.t, i, t: tOf(e.d) })); // ti = title, t = time
+  const CAT = Object.fromEntries(CATS.map((c, i) => [c.k, { ...c, row: i }]));
+  const ZOOMS = { all: [2000, 2027], roots: [2000, 2010], crisis: [2009.5, 2013], grexit: [2014.85, 2016], recovery: [2018, 2027] };
+  let dom = ZOOMS.all.slice(), vis = new Set(CATS.map((c) => c.k)), sel = -1, hov = -1;
+  const stack = $("stack"), lane = $("lane"), panels = $("panels"), evl = $("evl");
+  const col = (c) => `var(${CAT[c].v})`;
+  const sw = (ln) => { const s = STY[ln.st || "a"]; return `<svg class="tsw" width="24" height="8" aria-hidden="true"><line x1="1.5" y1="4" x2="22.5" y2="4" stroke="${s.c}" stroke-width="${s.w + 0.4}" stroke-linecap="round"${s.d ? ` stroke-dasharray="${s.d === "5 4" ? "4 3" : s.d}"` : ""}/></svg>`; };
+
+  // ---- migration breakdown under the migration chart: bars for the period shown, the hovered year or a dragged period
+  const MG = SER.mig;
+  const MB_HTML = `<div class="mb">
+    <div class="mbh"><h4>Where they went, where they came from</h4><span class="mbp"></span></div>
+    <p class="mbx">The bars follow the time axis: the period shown, the year under the cursor, or the period you drag across.</p>
+    <div class="mbc">
+      <section class="mbs out"><h5><span class="sw-o"></span>Left Greece</h5><div class="cmpw"></div>
+        <div class="h5r"><h6>Where Greek citizens went</h6></div><p class="sub"></p><div class="barsw"></div>
+        <p class="mbn">Destination countries count differently from Greece (Germany registers every move, including short stays), so the bars do not add up to Greece's own total. UK: 2012–2019 only; France from 2013; Cyprus publishes no split by citizenship.</p></section>
+      <section class="mbs inc"><h5><span class="sw-i"></span>Moved to Greece</h5><div class="cmpw"></div>
+        <div class="h5r"><h6>Where non-EU newcomers came from</h6><div class="seg mini" role="group" aria-label="Count newcomers by residence permits or asylum requests"><button type="button" data-m="perm" class="on">Permits</button><button type="button" data-m="asy">Asylum</button></div></div><p class="sub"></p><div class="barsw"></div>
+        <p class="mbn"></p></section>
+    </div></div>`;
+  const NOTE = {
+    perm: "First residence permits for non-EU citizens (Eurostat); EU citizens need none. Greece counts permits for recognised refugees only from 2021, which is why Afghanistan and Syria appear late.",
+    asy: "First asylum requests made in Greece (OECD). In 2015 more than 850,000 people arrived by sea (UNHCR); most travelled on to other EU countries and do not appear here.",
+  };
+  const fk = (v) => v >= 1e6 ? (v / 1e6).toFixed(2) + "m" : v >= 1e5 ? Math.round(v / 1e3) + "k" : v >= 1e3 ? (v / 1e3).toFixed(1) + "k" : String(Math.round(v));
+  const yspan = (ys) => !ys.length ? "" : ys[0] === ys[ys.length - 1] ? String(ys[0]) : `${ys[0]}–${ys[ys.length - 1]}`;
+  let migView = "perm", migKey = "";
+  function migYears(mode, a, b) {
+    if (mode === "hover") return [Math.floor(a)];
+    if (mode === "idle") return null; // every year with data
+    const ys = []; for (let y = Math.floor(a); y <= Math.floor(b); y++) if (y + 0.5 >= a && y + 0.5 <= b) ys.push(y);
+    return ys.length ? ys : [Math.floor((a + b) / 2)];
+  }
+  function sumBy(obj, ys) {
+    const cov = new Set(), rows = [];
+    for (const [n, arr] of Object.entries(obj)) { let s = 0; arr.forEach(([y, v]) => { if (!ys || ys.includes(y)) { s += v; cov.add(y); } }); if (s > 0) rows.push({ n, v: s }); }
+    return { rows: rows.sort((p, q) => q.v - p.v), cov: [...cov].sort((p, q) => p - q) };
+  }
+  function cmpHTML(map, ys, labels) {
+    const cov = Object.keys(map).map(Number).filter((y) => !ys || ys.includes(y)).sort((p, q) => p - q);
+    if (!cov.length) return `<p class="nod">Greece's split by citizenship starts in 2008.</p>`;
+    const sums = labels.map((_, i) => cov.reduce((s, y) => s + map[y][i], 0)), tot = sums.reduce((p, q) => p + q, 0);
+    return `<div class="cbar" aria-hidden="true">${sums.map((v, i) => `<i class="s${i}" style="width:${(v / tot * 100).toFixed(1)}%"></i>`).join("")}</div>`
+      + `<div class="clg">${sums.map((v, i) => `<span><i class="s${i}"></i>${labels[i]} <b>${fk(v)}</b><em>${Math.round(v / tot * 100)}%</em></span>`).join("")}</div>`
+      + `<p class="cov">Greece's own count by citizenship, ${yspan(cov)}: ${fk(tot)} people</p>`;
+  }
+  function barsHTML(rows, other, n) {
+    const top = rows.slice(0, n), max = Math.max(other, ...top.map((r) => r.v));
+    return `<ol class="bars">${top.map((r) => `<li><span class="bn">${esc(r.n)}</span><span class="bt"><i style="width:${(r.v / max * 100).toFixed(1)}%"></i></span><b>${fk(r.v)}</b></li>`).join("")}`
+      + (other > 0 ? `<li class="oth"><span class="bn">Other countries</span><span class="bt"><i style="width:${(other / max * 100).toFixed(1)}%"></i></span><b>${fk(other)}</b></li>` : "") + `</ol>`;
+  }
+  function migRows(mode, a, b) {
+    const pn = PK.pop; if (!pn.on || !pn.mb) return;
+    const ys = migYears(mode, a, b);
+    const head = mode === "hover" ? `${ys[0]}, the year under the cursor` : !ys ? "All years with data" : drag && drag.moved ? `${yspan(ys)}, the period you selected` : `${yspan(ys)}, the period shown`;
+    pn.mb.querySelector(".mbp").textContent = head;
+    const key = `${migView}|${ys ? ys.join(",") : "all"}|${G.narrow}`;
+    if (key === migKey) return; migKey = key;
+    const n = G.narrow ? 6 : 8, [o, i] = pn.mb.querySelectorAll(".mbs");
+    const none = (y) => `<p class="nod">No data for ${y}.</p>`;
+    o.querySelector(".cmpw").innerHTML = cmpHTML(MG.outGrp, ys, ["Greek citizens", "Foreign citizens"]);
+    const d = sumBy(MG.dest, ys);
+    o.querySelector(".sub").textContent = `Arrivals of Greek citizens, counted by each destination country${d.cov.length ? ", " + yspan(d.cov) : ""}`;
+    o.querySelector(".barsw").innerHTML = d.rows.length ? barsHTML(d.rows, d.rows.slice(n).reduce((s, r) => s + r.v, 0), n) : none(ys ? yspan(ys) : "");
+    i.querySelector(".cmpw").innerHTML = cmpHTML(MG.inGrp, ys, ["Greek citizens", "EU citizens", "Non-EU citizens"]);
+    const [obj, tot] = migView === "perm" ? [MG.perm, MG.permT] : [MG.asy, MG.asyT];
+    const r = sumBy(obj, ys), tcov = Object.keys(tot).map(Number).filter((y) => !ys || ys.includes(y)).sort((p, q) => p - q), T = tcov.reduce((s, y) => s + tot[y], 0);
+    i.querySelector(".sub").textContent = tcov.length ? `${migView === "perm" ? "First residence permits" : "First asylum requests"}, ${yspan(tcov)}: ${fk(T)} in total` : "";
+    i.querySelector(".barsw").innerHTML = tcov.length ? barsHTML(r.rows, T - r.rows.slice(0, n).reduce((s, x) => s + x.v, 0), n) : none(ys ? yspan(ys) : "");
+    i.querySelector(".mbn").textContent = NOTE[migView];
+  }
+
+  // panels are built once; their svg content is redrawn
+  PANELS.forEach((pn) => {
+    const d = document.createElement("div"); d.className = "panel"; d.dataset.k = pn.k;
+    const legend = `<div class="rd" aria-hidden="true"></div>`;
+    const tog = pn.real !== undefined ? `<div class="seg mini" role="group" aria-label="Wage units"><button type="button" data-w="real" class="on">Real, 2025 prices</button><button type="button" data-w="nom">Nominal</button></div>` : "";
+    d.innerHTML = `<div class="ph3"><h3>${ICON[pn.k] || ""}${pn.title}</h3>${tog}</div><p class="pd">${pn.desc}</p><p class="look">${pn.look || ""}</p>${legend}<svg class="plot" aria-label="${pn.title}"></svg>`;
+    panels.appendChild(d); pn.svg = d.querySelector("svg.plot"); pn.box = d; pn.rd = d.querySelector(".rd"); pn.lk = d.querySelector(".look");
+    if (pn.k === "pop") { d.insertAdjacentHTML("beforeend", MB_HTML); pn.mb = d.querySelector(".mb"); }
+  });
+  PK.wage.box.querySelector(".mini").addEventListener("click", (ev) => {
+    const b = ev.target.closest("button"); if (!b) return; const real = b.dataset.w === "real"; if (real === PK.wage.real) return;
+    PK.wage.real = real; PK.wage.lines.forEach((ln) => { Object.assign(ln, real ? ln.rl : ln.nom); });
+    PK.wage.box.querySelectorAll(".mini button").forEach((x) => x.classList.toggle("on", x === b)); annotate(); render();
+  });
+  PK.pop.mb.querySelector(".sw-o").outerHTML = sw(PK.pop.lines[0]); PK.pop.mb.querySelector(".sw-i").outerHTML = sw(PK.pop.lines[1]);
+  PK.pop.mb.querySelector(".seg").addEventListener("click", (ev) => {
+    const b = ev.target.closest("button"); if (!b || b.dataset.m === migView) return; migView = b.dataset.m;
+    PK.pop.mb.querySelectorAll(".seg button").forEach((x) => x.classList.toggle("on", x === b)); migKey = ""; idleRows();
+  });
+  const card = document.createElement("div"); card.className = "selcard"; card.hidden = true; stack.insertBefore(card, $("lanecap"));
+
+  let G = {};
+  const X = (t) => G.ml + (t - dom[0]) / (dom[1] - dom[0]) * (G.w - G.ml - G.mr);
+  const inv = (px) => dom[0] + (px - G.ml) / (G.w - G.ml - G.mr) * (dom[1] - dom[0]);
+  const inDom = (t) => t >= dom[0] && t <= dom[1];
+  const laneTop = () => lane.getBoundingClientRect().top - stack.getBoundingClientRect().top;
+  const shown = () => PANELS.filter((p) => p.on);
+
+  function ticks() {
+    const span = dom[1] - dom[0], out = [];
+    if (span > 5) {
+      const step = span > 14 ? (G.narrow ? 5 : 2) : span > 8 && G.narrow ? 2 : 1;
+      for (let y = Math.ceil(dom[0]); y <= dom[1]; y++) if (y % step === 0) out.push({ t: y, l: span > 14 && G.narrow ? `’${String(y).slice(2)}` : String(y) });
+    } else {
+      const stepM = span > 2.5 ? 6 : span > 1.5 ? 3 : span > 0.7 ? (G.narrow ? 3 : 2) : 1;
+      for (let y = Math.floor(dom[0]); y <= dom[1]; y++) for (let m = 0; m < 12; m += stepM) {
+        const t = y + m / 12; if (t >= dom[0] && t <= dom[1]) out.push({ t, l: m === 0 ? String(y) : MON[m] });
+      }
+    }
+    return out;
+  }
+  const niceTicks = (lo, hi, n) => {
+    const raw = (hi - lo) / n, mag = Math.pow(10, Math.floor(Math.log10(raw))), st = [1, 2, 2.5, 5, 10].map((k) => k * mag).find((k) => raw <= k);
+    const a = Math.floor(lo / st) * st, out = []; for (let v = a; v <= hi + st * 0.001; v += st) out.push(+v.toFixed(6)); return out;
+  };
+  const clipT = (a, b) => [Math.max(a, dom[0]), Math.min(b, dom[1])];
+
+  function phaseRects(y0, h, withLabels) {
+    let s = "";
+    PHASES.forEach((p) => {
+      const [a, b] = clipT(tOf(p.a), tOf(p.b)); if (b <= a) return;
+      const x0 = X(a), x1 = X(b), soft = p.tone === "soft";
+      s += `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${h}" fill="var(--phase)" fill-opacity="${soft ? 0.045 : 0.1}"/>`;
+      if (withLabels) {
+        const txt = x1 - x0 > p.l.length * 6.6 + 10 ? p.l : x1 - x0 > p.s.length * 6.6 + 8 ? p.s : "";
+        if (txt) s += `<text class="ph" x="${(x0 + x1) / 2}" y="${y0 + h / 2 + 4}" text-anchor="middle">${txt}</text>`;
+      }
+    });
+    return s;
+  }
+
+  function renderLane() {
+    const w = G.w, R = G.narrow ? 2 : 3, rh = 16, top = 2;
+    const yPh = top + R * rh + 8, yCc = yPh + 24, yL = yCc + 20, rowH = G.narrow ? 12 : 13, yAx = yL + CATS.length * rowH + 14;
+    G.lane = { yL, rowH, h: yAx + 4 };
+    let s = "";
+    ticks().forEach((k) => { s += `<line x1="${X(k.t)}" x2="${X(k.t)}" y1="${yPh}" y2="${yAx - 12}" stroke="var(--grid)"/><text x="${X(k.t)}" y="${yAx}" text-anchor="middle">${k.l}</text>`; });
+    s += phaseRects(yPh, 20, true);
+    { const [a, b] = clipT(tOf(CONTROLS.a), tOf(CONTROLS.b)); if (b > a) { const x0 = X(a), x1 = X(b);
+      s += `<rect x="${x0}" y="${yCc}" width="${x1 - x0}" height="14" rx="2" fill="var(--ctrl)" fill-opacity=".28"/>`;
+      if (x1 - x0 > 104) s += `<text x="${x0 + 5}" y="${yCc + 10.5}" style="font-size:11px;fill:var(--ink)">${CONTROLS.l}</text>`; } }
+    CATS.forEach((c, i) => { if (vis.has(c.k)) s += `<line x1="${G.ml}" x2="${w - G.mr}" y1="${yL + i * rowH + rowH / 2}" y2="${yL + i * rowH + rowH / 2}" stroke="var(--grid)" stroke-dasharray="2 3"/>`; });
+    const sh = EV.filter((e) => vis.has(e.c) && inDom(e.t));
+    G.dots = sh.map((e) => ({ e, x: X(e.t), y: yL + CAT[e.c].row * rowH + rowH / 2 }));
+    const span = dom[1] - dom[0], occ = Array.from({ length: R }, () => []);
+    const cands = G.dots.filter((d) => d.e.k || span < 4.5).sort((a, b) => (b.e.k || 0) - (a.e.k || 0) || a.e.t - b.e.t);
+    let lbl = "", conn = "";
+    cands.forEach((d) => {
+      const txt = d.e.s || d.e.ti, wd = txt.length * 6.7 + 6;
+      let x0 = d.x - 4, x1 = x0 + wd; if (x1 > w - 2) { x1 = d.x + 4; x0 = x1 - wd; }
+      if (x0 < 2) return;
+      for (let r = R - 1; r >= 0; r--) {
+        if (occ[r].some(([a, b]) => x0 < b + 6 && x1 > a - 6)) continue;
+        occ[r].push([x0, x1]); const ty = top + r * rh + 12, anchorEnd = x1 === d.x + 4;
+        lbl += `<text class="lab halo" x="${anchorEnd ? x1 : x0}" y="${ty}" text-anchor="${anchorEnd ? "end" : "start"}">${esc(txt)}</text>`;
+        conn += `<line x1="${d.x}" x2="${d.x}" y1="${ty + 3}" y2="${d.y - 5}" stroke="${col(d.e.c)}" stroke-opacity=".45"/>`;
+        break;
+      }
+    });
+    s += conn;
+    G.dots.forEach((d) => {
+      const r = d.e.k ? 5.5 : 4, on = d.e.i === sel;
+      s += `<circle cx="${d.x}" cy="${d.y}" r="${on ? r + 1.5 : r}" fill="${col(d.e.c)}" stroke="${on ? "var(--ink)" : "var(--bg)"}" stroke-width="${on ? 2 : 1.5}"/>`;
+    });
+    s += lbl;
+    lane.setAttribute("width", w); lane.setAttribute("height", G.lane.h); lane.innerHTML = s;
+  }
+
+  function panelH() {
+    const base = G.narrow ? 104 : 124;
+    if (!$("tl").classList.contains("fs")) return base;
+    const n = shown().length, used = $("ctl").offsetHeight + G.lane.h + 60 + n * 58 + (PK.pop.on ? PK.pop.mb.offsetHeight : 0);
+    return Math.max(base, Math.floor((innerHeight - used) / n));
+  }
+
+  function renderPanel(pn, last) {
+    pn.box.hidden = !pn.on; if (!pn.on) return;
+    const w = G.w, H = panelH(), pt = 16, pb = last ? 22 : 6, h = H + pt + pb;
+    const vl = pn.lines.map((ln) => ln.pts.filter((p) => p.t >= dom[0] - 0.6 && p.t <= dom[1] + 0.6));
+    const all = vl.flat().filter((p) => p.t >= dom[0] - 0.3 && p.t <= dom[1] + 0.3);
+    let s = "";
+    if (!all.length) { pn.svg.setAttribute("width", w); pn.svg.setAttribute("height", h); pn.svg.innerHTML = `<text x="${G.ml}" y="${pt + 20}">No data for this period</text>`; pn.gm = null; pn.hc = []; return; }
+    let lo = Math.min(...all.map((p) => p.v)), hi = Math.max(...all.map((p) => p.v));
+    if (pn.zero) { lo = Math.min(0, lo); hi = Math.max(0, hi); }
+    const padv = (hi - lo) * 0.1 || 1; if (!(pn.zero && lo === 0)) lo -= padv; if (!(pn.zero && hi === 0)) hi += padv * 0.8;
+    const yt = niceTicks(lo, hi, G.narrow ? 2 : 3); lo = Math.min(lo, yt[0]);
+    const Y = (v) => pt + H - (v - lo) / (hi - lo) * H;
+    pn.gm = { Y };
+    s += phaseRects(pt, H, false);
+    ticks().forEach((k) => { s += `<line x1="${X(k.t)}" x2="${X(k.t)}" y1="${pt}" y2="${pt + H}" stroke="var(--grid)"/>`; if (last) s += `<text x="${X(k.t)}" y="${pt + H + 17}" text-anchor="middle">${k.l}</text>`; });
+    yt.forEach((v) => { if (v < lo || v > hi) return; s += `<line x1="${G.ml}" x2="${w - G.mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${G.ml - 6}" y="${Y(v) + 4}" text-anchor="end">${(v < 0 ? "−" : "") + (pn.pre || "") + num(Math.abs(v), 0)}</text>`; });
+    if (pn.zline && lo < 0 && hi > 0) s += `<line x1="${G.ml}" x2="${w - G.mr}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--muted)" stroke-width="1"/>`;
+    EV.forEach((e) => { if (e.k && vis.has(e.c) && inDom(e.t)) s += `<line x1="${X(e.t)}" x2="${X(e.t)}" y1="${pt}" y2="${pt + H}" stroke="${col(e.c)}" stroke-opacity=".38" stroke-dasharray="3 3"/>`; });
+    const id = `clip-${pn.k}`;
+    s += `<clipPath id="${id}"><rect x="${G.ml}" y="0" width="${w - G.ml - G.mr}" height="${h}"/></clipPath>`;
+    // draw secondary lines first so the main line sits on top
+    pn.lines.map((ln, i) => [ln, vl[i]]).reverse().forEach(([ln, pts]) => {
+      if (!pts.length) return; const st = STY[ln.st || "a"];
+      s += `<path clip-path="url(#${id})" d="${pts.map((p, i) => `${i ? "L" : "M"}${X(p.t).toFixed(1)},${Y(p.v).toFixed(1)}`).join("")}" fill="none" stroke="${st.c}" stroke-width="${st.w}" stroke-linejoin="round"${st.d ? ` stroke-dasharray="${st.d}"` : ""}/>`;
+    });
+    (pn.ann || []).forEach((a) => {
+      if (!a.p || !inDom(a.p.t)) return;
+      const txt = G.narrow && a.ts ? a.ts : a.t, x = X(a.p.t), y = Y(a.p.v), wd = txt.length * 6.4;
+      let anchor = "middle", tx = x; if (a.al === "end" && x - wd > G.ml) { anchor = "end"; tx = x + 4; } else if (a.al === "start" && x + wd < w) { anchor = "start"; tx = x - 4; } else { if (x + wd / 2 > w - G.mr) { anchor = "end"; tx = Math.max(x + 6, G.ml + wd); } if (x - wd / 2 < G.ml) { anchor = "start"; tx = Math.max(G.ml + 2, x - 6); } }
+      const ty = a.below ? Math.min(y + 17, pt + H + (last ? 0 : 4)) : Math.max(y - 8, 11);
+      s += `<circle cx="${x}" cy="${y}" r="3.5" fill="var(--series)" stroke="var(--bg)" stroke-width="1.5"/><text class="ann halo" x="${tx}" y="${ty}" text-anchor="${anchor}">${txt}</text>`;
+    });
+    // latest values at the right edge, stacked so they do not overlap
+    const ends = pn.lines.map((ln) => ({ ln, p: ln.pts[ln.pts.length - 1] })).filter((o) => inDom(o.p.t) && o.p.t > dom[0] + (dom[1] - dom[0]) * 0.5)
+      .map((o) => ({ ...o, y: Y(o.p.v) })).sort((a, b) => a.y - b.y);
+    for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14;
+    ends.forEach((o) => { const st = STY[o.ln.st || "a"]; s += `<circle cx="${X(o.p.t)}" cy="${Y(o.p.v)}" r="3.2" fill="${st.c}"/><text class="end halo" x="${X(o.p.t) + 7}" y="${o.y + 4}" style="fill:${st.c}">${fmt(pn, o.p.v)}</text>`; });
+    s += `<g class="hv">${pn.lines.map((ln) => `<circle r="4" fill="${STY[ln.st || "a"].c}" stroke="var(--bg)" stroke-width="2" visibility="hidden"/>`).join("")}</g>`;
+    pn.svg.setAttribute("width", w); pn.svg.setAttribute("height", h); pn.svg.innerHTML = s; pn.hc = [...pn.svg.querySelectorAll("g.hv circle")];
+  }
+
+  function renderList() {
+    const sh = EV.filter((e) => vis.has(e.c) && inDom(e.t));
+    let html = `<p class="cnt">${sh.length} event${sh.length === 1 ? "" : "s"} in this period</p>`, yr = 0;
+    sh.forEach((e) => {
+      const y = Math.floor(e.t); if (y !== yr) { html += `<div class="yr">${y}</div>`; yr = y; }
+      html += `<button type="button" class="evb${e.i === sel ? " on" : ""}" data-i="${e.i}" style="--ec:${col(e.c)}" aria-expanded="${e.i === sel}"><i></i><span><span class="dt">${evDate(e)} · ${CAT[e.c].l}</span><span class="tt">${esc(e.ti)}</span><span class="tx">${esc(e.x)}</span>${evSrc(e)}</span></button>`;
+    });
+    evl.innerHTML = html;
+  }
+  function renderCard() {
+    const e = EV[sel];
+    if (!e || !matchMedia("(max-width: 960px)").matches) { card.hidden = true; return; }
+    card.hidden = false; card.style.setProperty("--ec", col(e.c));
+    card.innerHTML = `<button type="button" class="cx" aria-label="Close event">×</button><span class="dt">${evDate(e)} · ${CAT[e.c].l}</span><b>${esc(e.ti)}</b><span class="tx">${esc(e.x)}</span>${evSrc(e)}`;
+  }
+  function placeLine(el, t, color) {
+    if (t == null || !inDom(t)) { el.hidden = true; return; }
+    el.hidden = false; el.style.left = X(t) + "px"; el.style.top = laneTop() + "px";
+    if (color) el.style.borderLeftColor = color;
+  }
+  function render(light) {
+    if (stack.clientWidth < 200) return;
+    G.w = stack.clientWidth; G.narrow = G.w < 640; G.ml = G.narrow ? 46 : 56; G.mr = G.narrow ? 50 : 62;
+    renderLane(); const sh = shown(); PANELS.forEach((pn) => renderPanel(pn, pn === sh[sh.length - 1]));
+    if (!light) { renderList(); renderCard(); }
+    placeLine($("evsel"), sel >= 0 ? EV[sel].t : null, sel >= 0 ? col(EV[sel].c) : null);
+    $("evhov").hidden = true; $("xline").hidden = true; if (!drag) { $("xsel").hidden = true; tip.hidden = true; }
+    PANELS.forEach((pn) => { pn.lk.hidden = zoomed(); });
+    if (!light) idleRows();
+    const zc = $("zcustom"), custom = !Object.values(ZOOMS).some((z) => Math.abs(z[0] - dom[0]) < 1e-6 && Math.abs(z[1] - dom[1]) < 1e-6);
+    zc.hidden = !custom; if (custom) { const n = EV.filter((e) => vis.has(e.c) && inDom(e.t)).length; zc.querySelector("span").textContent = `${tLab(dom[0])} – ${tLab(dom[1])}`; zc.querySelector("i").textContent = `· ${n} event${n === 1 ? "" : "s"}`; }
+  }
+
+  // ---- zoom
+  let anim = 0;
+  function zoomTo(target, after) {
+    cancelAnimationFrame(anim);
+    const from = dom.slice(), t0 = performance.now(), dur = reduce.matches ? 0 : 380;
+    document.querySelectorAll("#zoom button").forEach((b) => { const z = ZOOMS[b.dataset.z]; b.classList.toggle("on", z[0] === target[0] && z[1] === target[1]); });
+    const step = (now) => {
+      const p = dur ? Math.min(1, (now - t0) / dur) : 1, e = 1 - Math.pow(1 - p, 3);
+      dom = [from[0] + (target[0] - from[0]) * e, from[1] + (target[1] - from[1]) * e];
+      if (p < 1) { render(true); anim = requestAnimationFrame(step); } else { dom = target.slice(); render(); if (after) after(); }
+    };
+    anim = requestAnimationFrame(step);
+  }
+  document.querySelectorAll("#zoom button").forEach((b) => b.addEventListener("click", () => zoomTo(ZOOMS[b.dataset.z])));
+  $("zcustom").querySelector("button").addEventListener("click", () => zoomTo(ZOOMS.all));
+
+  // ---- interaction
+  const tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true; document.body.appendChild(tip);
+  const placeTip = (cx, cy) => {
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    let l = cx + 18; if (l + tw > innerWidth - 8) l = cx - 18 - tw; if (l < 8) l = Math.max(8, Math.min(innerWidth - tw - 8, cx - tw / 2));
+    tip.style.left = l + "px"; tip.style.top = Math.max(8, Math.min(innerHeight - th - 8, cy - th / 2)) + "px";
+  };
+  const nearestDot = (px, py, rad) => { let best = null, bd = rad; (G.dots || []).forEach((d) => { const dd = Math.hypot(d.x - px, d.y - py); if (dd < bd) { bd = dd; best = d; } }); return best; };
+  const nearEventX = (px) => { let best = null, bd = 5; (G.dots || []).forEach((d) => { const dd = Math.abs(d.x - px); if (dd < bd) { bd = dd; best = d; } }); return best; };
+  const eventHTML = (e) => `<span class="et"><i style="background:${col(e.c)}"></i>${esc(e.ti)}</span><span class="mh" style="margin:2px 0 0">${evDate(e)} · ${CAT[e.c].l}</span><span class="ex">${esc(e.x)}</span><span class="hint">Click to pin it in the list</span>`;
+
+  // readout rows under each chart title: latest values, values at the cursor, or the change over a period
+  const chg = (pn, p0, p1) => pn.diff === "%" ? `${sgn((p1.v / p0.v - 1) * 100, 0)}%` : pn.diff === "bn" ? `${sgn(p1.v - p0.v, 0)}bn` : `${sgn(p1.v - p0.v, pn.dec)} ${pn.diff}`;
+  const ptsIn = (ln, a, b) => ln.pts.filter((p) => p.t >= a && p.t <= b);
+  function rows(mode, a, b) {
+    shown().forEach((pn) => {
+      let h = "";
+      if (mode === "hover") h = pn.lines.map((ln) => { const p = at(ln, a); return `<span>${sw(ln)}${ln.n}<b>${p ? fmt(pn, p.v) : "–"}</b>${p ? `<em>${lab(p.s)}</em>` : ""}</span>`; }).join("");
+      else if (mode === "range") h = `<span class="rh">Change</span>` + pn.lines.map((ln) => { const q = ptsIn(ln, a, b); const ok = q.length > 1; return `<span>${sw(ln)}${ln.n}<b>${ok ? chg(pn, q[0], q[q.length - 1]) : "–"}</b>${ok ? `<em>${lab(q[0].s)} → ${lab(q[q.length - 1].s)}</em>` : ""}</span>`; }).join("");
+      else h = pn.lines.map((ln) => { const p = ln.pts[ln.pts.length - 1]; return `<span>${sw(ln)}${ln.n}<b>${fmt(pn, p.v)}</b><em>${lab(p.s)}</em></span>`; }).join("");
+      pn.rd.innerHTML = h;
+    });
+    migRows(mode, a, b);
+  }
+  const zoomed = () => !(Math.abs(dom[0] - ZOOMS.all[0]) < 1e-6 && Math.abs(dom[1] - ZOOMS.all[1]) < 1e-6);
+  const idleRows = () => { if (sel >= 0 && inDom(EV[sel].t)) { rows("hover", EV[sel].t); dotsAt(EV[sel].t); return; } zoomed() ? rows("range", dom[0], dom[1]) : rows("idle"); };
+  function dotsAt(t) {
+    shown().forEach((pn) => { if (!pn.hc || !pn.gm) return; pn.lines.forEach((ln, i) => {
+      const c = pn.hc[i], p = t == null ? null : at(ln, t);
+      if (!c) return; if (!p || !inDom(p.t)) { c.setAttribute("visibility", "hidden"); return; }
+      c.setAttribute("cx", X(p.t)); c.setAttribute("cy", pn.gm.Y(p.v)); c.setAttribute("visibility", "visible");
+    }); });
+  }
+
+  let drag = null;
+  const local = (ev) => { const r = stack.getBoundingClientRect(); return [ev.clientX - r.left, ev.clientY - r.top]; };
+  const inLane = (ev) => ev.target.closest && ev.target.closest("#lane");
+  const inPlot = (px) => px >= G.ml && px <= G.w - G.mr;
+
+  function hover(ev) {
+    const [px, py] = local(ev);
+    if (!inPlot(px)) { hideHover(); return; }
+    if (inLane(ev)) {
+      const d = nearestDot(px, py - laneTop(), G.narrow ? 14 : 10);
+      if (d) { hov = d.e.i; placeLine($("evhov"), d.e.t, col(d.e.c)); $("xline").hidden = true; dotsAt(d.e.t); rows("hover", d.e.t); tip.innerHTML = eventHTML(d.e); tip.hidden = false; placeTip(ev.clientX, ev.clientY); lane.style.cursor = "pointer"; return; }
+      lane.style.cursor = "";
+    }
+    hov = -1; $("evhov").hidden = true;
+    const t = inv(px), ne = nearEventX(px);
+    $("xline").hidden = false; $("xline").style.left = px + "px"; $("xline").style.top = laneTop() + "px";
+    dotsAt(t); rows("hover", t);
+    tip.innerHTML = `<span class="tdate">${tLab(t)}</span>${ne ? `<span class="ev"><i style="background:${col(ne.e.c)}"></i>${esc(ne.e.ti)}</span>` : ""}<span class="hint">${ev.pointerType === "mouse" ? "Drag to zoom into a period" : "Drag sideways to zoom in"}</span>`;
+    tip.hidden = false; placeTip(ev.clientX, ev.clientY);
+  }
+  function hideHover() { hov = -1; $("evhov").hidden = true; $("xline").hidden = true; dotsAt(null); if (!drag) { tip.hidden = true; idleRows(); } }
+
+  function showSelection(a, b, ev) {
+    const t0 = Math.min(a, b), t1 = Math.max(a, b);
+    const xs = $("xsel"); xs.hidden = false; xs.style.left = X(t0) + "px"; xs.style.width = (X(t1) - X(t0)) + "px"; xs.style.top = laneTop() + "px";
+    $("xline").hidden = true; dotsAt(null); rows("range", t0, t1);
+    const n = EV.filter((e) => vis.has(e.c) && e.t >= t0 && e.t <= t1).length;
+    tip.innerHTML = `<span class="tdate">${tLab(t0)} → ${tLab(t1)}</span><span class="hint">${n} event${n === 1 ? "" : "s"}. Release to zoom in; each chart shows its change</span>`;
+    tip.hidden = false; placeTip(ev.clientX, ev.clientY);
+  }
+
+  const inMb = (ev) => ev.target.closest && ev.target.closest(".mb");
+  stack.addEventListener("pointermove", (ev) => {
+    if (!drag && inMb(ev)) { if (!$("xline").hidden || !tip.hidden || hov >= 0) hideHover(); return; }
+    if (drag) { const [px] = local(ev); const t = inv(Math.max(G.ml, Math.min(G.w - G.mr, px))); if (Math.abs(X(t) - X(drag.a)) > 4) { drag.moved = true; drag.b = t; showSelection(drag.a, t, ev); } return; }
+    hover(ev);
+  });
+  stack.addEventListener("pointerleave", () => { if (!drag) hideHover(); });
+  stack.addEventListener("pointerdown", (ev) => {
+    if (ev.button > 0 || inMb(ev)) return;
+    const [px] = local(ev); if (!inPlot(px)) return;
+    if (inLane(ev) && hov >= 0) return;
+    drag = { a: inv(px), moved: false }; try { stack.setPointerCapture(ev.pointerId); } catch (e) {}
+    if (ev.pointerType !== "mouse") hover(ev);
+  });
+  stack.addEventListener("pointerup", (ev) => {
+    if (!drag) return; const d = drag; drag = null;
+    if (!d.moved) { if (ev.pointerType === "mouse") hover(ev); return; }
+    let t0 = Math.min(d.a, d.b), t1 = Math.max(d.a, d.b);
+    if (t1 - t0 < 0.25) { const c = (t0 + t1) / 2; t0 = c - 0.125; t1 = c + 0.125; } // at least three months
+    t0 = Math.max(ZOOMS.all[0], t0); t1 = Math.min(ZOOMS.all[1], t1);
+    $("xsel").hidden = true; tip.hidden = true;
+    zoomTo([t0, t1]);
+  });
+  stack.addEventListener("pointercancel", () => { drag = null; $("xsel").hidden = true; hideHover(); });
+  stack.addEventListener("dblclick", (ev) => { if ((inLane(ev) && hov >= 0) || inMb(ev)) return; zoomTo(ZOOMS.all); });
+  stack.addEventListener("click", (ev) => {
+    if (!inLane(ev)) return; const [px, py] = local(ev); const d = nearestDot(px, py - laneTop(), G.narrow ? 14 : 10);
+    if (d) select(d.e.i, "chart");
+  });
+  document.addEventListener("pointerdown", (ev) => { if (!ev.target.closest("#pickw")) closePick(); });
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key !== "Escape") return;
+    if (!$("pick").hidden) { closePick(true); return; }
+    if ($("tl").classList.contains("fs")) setFs(false);
+  });
+
+  function select(i, from) {
+    sel = sel === i && from !== "list" ? -1 : i;
+    if (sel >= 0 && !inDom(EV[sel].t)) { dom = ZOOMS.all.slice(); document.querySelectorAll("#zoom button").forEach((b) => b.classList.toggle("on", b.dataset.z === "all")); }
+    render();
+    if (sel >= 0 && from === "chart" && getComputedStyle(evl).position === "sticky") {
+      const b = evl.querySelector(`.evb[data-i="${sel}"]`); if (b) evl.scrollTop = b.offsetTop - evl.clientHeight / 3;
+    }
+    if (sel >= 0 && from === "list" && getComputedStyle(evl).position !== "sticky") stack.scrollIntoView({ behavior: reduce.matches ? "auto" : "smooth", block: "start" });
+  }
+  evl.addEventListener("click", (ev) => { if (ev.target.closest("a")) return; const b = ev.target.closest(".evb"); if (b) select(+b.dataset.i, "list"); });
+  card.addEventListener("click", (ev) => { if (ev.target.closest(".cx")) { sel = -1; render(); } });
+
+  // ---- event categories
+  $("cats").innerHTML = CATS.map((c) => `<button type="button" class="cat" data-c="${c.k}" aria-pressed="true"><i style="background:${col(c.k)}"></i>${c.l}</button>`).join("");
+  $("cats").addEventListener("click", (ev) => {
+    const b = ev.target.closest(".cat"); if (!b) return; const k = b.dataset.c;
+    if (vis.has(k)) vis.delete(k); else vis.add(k); b.setAttribute("aria-pressed", String(vis.has(k)));
+    if (sel >= 0 && !vis.has(EV[sel].c)) sel = -1; render();
+  });
+
+  // ---- indicator picker
+  const groups = [...new Set(PANELS.map((p) => p.g))];
+  $("pick").innerHTML = groups.map((g) => { const ps = PANELS.filter((p) => p.g === g); return `<div class="pg${ps.length > 4 ? " wide" : ""}"><p>${g}</p><div class="pgi">${ps.map((p) => `<label class="pi"><input type="checkbox" value="${p.k}"${p.on ? " checked" : ""}>${ICON[p.k] || ""}<span>${p.title}</span></label>`).join("")}</div></div>`; }).join("")
+    + `<div class="pf"><button type="button" data-all="1">Show all</button><button type="button" data-all="0">Back to the five main charts</button></div>`;
+  const syncPick = () => { const n = shown().length; $("pickbtn").querySelector("b").textContent = `${n} of ${PANELS.length}`; $("pick").querySelectorAll("input").forEach((c) => { c.checked = PK[c.value].on; }); };
+  $("pick").addEventListener("change", (ev) => {
+    const c = ev.target.closest("input"); if (!c) return;
+    if (!c.checked && shown().length === 1) { c.checked = true; return; }
+    PK[c.value].on = c.checked; syncPick(); render();
+  });
+  $("pick").addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-all]"); if (!b) return;
+    const DEF = ["spread", "debt", "gdp", "une", "dep"];
+    PANELS.forEach((p) => { p.on = b.dataset.all === "1" || DEF.includes(p.k); }); syncPick(); render();
+  });
+  function closePick(focus) { if ($("pick").hidden) return; $("pick").hidden = true; $("pickbtn").setAttribute("aria-expanded", "false"); if (focus) $("pickbtn").focus(); }
+  $("pickbtn").addEventListener("click", () => { const open = $("pick").hidden; $("pick").hidden = !open; $("pickbtn").setAttribute("aria-expanded", String(open)); });
+  syncPick();
+
+  // ---- full screen
+  let scrollY0 = 0;
+  function setFs(on) {
+    const tl = $("tl");
+    if (on) scrollY0 = scrollY;
+    tl.classList.toggle("fs", on); document.body.classList.toggle("fs-open", on);
+    $("fsbtn").setAttribute("aria-pressed", String(on)); $("fsbtn").querySelector("span").textContent = on ? "Exit full screen" : "Full screen";
+    render(); if (!on) window.scrollTo(0, scrollY0); else tl.scrollTop = 0;
+  }
+  $("fsbtn").addEventListener("click", () => setFs(!$("tl").classList.contains("fs")));
+
+  let lastW = 0;
+  new ResizeObserver(() => { if (stack.clientWidth !== lastW) { lastW = stack.clientWidth; render(); } }).observe(stack);
+  addEventListener("resize", () => { if ($("tl").classList.contains("fs")) render(); });
+  render();
+  $("copyMail").addEventListener("click", () => {
+    const msg = (t) => { $("copyMsg").textContent = t; setTimeout(() => { $("copyMsg").textContent = ""; }, 4000); };
+    try { navigator.clipboard.writeText("doernemannjonas@gmail.com").then(() => msg("Copied"), () => msg("Copying is blocked here. Select the address instead.")); } catch (e) { msg("Copying is blocked here. Select the address instead."); }
+  });
+}
+
+</script>
+</body>
+</html>
