@@ -156,7 +156,7 @@ button { font: inherit; color: inherit; }
 .evline { border-left: 2px solid var(--accent); }
 .evline.hov { border-left-style: dashed; opacity: .8; }
 .xsel { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--accent) 9%, transparent); border-left: 1.5px solid var(--ink); border-right: 1.5px solid var(--ink); pointer-events: none; }
-.tip { position: fixed; z-index: 30; pointer-events: none; width: max-content; max-width: min(340px, calc(100vw - 16px)); background: color-mix(in srgb, var(--bg) 80%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid var(--line); border-radius: 8px; padding: 8px 11px; box-shadow: 0 4px 16px rgba(0,0,0,.12); font-size: 13.5px; line-height: 1.45; }
+.tip { position: fixed; z-index: 30; pointer-events: none; width: max-content; max-width: min(340px, calc(100vw - 16px)); background: color-mix(in srgb, var(--bg) 96%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid var(--line); border-radius: 8px; padding: 8px 11px; box-shadow: 0 4px 16px rgba(0,0,0,.12); font-size: 13.5px; line-height: 1.45; }
 .tip .mh { display: block; font-weight: 600; font-size: 12px; color: var(--muted); margin-bottom: 2px; }
 .tip .mp { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin: 1px 0 2px; }
 .tip .mr { display: flex; align-items: baseline; gap: 6px; }
@@ -304,7 +304,7 @@ body.fs-open { overflow: hidden; }
   <p>Migration breakdown: arrivals of Greek citizens by destination country (OECD International Migration Database, inflows of foreign population by nationality; Eurostat migr_imm1ctz for EU members outside the OECD), first residence permits by citizenship (Eurostat migr_resfirst), first asylum requests by citizenship (OECD International Migration Database), sea arrivals in 2015 (UNHCR Greece 2015 year-end report).</p>
   <p>Charts use monthly and quarterly data where available, so their peaks are a little sharper than the yearly averages in the model (for example, unemployment peaks at 28.3% here and 27.5% as a yearly average). Feedback: <a href="mailto:doernemannjonas@gmail.com">doernemannjonas@gmail.com</a>.</p>
   <p>The Tagesschau links open the full 8 pm news of German public television on tagesschau.de, for 39 of the 52 events. The date shown is that of the broadcast, which can differ from the event date.</p>
-  <p>Event dates were checked against ESM, ECB, IMF, Eurostat and European Commission releases and news reports; the sources are linked in each event. A personal research project, not the view of any institution. Page built with the help of Claude. <a href="legal.html">Legal notice and privacy</a>.</p>
+  <p>Event dates were checked against ESM, ECB, IMF, Eurostat and European Commission releases and news reports; each event links to a source or to a news broadcast of the time. A personal research project, not the view of any institution. Page built with the help of Claude. <a href="legal.html">Legal notice and privacy</a>.</p>
 </div></footer>
 
 <script>
@@ -315,7 +315,8 @@ const SRC = {
 };
 const EVENTS = [
   { d: "2001-01-01", c: "eu", k: 1, s: "Euro entry", t: "Greece joins the euro",
-    x: "Greece becomes the twelfth member of the euro area. Its borrowing costs fall almost to German levels, and cheap credit feeds a long boom in consumption, wages and imports." },
+    x: "Greece becomes the twelfth member of the euro area. Its borrowing costs fall almost to German levels, and cheap credit feeds a long boom in consumption, wages and imports.",
+    src: [["European Commission", "https://economy-finance.ec.europa.eu/euro/eu-countries-and-euro/greece-and-euro_en"]] },
   { d: "2004-11-22", c: "stat", k: 1, s: "Deficits misreported", t: "Eurostat: Greek deficits were under-reported",
     x: "A Eurostat report on the revision of Greek figures shows the deficit was above 3% of GDP in the years used for euro entry. The 2003 deficit, first reported at 1.7% of GDP, is revised to 4.6%.",
     src: [["Eurostat report, 22 Nov 2004", "https://edz.bib.uni-mannheim.de/www-edz/pdf/eurostat/07/GREECE-EN.pdf"]] },
@@ -337,7 +338,8 @@ const EVENTS = [
   { d: "2010-04-23", c: "eu", t: "Papandreou asks the EU and IMF for help",
     x: "With market rates out of reach, the prime minister formally requests financial support in a televised address from the island of Kastellorizo." },
   { d: "2010-04-27", c: "mkt", t: "S&P cuts Greece to junk",
-    x: "Standard & Poor's downgrades Greek government bonds to BB+, below investment grade. Spreads jump past 10 percentage points the next day." },
+    x: "Standard & Poor's downgrades Greek government bonds to BB+, below investment grade. The next morning the 10-year spread over Germany reaches 8.2 percentage points, up from about 6 before the downgrade.",
+    src: [["CNN Money", "https://money.cnn.com/2010/04/28/news/international/greek_bonds/index.htm"]] },
   { d: "2010-05-02", c: "eu", k: 1, s: "1st bailout", t: "First bailout: €110bn",
     x: "Euro-area countries (bilateral loans) and the IMF agree a three-year programme of €110bn, tied to deep spending cuts and tax rises.",
     src: [SRC.esm] },
