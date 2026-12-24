@@ -585,6 +585,7 @@ details.pick > summary::-webkit-details-marker { display: none; }
 @media (max-width: 1000px) { .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .grid3 { grid-template-columns: minmax(0, 1fr); } }
 .grid3 .chart { border-top: 1px solid var(--ink); padding-top: 12px; }
+.nc-cmp { display: grid; gap: 4px; }
 .ncfind { font-size: 17px; max-width: 75ch; }
 .ncfind b { color: var(--accent); }
 .scrollhint { display: none; }
@@ -604,6 +605,22 @@ details.pick > summary::-webkit-details-marker { display: none; }
       <label class="opt" data-aff="n-gdpAbs n-debt n-emp n-pop"><input type="checkbox" id="nc-mig"><span>Pre-crisis migration</span><span class="d">Net migration stays at its 2002–08 average<span class="affects">Moves: real GDP, employment, population, public debt</span></span></label>
     </div>
     <p class="ncnote">These assumptions only change the arithmetic, not the comparison economies. Growth per head, unemployment and labour-force participation come from the countries Greece is compared with, so GDP per head and unemployment stay the same whatever you set. The budget sliders move only public debt; migration changes the number of people, and with it total GDP, employment and debt.</p>
+    <div class="nc-cmp">
+      <div class="cmpbar">
+        <span class="lbl">Compare with</span>
+        <div class="seg cty-presets" role="group" aria-label="Country presets">
+          <button type="button" data-preset="">Greece only</button>
+          <button type="button" data-preset="IE,PT,CY,ES">Other bailout countries</button>
+          <button type="button" data-preset="IT,ES,PT">Southern Europe</button>
+          <button type="button" data-preset="EA20,EU27_2020">Euro area and EU</button>
+        </div>
+        <div class="seg cty-mode" role="group" aria-label="Units"><button type="button" data-mode="level">Levels</button><button type="button" data-mode="idx">Index, 2008 = 100</button></div>
+      </div>
+      <details class="pick"><summary>Choose countries (<span class="cty-count"></span>)</summary>
+        <div class="cty-groups"></div>
+        <p class="muted small" style="padding-top:10px">Actual Eurostat values to 2025, up to six countries. Real GDP, employment and population compare only as an index.</p>
+      </details>
+    </div>
     <div class="lg" id="nc-lg"></div>
     <div class="grid3">
       <div class="chart" id="n-gdpAbs"></div>
@@ -1095,7 +1112,7 @@ window.EAP_FLAGS={"EU":"iVBORw0KGgoAAAANSUhEUgAAADwAAAAtCAMAAADFqPh+AAAAkFBMVEX/
     let userClosed = false;
     const show = () => {
       if (ui.fs) return;
-      const on = !cardsVisible && window.scrollY > 380 && ncEl.getBoundingClientRect().top > innerHeight * 0.45; bar.classList.toggle("show", on);
+      const on = !cardsVisible && window.scrollY > 380 && ncEl.getBoundingClientRect().bottom > innerHeight * 0.45; bar.classList.toggle("show", on);
       if (!on) { drClose(false); return; }
       const adv = $("adv"), ar = adv.getBoundingClientRect(), inView = ar.bottom >= bar.offsetHeight && ar.top < innerHeight;
       if (adv.open && inView) { userClosed = false; if (!dr.hidden) drClose(false); }
@@ -1378,10 +1395,16 @@ window.EAP_FLAGS={"EU":"iVBORw0KGgoAAAANSUhEUgAAADwAAAAtCAMAAADFqPh+AAAAkFBMVEX/
   const ctyHTML = GROUPS.map(([n, list]) => `<fieldset><legend>${n}</legend><div class="cty-list">${list.filter((g) => CT[g]).sort((a, b) => ctyName(a).localeCompare(ctyName(b))).map((g) => `<label class="cty" data-g="${g}"><input type="checkbox" value="${g}"><i class="dotc"></i>${flagImg(g)}${ctyName(g)}</label>`).join("")}</div></fieldset>`).join("");
   // the picker exists twice (indicator section and settings panel); both are drawn from the same state
   document.querySelectorAll(".cty-groups").forEach((el) => { el.innerHTML = ctyHTML; });
-  document.addEventListener("change", (e) => { const cb = e.target.closest(".cty input"); if (!cb) return; if (cb.checked) pick(cb.value); else drop(cb.value); update(); });
+  // redraw without the page jumping: legends further up can grow or shrink when countries change
+  const steady = (ctl) => {
+    const a = ctl.closest("#drawer") ? [...document.querySelectorAll(".chart")].find((c) => c.offsetParent && c.getBoundingClientRect().bottom > $("dbar").offsetHeight + 20) : ctl;
+    const y = a ? a.getBoundingClientRect().top : 0; update();
+    const d = a ? a.getBoundingClientRect().top - y : 0; if (Math.abs(d) > 0.5) window.scrollBy({ top: d, behavior: "instant" });
+  };
+  document.addEventListener("change", (e) => { const cb = e.target.closest(".cty input"); if (!cb) return; if (cb.checked) pick(cb.value); else drop(cb.value); steady(cb); });
   document.addEventListener("click", (e) => {
-    const b = e.target.closest(".cty-presets button"); if (b) { [...cty.sel].forEach(drop); b.dataset.preset.split(",").filter(Boolean).forEach(pick); update(); return; }
-    const m = e.target.closest(".cty-mode button"); if (m) { cty.mode = m.dataset.mode; update(); }
+    const b = e.target.closest(".cty-presets button"); if (b) { [...cty.sel].forEach(drop); b.dataset.preset.split(",").filter(Boolean).forEach(pick); steady(b); return; }
+    const m = e.target.closest(".cty-mode button"); if (m) { cty.mode = m.dataset.mode; steady(m); }
   });
   function syncCountries() {
     document.querySelectorAll(".cty-groups .cty").forEach((l) => {
