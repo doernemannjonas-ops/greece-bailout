@@ -242,6 +242,15 @@ dialog.fsd::backdrop { background: var(--bg); }
 .drawer .cty-groups { grid-template-columns: minmax(0, 1fr); }
 .drawer .seg button { min-height: 36px; padding: 6px 10px; }
 @media (max-width: 760px) { .dbar.infs { display: none; } body.dr-open .dbar .chips { display: none; } }
+/* next to the no-crisis charts only the country choice is left: no programme switches, no assumptions */
+.csum { display: none; align-items: center; gap: 6px 8px; font-size: 14px; color: var(--muted); min-width: 0; }
+.csum b { color: var(--ink); font-weight: 600; margin-right: 4px; }
+.csum .flag { margin: 0; }
+.dbar.nconly .lbl, .dbar.nconly .chips, .dbar.nconly .dres, .dbar.nconly #dopen { display: none; }
+.dbar.nconly .csum { display: flex; }
+.dbar.nconly #dcty { margin-left: auto; }
+.dbar.nconly .in { flex-wrap: nowrap; }
+.drawer.nconly #dsec-cty, .drawer.nconly #dsec-cty ~ :not(.dctyw) { display: none; }
 .dfull { font-size: 14px; font-weight: 600; color: var(--accent); }
 body.dr-push { padding-right: 400px; }
 body.dr-push .dbar { right: 0; }
@@ -270,6 +279,7 @@ body.dr-push dialog.fsd { padding-right: 420px; }
       <button type="button" class="chip" data-k="psi"><span class="lo">Earlier bond write-down</span><span class="sh">Earlier write-down</span></button>
     </div>
     <span class="dres" id="dres"></span>
+    <span class="csum" id="csum"></span>
     <button type="button" class="dlink" id="dcty" aria-expanded="false" aria-controls="drawer"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 13h12M4 13V8M8 13V4M12 13V6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Countries</button>
     <button type="button" class="dlink" id="dopen" aria-expanded="false" aria-controls="drawer"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h7M13 4h1M2 12h1M7 12h7M11 2v4M5 10v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Assumptions</button>
   </div>
@@ -1110,10 +1120,17 @@ window.EAP_FLAGS={"EU":"iVBORw0KGgoAAAANSUhEUgAAADwAAAAtCAMAAADFqPh+AAAAkFBMVEX/
     // scrolling back up to that section puts them back in place. Closing the panel by hand stops it reopening until then.
     // Wide screens only: there the page moves aside for the panel; on phones it would cover the charts.
     let userClosed = false;
+    // next to the no-crisis charts the bar carries only the country choice, and only once the section's own picker has scrolled away
+    const ncCmp = document.querySelector(".nc-cmp");
+    const setNc = (v) => { if (bar.classList.contains("nconly") === v) return; drClose(false); bar.classList.toggle("nconly", v); dr.classList.toggle("nconly", v); $("drawer-h").textContent = v ? "Compare with countries" : "Settings"; bar.setAttribute("aria-label", v ? "Country comparison shortcut" : "Programme design shortcut"); };
+    ui.setNc = setNc;
     const show = () => {
       if (ui.fs) return;
-      const on = !cardsVisible && window.scrollY > 380 && ncEl.getBoundingClientRect().bottom > innerHeight * 0.45; bar.classList.toggle("show", on);
+      const nr = ncEl.getBoundingClientRect(), inNc = nr.top <= innerHeight * 0.45;
+      const on = inNc ? ncCmp.getBoundingClientRect().bottom < 56 && nr.bottom > innerHeight * 0.45 : !cardsVisible && window.scrollY > 380;
+      if (on) setNc(inNc); bar.classList.toggle("show", on);
       if (!on) { drClose(false); return; }
+      if (inNc) return;
       const adv = $("adv"), ar = adv.getBoundingClientRect(), inView = ar.bottom >= bar.offsetHeight && ar.top < innerHeight;
       if (adv.open && inView) { userClosed = false; if (!dr.hidden) drClose(false); }
       else if (adv.open && !inView && dr.hidden && !userClosed && innerWidth >= 1100) drOpen(true);
@@ -1193,7 +1210,7 @@ window.EAP_FLAGS={"EU":"iVBORw0KGgoAAAANSUhEUgAAADwAAAAtCAMAAADFqPh+AAAAkFBMVEX/
     // the design bar and the assumptions panel come along, so the design can be changed while the chart fills the screen
     const bar = $("dbar"), dr = $("drawer"); fsCur.barPh = document.createComment("dbar"); fsCur.drPh = document.createComment("drawer");
     ui.drClose(false); bar.before(fsCur.barPh); dr.before(fsCur.drPh); $("fsd").prepend(bar); $("fsd").appendChild(dr);
-    ui.fs = true; bar.classList.add("show", "infs"); $("fsd").style.paddingTop = bar.offsetHeight + 18 + "px";
+    ui.fs = true; ui.setNc(el.id.startsWith("n-")); bar.classList.add("show", "infs"); $("fsd").style.paddingTop = bar.offsetHeight + 18 + "px";
     update(); el.querySelector(".fsb")?.focus();
   }
   function fsClose() {
@@ -1414,6 +1431,7 @@ window.EAP_FLAGS={"EU":"iVBORw0KGgoAAAANSUhEUgAAADwAAAAtCAMAAADFqPh+AAAAkFBMVEX/
       dot.style.background = on ? css("--k" + cty.slot[g]) : "transparent"; dot.style.borderColor = on ? css("--k" + cty.slot[g]) : css("--line");
     });
     document.querySelectorAll(".cty-count").forEach((c) => { c.textContent = cty.sel.length ? cty.sel.map(ctyName).join(", ") : "none selected"; });
+    $("csum").innerHTML = cty.sel.length ? `<b>Compared with</b>${cty.sel.map(flagImg).join("")}` : "<b>Greece only</b>";
     const key = cty.sel.slice().sort().join(",");
     document.querySelectorAll(".cty-presets button").forEach((b) => { const on = b.dataset.preset.split(",").filter(Boolean).sort().join(",") === key; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
     document.querySelectorAll(".cty-mode button").forEach((b) => { const on = b.dataset.mode === cty.mode; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
