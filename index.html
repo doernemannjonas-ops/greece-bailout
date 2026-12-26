@@ -205,7 +205,7 @@ dialog.fsd::backdrop { background: var(--bg); }
     <p class="bcheck" id="bcheck"></p>
     <a class="go" href="#design">Try the four switches yourself ↓</a>
     <p class="byline">By <b>Jonas Dörnemann</b>, building on his bachelor thesis at the University of Münster (2026) · Data: Eurostat, IOBE, European Commission</p>
-    <p class="byline" style="border-top:0;margin-top:4px;padding-top:0">New to the Greek crisis? <a href="timeline.html">See 2000–2026 on one timeline</a>. Disagree with an assumption? <a href="#talk">Tell me</a>. Want to read the thesis? <a href="#talk">Ask me for a copy</a>.</p>
+    <p class="byline" style="border-top:0;margin-top:4px;padding-top:0">New to the Greek crisis? <a href="timeline.html" target="_blank" rel="noopener">See 2000–2026 on one timeline</a>. Disagree with an assumption? <a href="#talk">Tell me</a>. Want to read the thesis? <a href="#talk">Ask me for a copy</a>.</p>
   </div>
 </header>
 <style>
@@ -295,9 +295,10 @@ body.dr-push dialog.fsd { padding-right: 420px; }
         <button type="button" data-preset="IE,PT,CY,ES">Other bailout countries</button>
         <button type="button" data-preset="IT,ES,PT">Southern Europe</button>
         <button type="button" data-preset="EA20,EU27_2020">Euro area and EU</button>
+        <button type="button" class="ownb" aria-expanded="true">Pick your own<svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
       <div class="seg cty-mode" role="group" aria-label="Units"><button type="button" data-mode="level">Levels</button><button type="button" data-mode="idx">Index, 2008 = 100</button></div>
-      <details class="pick"><summary>Choose countries (<span class="cty-count"></span>)</summary><div class="cty-groups"></div><p class="muted small" style="padding-top:8px">Eurostat values to 2025, up to six countries.</p></details>
+      <div class="pickp"><div class="pickh"><b>Pick up to six</b><span class="cty-count"></span></div><div class="cty-groups"></div><p class="muted small">Eurostat values to 2025.</p></div>
     </div>
     <h3 class="dsec" id="dsec-ass">Key assumptions</h3>
     <div class="dkey" id="dslot-key"></div>
@@ -409,7 +410,7 @@ details.adv > summary .muted { font-weight: 400; font-size: 14px; }
         <li><b>2015</b><span>A standoff with the creditors closes the banks for three weeks. A third bailout follows.</span></li>
         <li><b>2018</b><span>The programmes end. Public debt stands at 189% of GDP.</span></li>
       </ol>
-      <a class="more" href="timeline.html">Explore every event on the timeline →</a>
+      <a class="more" href="timeline.html" target="_blank" rel="noopener">Explore every event on the timeline →</a>
     </div>
     <div class="args">
       <h2>Why the mix of measures matters</h2>
@@ -517,18 +518,33 @@ details.adv > summary .muted { font-weight: 400; font-size: 14px; }
 .ind-head { display: grid; gap: 12px; }
 .cmpbar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
 .cmpbar .lbl { font-weight: 600; font-size: 15px; }
-details.pick > summary { cursor: pointer; font-size: 14px; color: var(--accent); font-weight: 600; min-height: 40px; display: inline-flex; align-items: center; list-style: none; }
-details.pick > summary::-webkit-details-marker { display: none; }
-.cty-groups { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr) minmax(0, 1.4fr) minmax(0, 1fr); gap: 12px 20px; padding-top: 8px; }
+.ownb { display: inline-flex; align-items: center; gap: 7px; }
+.ownb .chev { transition: transform .15s; }
+.ownb[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.ownb[aria-expanded="true"]:not(.on) { color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.pickp { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: 14px 16px 12px; margin-top: 10px; }
+.pickp[hidden] { display: none; }
+.pickh { display: flex; align-items: center; gap: 10px; font-size: 15px; margin-bottom: 4px; }
+.pickh .cty-count { color: var(--muted); font-size: 14px; }
+.pickd { margin-left: auto; border: 0; border-radius: 6px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 14px; padding: 8px 16px; min-height: 40px; cursor: pointer; }
+.pickp > p { margin: 10px 0 0; }
+.drawer .pickp { padding: 10px 0 0; border: 0; border-radius: 0; background: none; }
+.lgx { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font: inherit; padding: 3px 10px 3px 9px; min-height: 32px; cursor: pointer; }
+.lgx .flag { margin: 0; }
+.lgx:hover { border-color: var(--ink); }
+.lgx .x { color: var(--muted); }
+@media (pointer: coarse) { .lgx { min-height: 40px; } }
+.cty-groups { display: grid; grid-template-columns: 172px minmax(0, 1fr) 172px 172px; gap: 12px 20px; padding-top: 8px; }
 @media (max-width: 900px) { .cty-groups { grid-template-columns: minmax(0, 1fr); } }
 .cty-groups fieldset { border: 0; margin: 0; padding: 0; }
 .cty-groups legend { font-weight: 600; font-size: 14px; color: var(--muted); margin-bottom: 6px; padding: 0; }
 .cty-list { display: flex; flex-wrap: wrap; gap: 6px; }
 .cty { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; padding: 6px 13px 6px 10px; font-size: 14px; cursor: pointer; background: var(--surface); user-select: none; min-height: 40px; }
-.cty input { width: 17px; height: 17px; }
+.cty { white-space: nowrap; }
+.cty input { width: 17px; height: 17px; flex: none; }
 .cty input { margin: 0; accent-color: var(--accent); }
 .cty .flag { margin-right: 0; }
-.cty .dotc { width: 11px; height: 11px; border-radius: 50%; display: inline-block; border: 1px solid var(--line); }
+.cty .dotc { width: 11px; height: 11px; border-radius: 50%; display: inline-block; flex: none; border: 1px solid var(--line); }
 .cty.on { border-color: var(--ink); font-weight: 600; }
 .cty.off { opacity: .45; cursor: not-allowed; }
 .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 40px; }
@@ -556,14 +572,12 @@ details.pick > summary::-webkit-details-marker { display: none; }
           <button type="button" data-preset="IE,PT,CY,ES">Other bailout countries</button>
           <button type="button" data-preset="IT,ES,PT">Southern Europe</button>
           <button type="button" data-preset="EA20,EU27_2020">Euro area and EU</button>
+          <button type="button" class="ownb" aria-expanded="false">Pick your own<svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         <div class="seg cty-mode" id="cty-mode" role="group" aria-label="Units"><button type="button" data-mode="level">Levels</button><button type="button" data-mode="idx">Index, 2008 = 100</button></div>
       </div>
+      <div class="pickp" hidden><div class="pickh"><b>Pick up to six</b><span class="cty-count"></span><button type="button" class="pickd">Done</button></div><div class="cty-groups" id="cty-groups"></div><p class="muted small">Actual Eurostat values to 2025. Real GDP, employment and population compare only as an index. Not every series exists for every country. Ireland’s GDP is inflated by multinational company accounts.</p></div>
       <div class="lg" id="ind-lg"></div>
-      <details class="pick"><summary>Choose countries (<span class="cty-count" id="cty-count"></span>)</summary>
-        <div class="cty-groups" id="cty-groups"></div>
-        <p class="muted small" style="padding-top:10px">Actual Eurostat values to 2025, up to six countries. Real GDP, employment and population compare only as an index. Not every series exists for every country. Ireland’s GDP is inflated by multinational company accounts.</p>
-      </details>
     </div>
     <div class="grid2">
       <div class="chart" id="c-gdppc"></div>
@@ -623,13 +637,11 @@ details.pick > summary::-webkit-details-marker { display: none; }
           <button type="button" data-preset="IE,PT,CY,ES">Other bailout countries</button>
           <button type="button" data-preset="IT,ES,PT">Southern Europe</button>
           <button type="button" data-preset="EA20,EU27_2020">Euro area and EU</button>
+          <button type="button" class="ownb" aria-expanded="false">Pick your own<svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         <div class="seg cty-mode" role="group" aria-label="Units"><button type="button" data-mode="level">Levels</button><button type="button" data-mode="idx">Index, 2008 = 100</button></div>
       </div>
-      <details class="pick"><summary>Choose countries (<span class="cty-count"></span>)</summary>
-        <div class="cty-groups"></div>
-        <p class="muted small" style="padding-top:10px">Actual Eurostat values to 2025, up to six countries. Real GDP, employment and population compare only as an index.</p>
-      </details>
+      <div class="pickp" hidden><div class="pickh"><b>Pick up to six</b><span class="cty-count"></span><button type="button" class="pickd">Done</button></div><div class="cty-groups"></div><p class="muted small">Actual Eurostat values to 2025. Real GDP, employment and population compare only as an index.</p></div>
     </div>
     <div class="lg" id="nc-lg"></div>
     <div class="grid3">
@@ -795,7 +807,7 @@ footer b { color: var(--ink); }
   <div class="in">
     <p><b>Jonas Dörnemann</b> · Bachelor thesis “Economic Restructuring of Greece after the Sovereign Debt Crisis”, University of Münster, 2026.</p>
     <p>A personal research project. The results are model scenarios, not forecasts, and not the view of any institution. Model and page built with the help of Claude. Feedback: <a href="#talk">doernemannjonas@gmail.com</a></p>
-    <p>Companion page: <a href="timeline.html">Greece 2000–2026, the crisis step by step</a>. <a href="legal.html">Legal notice and privacy</a>.</p>
+    <p>Companion page: <a href="timeline.html" target="_blank" rel="noopener">Greece 2000–2026, the crisis step by step</a>. <a href="legal.html">Legal notice and privacy</a>.</p>
   </div>
 </footer>
 <dialog class="fsd" id="fsd" aria-label="Chart, full screen"><div class="fsin" id="fsin"></div></dialog>
@@ -1410,7 +1422,8 @@ window.EAP_FLAGS={"EU":"iVBORw0KGgoAAAANSUhEUgAAADwAAAAtCAMAAADFqPh+AAAAkFBMVEX/
   const ctyName = (g) => g === "EA20" ? "Euro area" : g === "EU27_2020" ? "EU" : CT[g].name;
   const ctyCode = (g) => g === "EU27_2020" ? "EU" : g === "EA20" ? "EA" : g;
   const ctyHTML = GROUPS.map(([n, list]) => `<fieldset><legend>${n}</legend><div class="cty-list">${list.filter((g) => CT[g]).sort((a, b) => ctyName(a).localeCompare(ctyName(b))).map((g) => `<label class="cty" data-g="${g}"><input type="checkbox" value="${g}"><i class="dotc"></i>${flagImg(g)}${ctyName(g)}</label>`).join("")}</div></fieldset>`).join("");
-  // the picker exists twice (indicator section and settings panel); both are drawn from the same state
+  const lgCty = (g, line) => `<button type="button" class="lgx" data-g="${g}" aria-label="Remove ${ctyName(g)}" title="Remove ${ctyName(g)}">${line}${flagImg(g)}${ctyName(g)}<span class="x" aria-hidden="true">×</span></button>`;
+  // the picker exists three times (indicator section and settings panel); both are drawn from the same state
   document.querySelectorAll(".cty-groups").forEach((el) => { el.innerHTML = ctyHTML; });
   // redraw without the page jumping: legends further up can grow or shrink when countries change
   const steady = (ctl) => {
@@ -1420,6 +1433,14 @@ window.EAP_FLAGS={"EU":"iVBORw0KGgoAAAANSUhEUgAAADwAAAAtCAMAAADFqPh+AAAAkFBMVEX/
   };
   document.addEventListener("change", (e) => { const cb = e.target.closest(".cty input"); if (!cb) return; if (cb.checked) pick(cb.value); else drop(cb.value); steady(cb); });
   document.addEventListener("click", (e) => {
+    const own = e.target.closest(".ownb"), done = e.target.closest(".pickd");
+    if (own || done) {
+      const p = own ? own.closest(".cmpbar, .dctyw").parentElement.querySelector(".pickp") : done.closest(".pickp");
+      const o = own || p.parentElement.querySelector(".ownb"), open = p.hidden; p.hidden = !open; o.setAttribute("aria-expanded", open);
+      if (done) { o.focus({ preventScroll: true }); if (o.getBoundingClientRect().top < 0) o.scrollIntoView({ block: "center", behavior: "instant" }); }
+      return;
+    }
+    const x = e.target.closest(".lgx"); if (x) { const box = x.parentElement; drop(x.dataset.g); steady(box); (box.querySelector(".lgx") || box.parentElement.querySelector(".ownb")).focus({ preventScroll: true }); return; }
     const b = e.target.closest(".cty-presets button"); if (b) { [...cty.sel].forEach(drop); b.dataset.preset.split(",").filter(Boolean).forEach(pick); steady(b); return; }
     const m = e.target.closest(".cty-mode button"); if (m) { cty.mode = m.dataset.mode; steady(m); }
   });
@@ -1430,10 +1451,12 @@ window.EAP_FLAGS={"EU":"iVBORw0KGgoAAAANSUhEUgAAADwAAAAtCAMAAADFqPh+AAAAkFBMVEX/
       l.classList.toggle("on", on); l.classList.toggle("off", cb.disabled);
       dot.style.background = on ? css("--k" + cty.slot[g]) : "transparent"; dot.style.borderColor = on ? css("--k" + cty.slot[g]) : css("--line");
     });
-    document.querySelectorAll(".cty-count").forEach((c) => { c.textContent = cty.sel.length ? cty.sel.map(ctyName).join(", ") : "none selected"; });
+    document.querySelectorAll(".cty-count").forEach((c) => { c.textContent = `${cty.sel.length} of ${SLOTS} selected`; });
     $("csum").innerHTML = cty.sel.length ? `<b>Compared with</b>${cty.sel.map(flagImg).join("")}` : "<b>Greece only</b>";
     const key = cty.sel.slice().sort().join(",");
-    document.querySelectorAll(".cty-presets button").forEach((b) => { const on = b.dataset.preset.split(",").filter(Boolean).sort().join(",") === key; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    let preset = false;
+    document.querySelectorAll(".cty-presets button[data-preset]").forEach((b) => { const on = b.dataset.preset.split(",").filter(Boolean).sort().join(",") === key; preset = preset || on; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    document.querySelectorAll(".ownb").forEach((b) => b.classList.toggle("on", !preset));
     document.querySelectorAll(".cty-mode button").forEach((b) => { const on = b.dataset.mode === cty.mode; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
   }
   const IDX = { wage: { c: "wage", base: 20225 / 12 }, wmed: { c: "wmed", base: 20225 / 12 * 0.8544 }, minw: { c: "minw", base: 794 }, gdpAbs: { c: "real", base: 247.2757 }, gdppc: { c: "pc", base: 247275.7e6 / 11077841 }, emp: { c: "emp", base: 4987.3 * (1 - 0.078) }, pop: { c: "pop", base: 11.077841 } };
@@ -1583,7 +1606,7 @@ window.EAP_FLAGS={"EU":"iVBORw0KGgoAAAANSUhEUgAAADwAAAAtCAMAAADFqPh+AAAAkFBMVEX/
     else if (!state.labour && any) { al.hidden = false; al.innerHTML = `<b>Labour feedback is off:</b> every extra job then comes straight off unemployment, which overstates the fall. Fewer people would in fact leave the labour force or emigrate.`; }
     else al.hidden = true;
     syncCountries();
-    $("ind-lg").innerHTML = legend + cty.sel.map((g) => `<span><i class="ln" style="border-color:${css("--k" + cty.slot[g])}"></i>${flagImg(g)}${ctyName(g)}</span>`).join("");
+    $("ind-lg").innerHTML = legend + cty.sel.map((g) => lgCty(g, `<i class="ln" style="border-color:${css("--k" + cty.slot[g])}"></i>`)).join("");
     METRICS.forEach((Mt) => {
       const el = $(Mt.el);
       const d = decorate(Mt.k, { zero: Mt.zero, sfx: Mt.sfx, pp: Mt.pp, k: Mt.k1000, ref: Mt.ref ? Mt.ref() : null, aria: `${Mt.title}, redesigned vs. as it happened, 2009–2026`, band: B.map((b) => b[Mt.k]),
@@ -1692,7 +1715,7 @@ window.EAP_FLAGS={"EU":"iVBORw0KGgoAAAANSUhEUgAAADwAAAAtCAMAAADFqPh+AAAAkFBMVEX/
     ];
     const sw = (c, w, dash) => `<svg width="24" height="8" aria-hidden="true"><line x1="1" y1="4" x2="23" y2="4" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ""}/></svg>`;
     $("nc-lg").innerHTML = [[oc, 2.8, "", "No crisis: synthetic Greece"], [oc, 2.2, "1.5 4", "No crisis, lower path (euro-area average)"], [oc, 1.5, "7 4 2 4", "No crisis, upper path (boom-years trend, extrapolated)"], [sc, 2.4, "", "Redesigned programme"], [ac, 2.2, "6 4", "As it happened"]]
-      .map(([c, w, d, n]) => `<span>${sw(c, w, d)}${n}</span>`).join("") + cty.sel.map((g) => `<span>${sw(css("--k" + cty.slot[g]), 1.7, "")}${flagImg(g)}${ctyName(g)}</span>`).join("");
+      .map(([c, w, d, n]) => `<span>${sw(c, w, d)}${n}</span>`).join("") + cty.sel.map((g) => lgCty(g, sw(css("--k" + cty.slot[g]), 1.7, ""))).join("");
     defs.forEach(([id, title, unit, fN, fS, fA, extra]) => {
       const el = $(id);
       const same = ["n-u", "n-pop", "n-emp"].includes(id);
